@@ -1,4 +1,4 @@
-# MH policy composition: anonymous research companion
+# MH policy composition: research companion
 
 Code and compact experimental artifacts for **Metropolis–Hastings Dominates Importance Resampling for Policy Composition**.
 
