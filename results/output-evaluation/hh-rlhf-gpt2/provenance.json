@@ -1,0 +1,43 @@
+{
+  "config": "experiments/certificates/hh-rlhf-gpt2.json",
+  "config_sha256": "3d84fb681c68c99fb2fec29675837d5932c3ff3b5efee0e215e56185560aa15d",
+  "audit_path": "results/certificates/hh-rlhf-gpt2/record-audit.json",
+  "audit_sha256": "b9327b60bb5a9256c2677f6b62c03876d0c4cb234c740dbbd30a8358361eee83",
+  "prompt_sha256": "22b3acbd15e84a0fc59ac83fa2414ed3931367d281fbd63b8f5e13e56912c16e",
+  "source_sha256": {
+    "scripts/output_evaluation/hh_replay.py": "96ec09f3285925047992e1f02ffadbf94c62536abbcaaeb7c2925ea8855e5fd3",
+    "scripts/output_evaluation/hh_reward_score.py": "14c4c6e21eed7ce2369737c0f57a49997a30683820a468a1a39caae76e3315a4",
+    "scripts/hh_rlhf/score_gpt2_trimmed.py": "2806a4890c66f7370b2db2cd891bef0fd74b07ed3ae5d2596b514c9803d910ad",
+    "harness/regularised_objective.py": "8f30e5d5ab105f6a4a8fd6583488e3a0a6dd37bd41ae60206f99b783bae6ac10"
+  },
+  "score_manifests": {
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/manifest-shard0.json": "4fb1b0c9c5112db4919eab27a01331f43ab4fd8c78f724d215a739b11da89b1b",
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/manifest-shard1.json": "da971dfe690edc0d9cdfbef45737460d1d80c8f9c968eb1e2573db308e5d8412",
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/manifest-shard0.json": "4bb18b8600f55f3c6af6811d27d1cba42b0a40c188fff959e652e22ea74c5c04",
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/manifest-shard1.json": "6026b415f5ddf33e1edb487e48c5bafe9c9b74e63cba52f499e0f1189d8fc3df"
+  },
+  "score_statuses": {
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/status-shard0.json": "07d4fe04ad9e83f4c6fc49293bf687f1f75094890916ca8f5b44185489f39ca0",
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/status-shard1.json": "649bd25a18f46e308e5cedc32ad8e002ab8f53ca5e8f36e18de93ebb632c8300",
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/status-shard0.json": "07110f8ca396c789d8d61a4796001e9da2121d662714722a140461df60a0f2d2",
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/status-shard1.json": "25f6034dd3b7c07be21c00a4f405e8108a9993efb07e3adf7398e22f3fcdf307"
+  },
+  "score_controls": {
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/controls-shard0.json": "72d17e4f68a1bf318674bc1387363c2b8d3000a71d449921689f3021189c055f",
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/controls-shard1.json": "72d17e4f68a1bf318674bc1387363c2b8d3000a71d449921689f3021189c055f",
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/controls-shard0.json": "e2af2f5db81f5b8f16f8f0aa68aed3a64bb5d3f4fb3aac86684121d80db129f0",
+    "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/controls-shard1.json": "e2af2f5db81f5b8f16f8f0aa68aed3a64bb5d3f4fb3aac86684121d80db129f0"
+  },
+  "cache_sha256": "4921a33f4deced711c92dcc191e3254c235419901ed5fa55464749dcf66d2fbe",
+  "checked_files": 7914,
+  "checked_score_files": 7914,
+  "checked_responses": 538152,
+  "reward_trimmed_responses": 118,
+  "scoring": "both pinned GPT-2 raw scalar logits; response-only trim to 1,024 total tokens",
+  "raw_access": "All inventoried bytes verified locally; external download access remains unverified",
+  "selection_seed": "SHA256(hh-sir-output-20260924|rollout_id_of_proposal_zero|M), first 8 bytes little endian",
+  "seconds": 39.37290788581595,
+  "command": [
+    "scripts/output_evaluation/hh_replay.py"
+  ]
+}

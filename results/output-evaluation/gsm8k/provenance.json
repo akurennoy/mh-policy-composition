@@ -1,0 +1,21 @@
+{
+  "config": "experiments/certificates/gsm8k.json",
+  "config_sha256": "0ecf043897e66498dd8e97c3d7d5b1e93a871f3192f623c377c06c86b5cb9eb4",
+  "audit_path": "results/certificates/gsm8k/record-audit.json",
+  "audit_sha256": "13b2ebce8f9823e8341a168e9d20aba723ade159319ba3860383f5332b6a1eb8",
+  "prompt_sha256": "655d62ea6d933571e58161f3a8c01f0da1b761d60d8eb57c36fcd17d1b2b25ec",
+  "source_sha256": {
+    "scripts/output_evaluation/replay.py": "07ec77299973d0e30315716a88ccb1e9d0c2c0d93a4f0c99a4c42dfd8c548f70",
+    "harness/gsm_rewards.py": "7d1477c575a59d98b03549f364dc8d188f3ce56e45cde7187fab550e996a24a1",
+    "harness/regularised_objective.py": "8f30e5d5ab105f6a4a8fd6583488e3a0a6dd37bd41ae60206f99b783bae6ac10"
+  },
+  "cache_sha256": "6f619485270b6d70c3924b748bb9d9578f2035736c10bc016c19f127894197c9",
+  "checked_files": 7914,
+  "checked_responses": 538152,
+  "raw_access": "All inventoried bytes verified locally; external download access remains unverified",
+  "selection_seed": "SHA256(sir-output-20260922|rollout_id_of_proposal_zero|M), first 8 bytes little endian",
+  "seconds": 40.79877550993115,
+  "command": [
+    "scripts/output_evaluation/replay.py"
+  ]
+}

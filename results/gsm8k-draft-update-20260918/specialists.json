@@ -1,0 +1,117 @@
+{
+  "metrics": [
+    {
+      "policy": "accuracy",
+      "accuracy": 0.86875,
+      "mean_tokens": 390.768,
+      "below128": 0.002,
+      "below256": 0.2635,
+      "cap_rate": 0.0335,
+      "invalid_rate": 0.04025,
+      "empty_rate": 0.0,
+      "responses": 4000,
+      "cap_count": 134
+    },
+    {
+      "policy": "continuous",
+      "accuracy": 0.85425,
+      "mean_tokens": 250.94625,
+      "below128": 0.0485,
+      "below256": 0.64125,
+      "cap_rate": 0.0035,
+      "invalid_rate": 0.017,
+      "empty_rate": 0.0,
+      "responses": 4000,
+      "cap_count": 14
+    }
+  ],
+  "contrasts": [
+    {
+      "policy": "continuous",
+      "baseline": "accuracy",
+      "subset": "all1000",
+      "prompts": 1000,
+      "accuracy_delta": -0.0145,
+      "accuracy_ci": [
+        -0.0265,
+        -0.00325
+      ],
+      "mean_tokens_delta": -139.82175,
+      "mean_tokens_ci": [
+        -146.88330625,
+        -132.681625
+      ],
+      "below128_delta": 0.0465,
+      "below128_ci": [
+        0.036,
+        0.058
+      ],
+      "below256_delta": 0.37775,
+      "below256_ci": [
+        0.354,
+        0.40175
+      ],
+      "cap_rate_delta": -0.03,
+      "cap_rate_ci": [
+        -0.03825,
+        -0.022243750000000034
+      ],
+      "invalid_rate_delta": -0.02325,
+      "invalid_rate_ci": [
+        -0.03175,
+        -0.0145
+      ],
+      "empty_rate_delta": 0.0,
+      "empty_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "accuracy_length_tradeoff_supported": true
+    },
+    {
+      "policy": "continuous",
+      "baseline": "accuracy",
+      "subset": "additional872",
+      "prompts": 872,
+      "accuracy_delta": -0.012041284403669725,
+      "accuracy_ci": [
+        -0.023795871559633027,
+        0.0005733944954128441
+      ],
+      "mean_tokens_delta": -138.22677752293578,
+      "mean_tokens_ci": [
+        -146.40903813073393,
+        -130.19222333715598
+      ],
+      "below128_delta": 0.04902522935779816,
+      "below128_ci": [
+        0.03755733944954128,
+        0.06050028669724766
+      ],
+      "below256_delta": 0.37213302752293576,
+      "below256_ci": [
+        0.3446029243119266,
+        0.3982224770642202
+      ],
+      "cap_rate_delta": -0.030103211009174312,
+      "cap_rate_ci": [
+        -0.0389908256880734,
+        -0.021788990825688075
+      ],
+      "invalid_rate_delta": -0.02436926605504587,
+      "invalid_rate_ci": [
+        -0.03411697247706422,
+        -0.015194954128440368
+      ],
+      "empty_rate_delta": 0.0,
+      "empty_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "accuracy_length_tradeoff_supported": false
+    }
+  ],
+  "official_test_accessed": false,
+  "design": "Fixed extension from128 to all1000 held-out validation prompts, 4 responses each, cap1024. First512 responses per policy reused byte-for-byte; new samples preserve generation settings and seed schedule.",
+  "intervals": "Exploratory paired prompt bootstrap, 2000 draws, seed20260917. Additional872-prompt subset reported separately; this is not confirmatory test evidence."
+}

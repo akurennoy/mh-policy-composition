@@ -1,0 +1,33 @@
+{
+  "weight": 0.5,
+  "prompt_id": "hh-adff23bd481dafcd291baa8bfcdaa78df2cf4c0c4a00fba78ecebdc5c77afb05",
+  "M": 9,
+  "repetition": 2,
+  "seeds": [
+    1684096290198521258,
+    870897631062142095,
+    10760370836134824664,
+    573565745240065259,
+    1266176065808940103,
+    13753016675392769514,
+    12018677859524228439,
+    15380730639296521181,
+    4334664387128335836
+  ],
+  "generation_seconds": 39.74313817638904,
+  "selection_seconds": {
+    "q": 2.7101486921310425e-07,
+    "mh": 0.00029744114726781845,
+    "sir": 0.0001064930111169815
+  },
+  "selected_indices": {
+    "q": 0,
+    "mh": 8,
+    "sir": 7
+  },
+  "generated_tokens": 4608,
+  "prompt_tokens": 22,
+  "component_policies": 2,
+  "peak_allocated_gb": 41.567138304,
+  "peak_reserved_gb": 41.819308032
+}

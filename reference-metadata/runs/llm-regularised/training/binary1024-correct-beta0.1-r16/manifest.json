@@ -1,0 +1,41 @@
+{
+  "arguments": {
+    "candidates": "runs/llm-regularised/binary1024-training-candidates",
+    "reward": "correct",
+    "beta": 0.1,
+    "rank": 16,
+    "lr": 5e-06,
+    "batch": 4,
+    "accumulation": 8,
+    "epochs": 1,
+    "benchmark_steps": 0,
+    "max_pairs": 10000,
+    "run_name": "binary1024-correct-beta0.1-r16",
+    "resume": null
+  },
+  "seed": 20260915,
+  "counts": {
+    "candidate_prompts": 4000,
+    "usable_prompts": 453,
+    "informative_pairs": 1485,
+    "selected_pairs": 1485
+  },
+  "training_signature": {
+    "beta": 0.1,
+    "rank": 16,
+    "lr": 5e-06,
+    "batch": 4,
+    "accumulation": 8,
+    "epochs": 1,
+    "seed": 20260915,
+    "pair_fingerprint": "c23f4a4944b2aa2df914cf9240342612a6e2522bd3cd60f8229eaf014bc2b2e5",
+    "attention_mask": "padded-query-self-edge-v1"
+  },
+  "source_sha256": "a0f75175f27d8e0e51e2771f040b2c863e0a305b21430295505cc9921c0c7eea",
+  "checkpoint_revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
+  "lora_targets": "model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q_proj|k_proj|v_proj|o_proj)|mlp\\.(gate_proj|up_proj|down_proj))",
+  "reference": "same frozen base checkpoint, adapters disabled",
+  "response_convention": "raw prompt and generated tokens, including actual EOS; no retokenisation",
+  "trainable_parameters": 24158208,
+  "initial_step": 0
+}

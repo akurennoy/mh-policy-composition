@@ -1,0 +1,165 @@
+{
+  "rows": [
+    {
+      "iteration": 0,
+      "pool_size": 1,
+      "groups": 2048,
+      "mean": 0.0,
+      "clipped_mean": 0.0,
+      "clipped_fraction": 0.0,
+      "lower": 0.0
+    },
+    {
+      "iteration": 1,
+      "pool_size": 2,
+      "groups": 2048,
+      "mean": 1.0057345483553473,
+      "clipped_mean": 1.0044122934011952,
+      "clipped_fraction": 0.0009765625,
+      "lower": 0.6291415254064426
+    },
+    {
+      "iteration": 2,
+      "pool_size": 3,
+      "groups": 2048,
+      "mean": 1.4110331215519634,
+      "clipped_mean": 1.4084104636280423,
+      "clipped_fraction": 0.00146484375,
+      "lower": 1.03313969563329
+    },
+    {
+      "iteration": 3,
+      "pool_size": 4,
+      "groups": 2048,
+      "mean": 1.6110430302103946,
+      "clipped_mean": 1.610685903558178,
+      "clipped_fraction": 0.0009765625,
+      "lower": 1.2354151355634255
+    },
+    {
+      "iteration": 4,
+      "pool_size": 5,
+      "groups": 2048,
+      "mean": 1.763047200409975,
+      "clipped_mean": 1.763047200409975,
+      "clipped_fraction": 0.0,
+      "lower": 1.3877764324152224
+    },
+    {
+      "iteration": 5,
+      "pool_size": 6,
+      "groups": 2048,
+      "mean": 1.8511184547556265,
+      "clipped_mean": 1.8511184547556265,
+      "clipped_fraction": 0.0,
+      "lower": 1.4758476867608739
+    },
+    {
+      "iteration": 6,
+      "pool_size": 7,
+      "groups": 2048,
+      "mean": 1.9364806418304201,
+      "clipped_mean": 1.9364806418304201,
+      "clipped_fraction": 0.0,
+      "lower": 1.5612098738356677
+    },
+    {
+      "iteration": 7,
+      "pool_size": 8,
+      "groups": 2048,
+      "mean": 1.977650006856936,
+      "clipped_mean": 1.977650006856936,
+      "clipped_fraction": 0.0,
+      "lower": 1.6023792388621834
+    },
+    {
+      "iteration": 8,
+      "pool_size": 9,
+      "groups": 2048,
+      "mean": 2.029932864595829,
+      "clipped_mean": 2.029932864595829,
+      "clipped_fraction": 0.0,
+      "lower": 1.654662096601076
+    },
+    {
+      "iteration": 9,
+      "pool_size": 10,
+      "groups": 2048,
+      "mean": 2.071217165993472,
+      "clipped_mean": 2.071217165993472,
+      "clipped_fraction": 0.0,
+      "lower": 1.6959463979987195
+    },
+    {
+      "iteration": 10,
+      "pool_size": 11,
+      "groups": 2048,
+      "mean": 2.120477754462454,
+      "clipped_mean": 2.120477754462454,
+      "clipped_fraction": 0.0,
+      "lower": 1.7452069864677013
+    },
+    {
+      "iteration": 11,
+      "pool_size": 12,
+      "groups": 2048,
+      "mean": 2.150751008455464,
+      "clipped_mean": 2.150751008455464,
+      "clipped_fraction": 0.0,
+      "lower": 1.7754802404607113
+    },
+    {
+      "iteration": 12,
+      "pool_size": 13,
+      "groups": 2048,
+      "mean": 2.1839216812899793,
+      "clipped_mean": 2.1837750350026344,
+      "clipped_fraction": 0.00048828125,
+      "lower": 1.8085042670078817
+    },
+    {
+      "iteration": 13,
+      "pool_size": 14,
+      "groups": 2048,
+      "mean": 2.202332865783251,
+      "clipped_mean": 2.202332865783251,
+      "clipped_fraction": 0.0,
+      "lower": 1.8270620977884984
+    },
+    {
+      "iteration": 14,
+      "pool_size": 15,
+      "groups": 2048,
+      "mean": 2.221965159946401,
+      "clipped_mean": 2.221965159946401,
+      "clipped_fraction": 0.0,
+      "lower": 1.8466943919516483
+    },
+    {
+      "iteration": 15,
+      "pool_size": 16,
+      "groups": 2048,
+      "mean": 2.2326596255670554,
+      "clipped_mean": 2.2326596255670554,
+      "clipped_fraction": 0.0,
+      "lower": 1.8573888575723028
+    },
+    {
+      "iteration": 16,
+      "pool_size": 17,
+      "groups": 2048,
+      "mean": 2.248229704023907,
+      "clipped_mean": 2.248229704023907,
+      "clipped_fraction": 0.0,
+      "lower": 1.8729589360291543
+    }
+  ],
+  "cap": 10.0,
+  "alpha": 0.05,
+  "comparisons": 16,
+  "hoeffding_penalty": 0.37527076799475256,
+  "units": "Delta J / beta (nats)",
+  "scope": "Simultaneous over recorded MH budgets, conditional on fixed pilot prompts and checkpoints; not a population-prompt bound",
+  "design": "Cap 10 nats and familywise alpha .05 fixed before computing certificates on existing exploratory pilot records; no cap tuning",
+  "formula": "G_M = logmeanexp(log_rho[1:M]) - mean(log_rho[1:M]); M=n+1"
+}

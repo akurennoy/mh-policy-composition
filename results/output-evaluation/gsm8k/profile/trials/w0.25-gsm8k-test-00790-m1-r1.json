@@ -1,0 +1,27 @@
+{
+  "weight": 0.25,
+  "prompt_id": "gsm8k-test-00790",
+  "M": 1,
+  "repetition": 1,
+  "seeds": [
+    2868921553423621139
+  ],
+  "generation_seconds": 11.973469252930954,
+  "selection_seconds": {
+    "q": 3.350432962179184e-07,
+    "mh": 0.00023529794998466969,
+    "sir": 0.0001366639044135809,
+    "vote": 3.546895459294319e-05
+  },
+  "selected_indices": {
+    "q": 0,
+    "mh": 0,
+    "sir": 0,
+    "vote": 0
+  },
+  "generated_tokens": 167,
+  "prompt_tokens": 106,
+  "component_policies": 2,
+  "peak_allocated_gb": 41.105565696,
+  "peak_reserved_gb": 41.144025088
+}

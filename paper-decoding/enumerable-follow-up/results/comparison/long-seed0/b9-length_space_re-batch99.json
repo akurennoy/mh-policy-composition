@@ -1,0 +1,80 @@
+{
+  "config": "long",
+  "policy_seed": 0,
+  "budget": 9,
+  "method": "length_space_re",
+  "batch": 99,
+  "maximum": 10000,
+  "seed_sequence": [
+    20260916,
+    2,
+    0,
+    9,
+    7,
+    99
+  ],
+  "chunk": 10000,
+  "nested_sample_sizes": true,
+  "parameters": {
+    "actual_decodes": 9,
+    "token_evaluations": 90,
+    "initialisation_charged": true,
+    "chunk_length": 2,
+    "ladder": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "pairs": 6,
+    "initial_tokens": 30,
+    "tokens_per_pair": 10,
+    "order": "even edges then odd edges",
+    "returned_replica": "full length"
+  },
+  "rows": [
+    {
+      "n": 10000,
+      "bin_counts": [
+        460,
+        381,
+        419,
+        355,
+        321,
+        340,
+        343,
+        345,
+        340,
+        334,
+        306,
+        344,
+        291,
+        308,
+        291,
+        309,
+        299,
+        315,
+        322,
+        291,
+        308,
+        280,
+        290,
+        278,
+        284,
+        259,
+        292,
+        270,
+        286,
+        255,
+        254,
+        230
+      ],
+      "binned_tv": 0.055501805874795807,
+      "empirical_full_tv": 0.5689246592794919,
+      "elapsed_seconds": 0.1592133519880008
+    }
+  ],
+  "elapsed_seconds": 0.15949351999734063
+}

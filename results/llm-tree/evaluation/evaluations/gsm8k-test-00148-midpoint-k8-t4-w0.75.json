@@ -1,0 +1,222 @@
+{
+  "weight": 0.75,
+  "top_k": 8,
+  "horizon": 4,
+  "leaves": 4096,
+  "rows": [
+    {
+      "M": 1,
+      "baseline_kl": 1.5922191522541415e-05,
+      "mh_kl": 1.5922191522541415e-05,
+      "sir_kl": 1.5922191522541415e-05,
+      "mh_gain": 0.0,
+      "sir_gain": 0.0,
+      "objective_gap": 0.0,
+      "expected_certificate": 0.0,
+      "certificate_mc_se": 0.0,
+      "unresolved_gap": true
+    },
+    {
+      "M": 2,
+      "baseline_kl": 1.5922191522541415e-05,
+      "mh_kl": 3.5728433475573662e-12,
+      "sir_kl": 3.7239112115600893e-06,
+      "mh_gain": 1.5922187949698066e-05,
+      "sir_gain": 1.2198280310981326e-05,
+      "objective_gap": 3.7239076387167415e-06,
+      "expected_certificate": 8.091413230113548e-06,
+      "certificate_mc_se": 2.7453135395002754e-07,
+      "unresolved_gap": false
+    },
+    {
+      "M": 3,
+      "baseline_kl": 1.5922191522541415e-05,
+      "mh_kl": -1.5038389353704944e-16,
+      "sir_kl": 1.6211327198546478e-06,
+      "mh_gain": 1.5922191522691797e-05,
+      "sir_gain": 1.4301058802686767e-05,
+      "objective_gap": 1.6211327200050317e-06,
+      "expected_certificate": 1.0835438264445587e-05,
+      "certificate_mc_se": 2.9961337682255304e-07,
+      "unresolved_gap": false
+    },
+    {
+      "M": 5,
+      "baseline_kl": 1.5922191522541415e-05,
+      "mh_kl": -2.91886217242062e-16,
+      "sir_kl": 5.741953403293468e-07,
+      "mh_gain": 1.5922191522833303e-05,
+      "sir_gain": 1.534799618221207e-05,
+      "objective_gap": 5.74195340621233e-07,
+      "expected_certificate": 1.3054555694749912e-05,
+      "certificate_mc_se": 2.742725770056513e-07,
+      "unresolved_gap": false
+    },
+    {
+      "M": 9,
+      "baseline_kl": 1.5922191522541415e-05,
+      "mh_kl": -3.317692944301434e-16,
+      "sir_kl": 1.7533528795885642e-07,
+      "mh_gain": 1.5922191522873184e-05,
+      "sir_gain": 1.574685623458256e-05,
+      "objective_gap": 1.7533528829062573e-07,
+      "expected_certificate": 1.4462481113027428e-05,
+      "certificate_mc_se": 2.2688112219846381e-07,
+      "unresolved_gap": false
+    }
+  ],
+  "retained_mass": [
+    {
+      "depth": 0,
+      "policy": "accuracy",
+      "prefixes": 1,
+      "quantiles": [
+        0.9999999888444506,
+        0.9999999888444506,
+        0.9999999888444506,
+        0.9999999888444506,
+        0.9999999888444506
+      ],
+      "proposal_reach_mass": 1.0,
+      "proposal_weighted_mean": 0.9999999888444506
+    },
+    {
+      "depth": 0,
+      "policy": "brevity",
+      "prefixes": 1,
+      "quantiles": [
+        0.9999998072793418,
+        0.9999998072793418,
+        0.9999998072793418,
+        0.9999998072793418,
+        0.9999998072793418
+      ],
+      "proposal_reach_mass": 1.0,
+      "proposal_weighted_mean": 0.9999998072793418
+    },
+    {
+      "depth": 1,
+      "policy": "accuracy",
+      "prefixes": 8,
+      "quantiles": [
+        0.9944009052243834,
+        0.9996288907909197,
+        0.9999897589371326,
+        0.9999927627026101,
+        0.999998555083969
+      ],
+      "proposal_reach_mass": 1.0,
+      "proposal_weighted_mean": 0.9999891290819516
+    },
+    {
+      "depth": 1,
+      "policy": "brevity",
+      "prefixes": 8,
+      "quantiles": [
+        0.9944006496795674,
+        0.9993272899858292,
+        0.9999522960013202,
+        0.9999837666988405,
+        0.9999997684569629
+      ],
+      "proposal_reach_mass": 1.0,
+      "proposal_weighted_mean": 0.9999575178259857
+    },
+    {
+      "depth": 2,
+      "policy": "accuracy",
+      "prefixes": 64,
+      "quantiles": [
+        0.9169847087164322,
+        0.9996025353091297,
+        0.9999691428693218,
+        0.9999980433924653,
+        0.9999999995616129
+      ],
+      "proposal_reach_mass": 0.9999999999999999,
+      "proposal_weighted_mean": 0.99999763421583
+    },
+    {
+      "depth": 2,
+      "policy": "brevity",
+      "prefixes": 64,
+      "quantiles": [
+        0.9520276686923725,
+        0.9992250933534804,
+        0.9999710942291924,
+        0.999996762427178,
+        0.9999999991435793
+      ],
+      "proposal_reach_mass": 0.9999999999999999,
+      "proposal_weighted_mean": 0.9999965764832767
+    },
+    {
+      "depth": 3,
+      "policy": "accuracy",
+      "prefixes": 512,
+      "quantiles": [
+        0.7220092141818376,
+        0.9992223560485007,
+        0.9999704176791013,
+        0.9999982073777013,
+        0.999999999999929
+      ],
+      "proposal_reach_mass": 1.0000000000000002,
+      "proposal_weighted_mean": 0.9999756151254342
+    },
+    {
+      "depth": 3,
+      "policy": "brevity",
+      "prefixes": 512,
+      "quantiles": [
+        0.705782974772141,
+        0.9987028070430581,
+        0.999944130370471,
+        0.9999977140762888,
+        0.9999999999999236
+      ],
+      "proposal_reach_mass": 1.0000000000000002,
+      "proposal_weighted_mean": 0.9999666427839987
+    }
+  ],
+  "validation": {
+    "target_identity_error": 2.305794444268372e-14,
+    "normalization_residual": 1.099120794378905e-14,
+    "maximum_kl_precision_change": 3.3173050742874917e-16,
+    "maximum_law_l1_change": 2.2378852156198616e-16,
+    "objective_identity_error": 6.938893903907228e-18,
+    "reporting_resolution_nats": 1e-10,
+    "longdouble_mantissa_bits": 63,
+    "quadrature": {
+      "normalization_residual": 1.099120794378905e-14,
+      "quadrature_error": 1.4382037154506288e-13,
+      "estimated_l1_error": 1.8409007557768048e-11,
+      "requested_tolerance": 1e-12,
+      "termination": "Target precision reached.",
+      "roundoff_limited": false,
+      "evaluations": 399,
+      "omitted_lower_mass_bound": 1.0000000000000035e-14,
+      "omitted_upper_mass_bound": 2.8569264713706088e-92
+    },
+    "tighter_quadrature": {
+      "normalization_residual": 9.992007221626409e-16,
+      "quadrature_error": 1.440043920703295e-13,
+      "estimated_l1_error": 1.8432562185002175e-11,
+      "requested_tolerance": 1e-13,
+      "termination": "Target precision could not be reached due to rounding error.",
+      "roundoff_limited": true,
+      "evaluations": 399,
+      "omitted_lower_mass_bound": 9.999999999999987e-16,
+      "omitted_upper_mass_bound": 2.8569264713706088e-92
+    }
+  },
+  "certificate": {
+    "pools": 100000,
+    "seed": 2684437817352833324,
+    "uncertainty": "Monte Carlo standard error; not a certified lower bound"
+  },
+  "namespace": "f4bcae648049b75cc8326b1c146b55b392dc9d96ee418e2bbe924c44cea59a12",
+  "prompt_id": "gsm8k-test-00148",
+  "context": "midpoint",
+  "tree_sha256": "9152e56a7092b27889b8c3f5ce767adf00bf2c168d56d77d38ce7c8ed3de83d4"
+}

@@ -1,0 +1,30 @@
+{
+  "task": "gsm8k",
+  "status": "ready",
+  "seed": 20260919,
+  "base": "models/llm-regularised/gemma-4-E2B-it",
+  "adapters": [
+    "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter",
+    "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter"
+  ],
+  "specialists": [
+    "accuracy",
+    "continuous-brevity"
+  ],
+  "prompts": "data/certificates/gsm8k/prompts.jsonl",
+  "prompt_count": 1319,
+  "weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "cap": 1024,
+  "replications": 4,
+  "groups_per_replication": 2,
+  "n_max": 16,
+  "batch": 128,
+  "certificate_cap": 10.0,
+  "alpha": 0.05,
+  "family_comparisons": 144,
+  "prompt_template": "Solve the following problem. Show your solution and end with exactly one line of the form #### <numerical answer>.\n\n{question}"
+}

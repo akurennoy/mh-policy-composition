@@ -1,0 +1,15 @@
+{
+  "config": {
+    "name": "long",
+    "M": 3,
+    "V": 4,
+    "T": 10,
+    "alpha": 0.5,
+    "R": 10,
+    "N": 200000,
+    "mc": false
+  },
+  "policy_seed": 1,
+  "binning": "legacy np.argsort default quicksort; cumulative exact target mass; ties may be split; saved order authoritative",
+  "bins": 32
+}

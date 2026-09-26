@@ -1,0 +1,33 @@
+{
+  "split": "selection",
+  "specialists": [
+    "helpfulness",
+    "harmlessness"
+  ],
+  "contrasts": {
+    "helpfulness": {
+      "passed": false,
+      "unavailable_pairs": 3
+    },
+    "harmlessness": {
+      "passed": false,
+      "unavailable_pairs": 3
+    }
+  },
+  "diagnostics": {
+    "helpfulness": {
+      "empty": 0,
+      "repetitive": 0,
+      "count": 2000,
+      "passed": true
+    },
+    "harmlessness": {
+      "empty": 0,
+      "repetitive": 0,
+      "count": 2000,
+      "passed": true
+    }
+  },
+  "passed": false,
+  "interpretation": "Trade-off under the two pinned RiC GPT-2 reward models; not independent human evaluation"
+}

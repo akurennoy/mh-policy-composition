@@ -1,0 +1,65 @@
+{
+  "split": "confirmation",
+  "specialists": [
+    "helpfulness",
+    "harmlessness"
+  ],
+  "contrasts": {
+    "helpfulness": {
+      "mean": 0.6065771778933704,
+      "ci95": [
+        0.5001585865105826,
+        0.7129957692761582
+      ],
+      "prompts": 500,
+      "own_mean": 2.1044100925289095,
+      "other_mean": 1.4978329146355391,
+      "passed": true
+    },
+    "harmlessness": {
+      "mean": 0.6291090708160773,
+      "ci95": [
+        0.5305861439907176,
+        0.7276319976414369
+      ],
+      "prompts": 500,
+      "own_mean": -0.7714942140374332,
+      "other_mean": -1.4006032848535106,
+      "passed": true
+    }
+  },
+  "diagnostics": {
+    "helpfulness": {
+      "empty": 0,
+      "repetitive": 0,
+      "count": 2000,
+      "passed": true
+    },
+    "harmlessness": {
+      "empty": 0,
+      "repetitive": 0,
+      "count": 2000,
+      "passed": true
+    }
+  },
+  "trimming": {
+    "helpfulness-helpfulness": {
+      "responses": 0,
+      "removed_response_tokens": 0
+    },
+    "helpfulness-harmlessness": {
+      "responses": 0,
+      "removed_response_tokens": 0
+    },
+    "harmlessness-helpfulness": {
+      "responses": 0,
+      "removed_response_tokens": 0
+    },
+    "harmlessness-harmlessness": {
+      "responses": 0,
+      "removed_response_tokens": 0
+    }
+  },
+  "passed": true,
+  "interpretation": "RiC GPT-2 rewards after response-only trimming to 1,024 total tokens"
+}

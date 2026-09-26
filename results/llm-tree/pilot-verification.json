@@ -1,0 +1,21 @@
+{
+  "unit_tests_passed": 5,
+  "pilot_numerical_cases": 120,
+  "context_trees": 10,
+  "evaluation_questions": 50,
+  "pilot_tree_archive_sha256": "7b878bbd6e13d21281151764c4d458c929b7a3cf5f98b3957737256d43c60bce",
+  "numerical_validation": {
+    "complete": true,
+    "cases": 120,
+    "questions": 5,
+    "max_normalization_residual": 1.6209256159527285e-14,
+    "max_kl_precision_change": 2.9546406554031845e-15,
+    "max_law_l1_change": 4.2084201278011675e-16,
+    "reporting_resolution_nats": 1e-10,
+    "namespace": "f4bcae648049b75cc8326b1c146b55b392dc9d96ee418e2bbe924c44cea59a12"
+  },
+  "cache_forward_checks": 30,
+  "maximum_cached_vs_direct_restricted_log_probability_error": 4.7986309972714025e-05,
+  "precision_scope": "1e-10 numerical resolution for laws conditional on cached FP32 logits; cached versus full FP32 inference variability recorded separately",
+  "evaluation_started_only_after_final_protocol_frozen": true
+}

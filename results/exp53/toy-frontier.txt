@@ -1,0 +1,64 @@
+EXP53 deliverable #1 — enumerable example in reward-KL space
+pi_ref = uniform over V^T; r_w = sum_i w_i log(pi_i/pi_ref) = log ptilde + T log V [nats]
+frontier = exact tilt pi_ref exp(r_w/lam); lam=1 IS p*. Chain marginals exact (kernel iteration).
+max KL = T log V = 13.863 nats (a point mass)
+
+alpha=0.2  T=10 V=4 m=3  w=(0.333, 0.333, 0.333)  10 replications, exact enumeration of 1048576 sequences
+  mean stationary MH acceptance rate: 0.215
+  p* (= frontier at lam=1): KL   8.307  gain  +26.793
+  k :   KL(mu_k||pi_ref)     gain      deficit below the frontier    [init]
+   0:        6.978      +23.419                 +1.892    [q-sample]
+   1:        7.238      +24.688                 +0.939    [q-sample]
+   2:        7.425      +25.219                 +0.626    [q-sample]
+   3:        7.556      +25.524                 +0.469    [q-sample]
+   4:        7.652      +25.729                 +0.372    [q-sample]
+   5:        7.728      +25.877                 +0.308    [q-sample]
+   6:        7.789      +25.991                 +0.261    [q-sample]
+   0:       13.863      +26.727                 +3.316    [argmax  ]
+   1:        9.484      +25.968                 +1.894    [argmax  ]
+   2:        8.605      +25.940                 +1.142    [argmax  ]
+   3:        8.269      +25.978                 +0.777    [argmax  ]
+   4:        8.115      +26.029                 +0.569    [argmax  ]
+   5:        8.044      +26.085                 +0.438    [argmax  ]
+   6:        8.012      +26.139                 +0.351    [argmax  ]
+  deficit removed by k=6: q-init  86.2%   argmax-init  89.4%
+
+alpha=0.5  T=10 V=4 m=3  w=(0.333, 0.333, 0.333)  10 replications, exact enumeration of 1048576 sequences
+  mean stationary MH acceptance rate: 0.544
+  p* (= frontier at lam=1): KL   3.578  gain   +8.690
+  k :   KL(mu_k||pi_ref)     gain      deficit below the frontier    [init]
+   0:        3.311       +8.028                 +0.386    [q-sample]
+   1:        3.386       +8.393                 +0.100    [q-sample]
+   2:        3.450       +8.518                 +0.041    [q-sample]
+   3:        3.489       +8.578                 +0.020    [q-sample]
+   4:        3.513       +8.613                 +0.011    [q-sample]
+   5:        3.530       +8.634                 +0.007    [q-sample]
+   6:        3.541       +8.648                 +0.004    [q-sample]
+   0:       13.863      +11.766                 +1.757    [argmax  ]
+   1:        5.206       +9.210                 +0.886    [argmax  ]
+   2:        4.076       +8.827                 +0.335    [argmax  ]
+   3:        3.723       +8.702                 +0.129    [argmax  ]
+   4:        3.600       +8.659                 +0.052    [argmax  ]
+   5:        3.559       +8.648                 +0.022    [argmax  ]
+   6:        3.549       +8.650                 +0.010    [argmax  ]
+  deficit removed by k=6: q-init  99.0%   argmax-init  99.4%
+
+alpha=1.0  T=10 V=4 m=3  w=(0.333, 0.333, 0.333)  10 replications, exact enumeration of 1048576 sequences
+  mean stationary MH acceptance rate: 0.755
+  p* (= frontier at lam=1): KL   1.703  gain   +3.715
+  k :   KL(mu_k||pi_ref)     gain      deficit below the frontier    [init]
+   0:        1.581       +3.492                 +0.098    [q-sample]
+   1:        1.645       +3.645                 +0.011    [q-sample]
+   2:        1.677       +3.687                 +0.002    [q-sample]
+   3:        1.691       +3.702                 +0.000    [q-sample]
+   4:        1.697       +3.708                 +0.000    [q-sample]
+   5:        1.700       +3.712                 +0.000    [q-sample]
+   6:        1.701       +3.713                 -0.000    [q-sample]
+   0:       13.863       +7.450                 +0.895    [argmax  ]
+   1:        3.886       +4.524                 +0.848    [argmax  ]
+   2:        2.286       +3.956                 +0.290    [argmax  ]
+   3:        1.889       +3.799                 +0.096    [argmax  ]
+   4:        1.766       +3.746                 +0.030    [argmax  ]
+   5:        1.724       +3.726                 +0.009    [argmax  ]
+   6:        1.710       +3.719                 +0.003    [argmax  ]
+  deficit removed by k=6: q-init 100.0%   argmax-init  99.7%

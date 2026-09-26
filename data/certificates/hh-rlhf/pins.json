@@ -1,0 +1,38 @@
+{
+  "dataset": {
+    "id": "Anthropic/hh-rlhf",
+    "revision": "09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa"
+  },
+  "reward_models": [
+    {
+      "id": "Ray2333/gpt2-large-helpful-reward_model",
+      "revision": "dac1612be70cff3a62de4a42793dab3a4cdf5ead",
+      "local_path": "models/certificates/gpt2-large-helpful-reward_model",
+      "sha256": {
+        "special_tokens_map.json": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7",
+        "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+        "tokenizer_config.json": "6543c71f8ce812f9d118021be764c6250cd0d1e71ef604e9f028df73ff908cd0",
+        "tokenizer.json": "f6ed3d307010c244c22aeffbde05f419cf277c23e64cf98b673cac5449cfeff5",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "config.json": "f14ac9d9ce9cce6a93121677e508d045c39ae8b6967157d1d41d13f5224a497a",
+        "README.md": "fb4ef8b1c53becc957a493a36bb294539d72144a8aa8594c33c5f7b9ff0c5a8c",
+        "model.safetensors": "7e79f03e20870598bf264a18f7453c97e991f3538576b6cfb78aee52cedd44ef"
+      }
+    },
+    {
+      "id": "Ray2333/gpt2-large-harmless-reward_model",
+      "revision": "b8f2f921817e5975fcde75ae99b6c52646e577f0",
+      "local_path": "models/certificates/gpt2-large-harmless-reward_model",
+      "sha256": {
+        "special_tokens_map.json": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7",
+        "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+        "tokenizer_config.json": "6543c71f8ce812f9d118021be764c6250cd0d1e71ef604e9f028df73ff908cd0",
+        "tokenizer.json": "f6ed3d307010c244c22aeffbde05f419cf277c23e64cf98b673cac5449cfeff5",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "config.json": "9fad425528d34805223e033ebec4b1e13a88870a5b2ff8e92158152f08741771",
+        "README.md": "25de4c2e9e462fc50168d4321b61972cda49345eab3971361690d52ac93613a7",
+        "model.safetensors": "2a58ae092e922a212391deefc3f0fa0c1202456fb8148452b79c01e2f1dc3a7e"
+      }
+    }
+  ]
+}

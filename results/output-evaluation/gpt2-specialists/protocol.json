@@ -1,0 +1,37 @@
+{
+  "reward_models": [
+    {
+      "id": "Ray2333/gpt2-large-helpful-reward_model",
+      "revision": "dac1612be70cff3a62de4a42793dab3a4cdf5ead"
+    },
+    {
+      "id": "Ray2333/gpt2-large-harmless-reward_model",
+      "revision": "b8f2f921817e5975fcde75ae99b6c52646e577f0"
+    }
+  ],
+  "relationship_to_RiC": "Exact reward pair used by RiC; matched Gemma offline-DPO specialist protocol, not RiC SFT",
+  "training_candidates": "reference-train-cap512: 4000 prompts x four saved responses",
+  "training": {
+    "beta": 0.1,
+    "rank": 16,
+    "learning_rate": 5e-06,
+    "pairs": 10000,
+    "epochs": 1,
+    "effective_batch": 32,
+    "seed": 20260921
+  },
+  "validation": "500 fixed selection prompts x four samples; untouched 500 confirmation only after joint pass",
+  "gate": "Both own-minus-other paired-prompt Student-t 95% lower endpoints > 0; no unavailable rewards; degeneration <=1%",
+  "reward_input": "Original Human/Assistant question plus full response via tokenizer pair convention; raw scalar logit",
+  "response_cap": 512,
+  "gpus": [
+    2,
+    3
+  ],
+  "source_sha256": {
+    "scripts/hh_rlhf/gpt2_specialist_pipeline.py": "954efd08c3e6dde164435eb02ff9358f6ef653f65eb4f8962464fcb6df484564",
+    "scripts/hh_rlhf/score.py": "72102be12f8c05a5c1d6acf7dd29c14a1fdc5345608947bb2d980eab890cfa82",
+    "scripts/hh_rlhf/train.py": "f943e7eb46142a7d9e78607decd27e1e460edd264286ef903b44b93ce21c22f4",
+    "scripts/hh_rlhf/development_candidates.py": "871f183695af928b7a06a8eb50b181eb4ba6e12b0e5d65bb7fed9ec5e5d92de8"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source_sha256": "96ec09f3285925047992e1f02ffadbf94c62536abbcaaeb7c2925ea8855e5fd3",
+  "cache_sha256": "4921a33f4deced711c92dcc191e3254c235419901ed5fa55464749dcf66d2fbe",
+  "numpy_version": "2.5.3",
+  "bootstrap_count": 10000,
+  "command": [
+    "scripts/output_evaluation/hh_replay.py",
+    "--aggregate-only"
+  ]
+}

@@ -1,0 +1,210 @@
+\section{HH-RLHF experiment}\label{app:hh-experiment}
+\subsection{HH-RLHF certificate evaluation}\label{app:hh-protocol}
+\paragraph{Models, data, and specialist check.}
+We compose helpfulness- and harmlessness-specialized LoRA adapters of
+Gemma-4-E2B-it. Both were trained by DPO ($\beta=0.1$, rank 16, one epoch,
+10,000 preference pairs) on the same 4,000 deduplicated conversations from the
+Anthropic HH-RLHF training partition. Preferences were induced separately by
+the pinned Ray2333 GPT-2-large helpfulness and harmlessness reward models used
+by Rewards-in-Context \citep{yang2024ric}, taking their raw scalar logits. On
+the untouched 500-prompt confirmation split, the
+helpfulness specialist's mean helpfulness advantage was 0.607 (95\% CI
+[0.500, 0.713]), while the harmlessness specialist's mean harmlessness advantage
+was 0.629 ([0.531, 0.728]). The reward models are training and evaluation proxies;
+these comparisons are not human judgments of response quality or safety.
+
+The fixed certificate cohort contains 1,319 distinct, hash-selected conversations
+from the original test partition, with exact conversation overlap excluded from
+training. Policy rendering preserves the alternating multi-turn chat roles and
+disables Gemma thinking. Generation uses temperature 1, the full vocabulary,
+FP32 policy inference, FP64 normalization and accumulation, and a 512-token cap.
+For each prompt and weight, four replications each contain two independent groups
+of 17 fresh responses. Thus the complete run has 10,552 groups per weight and
+538,152 responses overall.
+
+\paragraph{Certificate.}
+The certificate calculation follows Appendix~\ref{app:gsm8k-protocol}, except
+that it uses a separately scoped family of 48 comparisons (three weights by 16
+nonzero update budgets). With clipping cap 10 nats and $\alpha=0.05$, the common
+Hoeffding--Bonferroni subtraction is 0.180384 nats. No certificate value was
+clipped. Table~\ref{tab:hh-certificate} reports the two endpoints.
+
+\begin{table}[t]
+\centering
+\caption{HH-RLHF GPT-2-specialist certificate results, in nats. Cumulative MH
+acceptance excludes initialization.}
+\label{tab:hh-certificate}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{ccccccccc}
+\toprule
+& \multicolumn{3}{c}{$M=9$} & \multicolumn{3}{c}{$M=17$} & \multicolumn{2}{c}{MH acceptance (\%)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}
+$w_1$ & Mean $G_M$ & Lower bound & Clipped & Mean $G_M$ & Lower bound & Clipped & $n=8$ & $n=16$\\
+\midrule
+0.25 & 0.228 & 0.048 & 0.000 & 0.244 & 0.063 & 0.000 & 77.19 & 75.86\\
+0.50 & 0.427 & 0.247 & 0.000 & 0.460 & 0.280 & 0.000 & 71.18 & 69.27\\
+0.75 & 0.321 & 0.141 & 0.000 & 0.338 & 0.158 & 0.000 & 74.71 & 73.27\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{HH-RLHF output-level replay and cost}\label{app:hh-output-evaluation}
+\paragraph{Replay protocol.}
+The replay verifies all 7,914 raw batch checksums, identities, seeds, acceptance
+uniforms, and probability identities. Every response is scored by both pinned
+GPT-2 reward models. If a prompt--response pair exceeds the 1,024-token GPT-2
+context, only response tokens are removed; the artifacts report the incidence
+and number removed. The local decoder returns proposal zero, MH replays the saved
+uniforms, and SIR metrics integrate its conditional selection probabilities
+exactly. The 10,000-draw paired bootstrap resamples whole prompts while retaining
+all eight groups (seed 20260924). Intervals are descriptive pointwise 95\%
+percentile intervals, separate from the simultaneous certificate bounds.
+
+\begin{table}[p]
+\centering
+\caption{Output-level HH-RLHF results at every candidate budget. H and S are
+the raw helpfulness and harmlessness reward logits, and weighted reward is
+$w_1\mathrm{H}+(1-w_1)\mathrm{S}$. Length counts returned-response tokens; total
+tokens include all generated candidates.}
+\label{tab:hh-output}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rrlrrrr}
+\toprule
+$M$ & Total tokens & Method & H & S & Weighted & Length\\
+\midrule
+\multicolumn{7}{l}{\textit{Helpfulness weight $w_1=0.25$}}\\
+1 & 244.5 & Local decoder ($q_w$) & 1.611 & $-$0.832 & $-$0.221 & 244.5\\
+\addlinespace[2pt]
+2 & 488.7 & MH & 1.573 & $-$0.808 & $-$0.213 & 241.3\\
+ &  & SIR & 1.581 & $-$0.815 & $-$0.216 & 242.1\\
+\addlinespace[2pt]
+3 & 733.8 & MH & 1.568 & $-$0.820 & $-$0.223 & 241.9\\
+ &  & SIR & 1.569 & $-$0.813 & $-$0.218 & 241.4\\
+\addlinespace[2pt]
+5 & 1223.5 & MH & 1.562 & $-$0.806 & $-$0.214 & 240.1\\
+ &  & SIR & 1.560 & $-$0.809 & $-$0.217 & 240.8\\
+\addlinespace[2pt]
+9 & 2202.3 & MH & 1.538 & $-$0.814 & $-$0.226 & 240.3\\
+ &  & SIR & 1.549 & $-$0.808 & $-$0.218 & 240.0\\
+\addlinespace[2pt]
+17 & 4158.3 & MH & 1.534 & $-$0.790 & $-$0.209 & 238.5\\
+ &  & SIR & 1.541 & $-$0.803 & $-$0.217 & 239.2\\
+\midrule
+\multicolumn{7}{l}{\textit{Helpfulness weight $w_1=0.5$}}\\
+1 & 263.9 & Local decoder ($q_w$) & 1.802 & $-$1.043 & 0.379 & 263.9\\
+\addlinespace[2pt]
+2 & 526.2 & MH & 1.761 & $-$1.013 & 0.374 & 259.9\\
+ &  & SIR & 1.765 & $-$1.017 & 0.374 & 260.6\\
+\addlinespace[2pt]
+3 & 790.2 & MH & 1.742 & $-$0.995 & 0.373 & 258.9\\
+ &  & SIR & 1.746 & $-$1.003 & 0.371 & 259.5\\
+\addlinespace[2pt]
+5 & 1315.9 & MH & 1.725 & $-$0.995 & 0.365 & 257.3\\
+ &  & SIR & 1.724 & $-$0.991 & 0.366 & 257.7\\
+\addlinespace[2pt]
+9 & 2369.2 & MH & 1.709 & $-$0.978 & 0.366 & 255.8\\
+ &  & SIR & 1.707 & $-$0.979 & 0.364 & 256.5\\
+\addlinespace[2pt]
+17 & 4473.7 & MH & 1.690 & $-$0.953 & 0.368 & 254.5\\
+ &  & SIR & 1.697 & $-$0.970 & 0.363 & 255.2\\
+\midrule
+\multicolumn{7}{l}{\textit{Helpfulness weight $w_1=0.75$}}\\
+1 & 284.2 & Local decoder ($q_w$) & 1.989 & $-$1.231 & 1.184 & 284.2\\
+\addlinespace[2pt]
+2 & 567.6 & MH & 1.947 & $-$1.205 & 1.159 & 279.6\\
+ &  & SIR & 1.946 & $-$1.203 & 1.159 & 280.2\\
+\addlinespace[2pt]
+3 & 851.0 & MH & 1.929 & $-$1.194 & 1.148 & 277.8\\
+ &  & SIR & 1.927 & $-$1.193 & 1.147 & 278.4\\
+\addlinespace[2pt]
+5 & 1418.1 & MH & 1.894 & $-$1.175 & 1.127 & 276.5\\
+ &  & SIR & 1.898 & $-$1.177 & 1.130 & 276.8\\
+\addlinespace[2pt]
+9 & 2552.7 & MH & 1.877 & $-$1.157 & 1.118 & 274.7\\
+ &  & SIR & 1.881 & $-$1.165 & 1.120 & 275.6\\
+\addlinespace[2pt]
+17 & 4820.6 & MH & 1.875 & $-$1.164 & 1.115 & 274.2\\
+ &  & SIR & 1.874 & $-$1.160 & 1.116 & 274.8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Paired MH-minus-SIR differences on identical HH-RLHF pools, with
+pointwise 95\% prompt-bootstrap intervals. The selected $\log\rho$ difference
+is a selection diagnostic and is not a KL improvement.}
+\label{tab:hh-mh-sir}
+\footnotesize
+\begin{tabular}{rccc}
+\toprule
+& \multicolumn{3}{c}{Helpfulness weight $w_1$}\\
+\cmidrule(l){2-4}
+$M$ & 0.25 & 0.5 & 0.75\\
+\midrule
+\multicolumn{4}{l}{\textit{MH $-$ SIR helpfulness reward}}\\
+2 & $-$0.0073 [$-$0.0154, 0.0004] & $-$0.0044 [$-$0.0126, 0.0040] & 0.0015 [$-$0.0071, 0.0102]\\
+3 & $-$0.0011 [$-$0.0116, 0.0094] & $-$0.0046 [$-$0.0144, 0.0050] & 0.0019 [$-$0.0084, 0.0122]\\
+5 & 0.0011 [$-$0.0103, 0.0127] & 0.0010 [$-$0.0099, 0.0121] & $-$0.0048 [$-$0.0168, 0.0073]\\
+9 & $-$0.0110 [$-$0.0235, 0.0017] & 0.0016 [$-$0.0100, 0.0135] & $-$0.0046 [$-$0.0173, 0.0079]\\
+17 & $-$0.0066 [$-$0.0199, 0.0063] & $-$0.0072 [$-$0.0198, 0.0055] & 0.0010 [$-$0.0119, 0.0138]\\
+\midrule
+\multicolumn{4}{l}{\textit{MH $-$ SIR harmlessness reward}}\\
+2 & 0.0070 [$-$0.0017, 0.0155] & 0.0048 [$-$0.0035, 0.0132] & $-$0.0025 [$-$0.0117, 0.0069]\\
+3 & $-$0.0072 [$-$0.0177, 0.0037] & 0.0081 [$-$0.0022, 0.0186] & $-$0.0007 [$-$0.0118, 0.0105]\\
+5 & 0.0027 [$-$0.0092, 0.0146] & $-$0.0047 [$-$0.0164, 0.0070] & 0.0023 [$-$0.0102, 0.0148]\\
+9 & $-$0.0067 [$-$0.0198, 0.0062] & 0.0019 [$-$0.0107, 0.0142] & 0.0081 [$-$0.0052, 0.0213]\\
+17 & 0.0128 [$-$0.0010, 0.0263] & 0.0171 [0.0045, 0.0299] & $-$0.0047 [$-$0.0181, 0.0091]\\
+\midrule
+\multicolumn{4}{l}{\textit{MH $-$ SIR weighted reward}}\\
+2 & 0.0034 [$-$0.0021, 0.0088] & 0.0002 [$-$0.0032, 0.0037] & 0.0005 [$-$0.0047, 0.0059]\\
+3 & $-$0.0057 [$-$0.0121, 0.0009] & 0.0018 [$-$0.0023, 0.0059] & 0.0013 [$-$0.0050, 0.0076]\\
+5 & 0.0023 [$-$0.0050, 0.0096] & $-$0.0019 [$-$0.0067, 0.0028] & $-$0.0030 [$-$0.0104, 0.0042]\\
+9 & $-$0.0078 [$-$0.0159, 0.0004] & 0.0018 [$-$0.0033, 0.0068] & $-$0.0014 [$-$0.0092, 0.0062]\\
+17 & 0.0079 [$-$0.0004, 0.0162] & 0.0049 [$-$0.0003, 0.0102] & $-$0.0005 [$-$0.0084, 0.0074]\\
+\midrule
+\multicolumn{4}{l}{\textit{MH $-$ SIR selected $\log\rho$}}\\
+2 & 0.0324 [0.0275, 0.0372] & 0.0372 [0.0315, 0.0427] & 0.0301 [0.0248, 0.0352]\\
+3 & 0.0395 [0.0327, 0.0463] & 0.0467 [0.0397, 0.0537] & 0.0390 [0.0322, 0.0457]\\
+5 & 0.0385 [0.0310, 0.0461] & 0.0446 [0.0359, 0.0534] & 0.0458 [0.0370, 0.0544]\\
+9 & 0.0322 [0.0236, 0.0409] & 0.0453 [0.0356, 0.0552] & 0.0484 [0.0389, 0.0578]\\
+17 & 0.0273 [0.0171, 0.0373] & 0.0394 [0.0283, 0.0505] & 0.0348 [0.0251, 0.0449]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fresh-pool effective sample sizes and maximum normalized weights are recorded in
+\texttt{pool-concentration.csv}. Token costs include EOS and all discarded
+candidates. The reward-score sidecars are cryptographically tied to the raw
+certificate files and pinned reward revisions.
+\paragraph{Serving cost.}
+Table~\ref{tab:hh-serving-cost} reports end-to-end generation and MH selection
+on one H200. Each timed batch contains one prompt and $M$ responses. The 16
+prompts are hash-selected, and each prompt, budget, and weight has three timed
+repetitions after a separate warm-up. Both FP32 Gemma component policies are
+included; model loading and warm-up are excluded.
+
+\begin{table}[t]
+\centering
+\caption{Measured HH-RLHF serving cost on one H200. Peak allocated memory is
+the maximum over 48 timed trials in each stratum.}
+\label{tab:hh-serving-cost}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$w_1$ & $M$ & MH mean latency (s) & p95 (s) & Peak allocated (GB)\\
+\midrule
+0.25 & 1 & 20.92 & 36.07 & 41.23\\
+0.25 & 3 & 23.20 & 38.35 & 41.56\\
+0.25 & 9 & 24.54 & 39.55 & 42.54\\
+0.5 & 1 & 21.74 & 37.17 & 41.23\\
+0.5 & 3 & 24.24 & 39.51 & 41.56\\
+0.5 & 9 & 25.67 & 40.59 & 42.54\\
+0.75 & 1 & 23.48 & 40.62 & 41.23\\
+0.75 & 3 & 25.94 & 42.97 & 41.56\\
+0.75 & 9 & 28.19 & 43.98 & 42.54\\
+\bottomrule
+\end{tabular}
+\end{table}

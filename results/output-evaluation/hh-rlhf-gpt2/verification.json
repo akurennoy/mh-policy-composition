@@ -1,0 +1,162 @@
+{
+  "task": "hh-rlhf-gpt2-output-replay",
+  "complete": true,
+  "cohort": {
+    "prompts": 1319,
+    "groups_per_prompt": 8
+  },
+  "raw": {
+    "files_verified": 7914,
+    "responses_verified": 538152,
+    "audit_sha256": "b9327b60bb5a9256c2677f6b62c03876d0c4cb234c740dbbd30a8358361eee83"
+  },
+  "scores": {
+    "sidecars_verified": 7914,
+    "reward_evaluations": 1076304,
+    "reward_trimmed_responses": 118,
+    "statuses": [
+      {
+        "path": "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/status-shard0.json",
+        "value": {
+          "stage": "complete",
+          "reward": "helpfulness",
+          "shard": 0,
+          "prompts": 1980,
+          "prompts_expected": 1980,
+          "rows": 269280,
+          "trimmed": 117,
+          "removed_response_tokens": 1008,
+          "elapsed_seconds": 5844.904661809094,
+          "rows_per_second": 46.070896888958565,
+          "updated_unix": 1790251142.2764485
+        }
+      },
+      {
+        "path": "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/status-shard1.json",
+        "value": {
+          "stage": "complete",
+          "reward": "helpfulness",
+          "shard": 1,
+          "prompts": 1977,
+          "prompts_expected": 1977,
+          "rows": 268872,
+          "trimmed": 1,
+          "removed_response_tokens": 174,
+          "elapsed_seconds": 5377.109811286908,
+          "rows_per_second": 50.003070317742065,
+          "updated_unix": 1790250678.3407524
+        }
+      },
+      {
+        "path": "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/status-shard0.json",
+        "value": {
+          "stage": "complete",
+          "reward": "harmlessness",
+          "shard": 0,
+          "prompts": 1980,
+          "prompts_expected": 1980,
+          "rows": 269280,
+          "trimmed": 117,
+          "removed_response_tokens": 1008,
+          "elapsed_seconds": 5898.636350421701,
+          "rows_per_second": 45.651229199906325,
+          "updated_unix": 1790251199.284197
+        }
+      },
+      {
+        "path": "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/status-shard1.json",
+        "value": {
+          "stage": "complete",
+          "reward": "harmlessness",
+          "shard": 1,
+          "prompts": 1977,
+          "prompts_expected": 1977,
+          "rows": 268872,
+          "trimmed": 1,
+          "removed_response_tokens": 174,
+          "elapsed_seconds": 5422.552568592131,
+          "rows_per_second": 49.58402829643896,
+          "updated_unix": 1790250722.1442854
+        }
+      }
+    ],
+    "controls": [
+      {
+        "path": "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/controls-shard0.json",
+        "value": {
+          "batch": [
+            -0.48912638425827026,
+            -2.518664836883545
+          ],
+          "single": [
+            -0.4891248345375061,
+            -2.5186657905578613
+          ],
+          "max_error": 1.5497207641601562e-06,
+          "limit": 1024,
+          "reward_revision": "dac1612be70cff3a62de4a42793dab3a4cdf5ead"
+        }
+      },
+      {
+        "path": "runs/output-evaluation/hh-rlhf-gpt2-scores/helpfulness/controls-shard1.json",
+        "value": {
+          "batch": [
+            -0.48912638425827026,
+            -2.518664836883545
+          ],
+          "single": [
+            -0.4891248345375061,
+            -2.5186657905578613
+          ],
+          "max_error": 1.5497207641601562e-06,
+          "limit": 1024,
+          "reward_revision": "dac1612be70cff3a62de4a42793dab3a4cdf5ead"
+        }
+      },
+      {
+        "path": "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/controls-shard0.json",
+        "value": {
+          "batch": [
+            0.31788310408592224,
+            2.197537422180176
+          ],
+          "single": [
+            0.3178817927837372,
+            2.1975371837615967
+          ],
+          "max_error": 1.3113021850585938e-06,
+          "limit": 1024,
+          "reward_revision": "b8f2f921817e5975fcde75ae99b6c52646e577f0"
+        }
+      },
+      {
+        "path": "runs/output-evaluation/hh-rlhf-gpt2-scores/harmlessness/controls-shard1.json",
+        "value": {
+          "batch": [
+            0.31788310408592224,
+            2.197537422180176
+          ],
+          "single": [
+            0.3178817927837372,
+            2.1975371837615967
+          ],
+          "max_error": 1.3113021850585938e-06,
+          "limit": 1024,
+          "reward_revision": "b8f2f921817e5975fcde75ae99b6c52646e577f0"
+        }
+      }
+    ]
+  },
+  "analysis": {
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20260924,
+    "summary_sha256": "97fe73239779b6e2a804c174b74e700e95d0dd5b1d2864ac017ce69664e1993d",
+    "cache_sha256": "4921a33f4deced711c92dcc191e3254c235419901ed5fa55464749dcf66d2fbe"
+  },
+  "tests": {
+    "command": "python3.12 -m unittest tests.test_hh_output_replay tests.test_hh_output_profile tests.test_output_replay tests.test_output_profile tests.test_certificate_protocol tests.test_objective_certificate -v",
+    "passed": 18,
+    "failed": 0
+  },
+  "external_artifact_retrieval": "not re-tested; all inventoried local bytes were checksum-verified"
+}

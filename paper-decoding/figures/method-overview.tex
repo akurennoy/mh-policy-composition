@@ -1,0 +1,90 @@
+\RequirePackage{fix-cm}
+\documentclass[border=0pt,tikz]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,times}
+\usetikzlibrary{backgrounds}
+
+\definecolor{ink}{HTML}{202327}
+\definecolor{muted}{HTML}{67717C}
+\definecolor{axis}{HTML}{B1B8C0}
+\definecolor{local}{HTML}{A9B1BA}
+\definecolor{target}{HTML}{2E699C}
+\newcommand{\head}{\bfseries\fontsize{8.7}{10}\selectfont}
+\newcommand{\lab}{\fontsize{8}{9.5}\selectfont}
+\newcommand{\mth}{\fontsize{8.8}{10.5}\selectfont}
+
+\begin{document}
+\begin{tikzpicture}[
+    x=1bp,y=-1bp,
+    every node/.style={inner sep=0pt,outer sep=0pt,text=ink},
+    edge/.style={draw=ink,line width=.55bp},
+    mhcurve/.style={draw=ink,line width=.85bp},
+    sircurve/.style={draw=muted,line width=.75bp,dash pattern=on 2.5bp off 1.6bp}
+]
+\path[use as bounding box] (0,0) rectangle (396,158);
+\begin{scope}[on background layer]
+    \fill[white] (0,0) rectangle (396,158);
+\end{scope}
+
+\node[anchor=base west,font=\head] at (0,9) {Local bias from policy disagreement};
+\node[anchor=base west,font=\head] at (236,9) {Exact error versus budget};
+
+\filldraw[fill=local,draw=muted,line width=.45bp] (5,17) rectangle (11,23);
+\node[anchor=base west,font=\lab] at (15,23) {local $q_w$};
+\draw[target,line width=.8bp] (61,17) rectangle (67,23);
+\node[anchor=base west,font=\lab] at (71,23) {target $\widehat p_w$};
+
+\draw[edge] (110,35) -- (57,57) -- (33,72);
+\draw[edge] (57,57) -- (81,72);
+\draw[edge] (110,35) -- (165,57) -- (141,72);
+\draw[edge] (165,57) -- (189,72);
+\foreach \x/\y in {110/35,57/57,165/57,33/72,81/72,141/72,189/72} {
+    \fill[ink] (\x,\y) circle (1.4bp);
+}
+\node[anchor=base west,font=\mth] at (117,33) {$z=1$};
+\node[anchor=base,font=\mth] at (56,40) {$j=0{:}\ 3/8$};
+\node[anchor=base,font=\mth] at (169,40) {$j=1{:}\ 5/8$};
+\node[anchor=base east,font=\mth] at (47,57) {$z=1$};
+\node[anchor=base west,font=\mth] at (175,57) {$z=3/5$};
+\node[anchor=base,font=\mth] at (57,85) {$\rho=1$};
+\node[anchor=base,font=\mth] at (165,85) {$\rho=3/5$};
+
+\draw[axis,line width=.35bp,densely dotted] (21,98) -- (201,98);
+\node[anchor=base east,font=\lab,text=muted] at (17,101) {$0.25$};
+\node[anchor=base east,font=\lab,text=muted] at (17,126) {$0$};
+\foreach \x/\q/\response in {
+    33/.1875/{(0,-1)},81/.1875/{(0,+1)},
+    141/.3125/{(1,-1)},189/.3125/{(1,+1)}} {
+    \filldraw[fill=local,draw=muted,line width=.45bp]
+        ({\x-10},123) rectangle ({\x-2},{123-100*\q});
+    \draw[target,line width=.8bp]
+        ({\x+2},123) rectangle ({\x+10},98);
+    \node[anchor=base,font=\mth] at (\x,136) {$\response$};
+}
+\draw[axis,line width=.45bp] (21,123) -- (201,123);
+\node[anchor=base,font=\mth] at (110,153)
+    {$\widehat p_w(y)\propto q_w(y)\,\rho_w(y)$};
+
+\node[font=\lab,rotate=90] at (235,81) {KL to target (nats)};
+\foreach \power in {1,4,7,10} {
+    \pgfmathsetmacro{\tickpos}{30+101*(\power-1)/10.6989700043}
+    \draw[axis!45,line width=.35bp] (271,\tickpos) -- (391,\tickpos);
+    \draw[muted,line width=.45bp] (268.5,\tickpos) -- (271,\tickpos);
+    \node[anchor=base east,font=\lab] at (265.5,{\tickpos+2.5}) {$10^{-\power}$};
+}
+\draw[muted,line width=.5bp] (271,30) -- (271,131) -- (391,131);
+\foreach \budget in {1,3,5,7,9} {
+    \pgfmathsetmacro{\tickpos}{271+120*(\budget-.6)/8.8}
+    \draw[muted,line width=.45bp] (\tickpos,131) -- (\tickpos,133.5);
+    \node[anchor=base,font=\lab] at (\tickpos,143.5) {$\budget$};
+}
+\input{method-overview-curves.tex}
+\draw[mhcurve] (278,100) -- (294,100);
+\fill[ink] (286,100) circle (1.7bp);
+\node[anchor=base west,font=\lab] at (300,103) {MH};
+\draw[sircurve] (278,113) -- (294,113);
+\filldraw[fill=white,draw=muted,line width=.55bp] (286,113) circle (1.7bp);
+\node[anchor=base west,font=\lab] at (300,116) {ordinary SIR};
+\node[anchor=base,font=\lab] at (331,155.5) {Candidate budget $M$};
+\end{tikzpicture}
+\end{document}

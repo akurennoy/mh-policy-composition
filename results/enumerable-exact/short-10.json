@@ -1,0 +1,83 @@
+{
+  "config": "short",
+  "rep": 10,
+  "policy_seed": [
+    20260720,
+    3,
+    10
+  ],
+  "includes_sir": true,
+  "rows": [
+    {
+      "budget": 1,
+      "mh_kl": 0.09309745600767125,
+      "greedy_kl": 1.4824271695548585,
+      "sir_kl": 0.09309745600767116
+    },
+    {
+      "budget": 2,
+      "mh_kl": 0.006077408252173292,
+      "greedy_kl": 0.17485724523538815,
+      "sir_kl": 0.019741175692446912
+    },
+    {
+      "budget": 3,
+      "mh_kl": 0.0006384046697112044,
+      "greedy_kl": 0.023760660006166542,
+      "sir_kl": 0.008172450554351507
+    },
+    {
+      "budget": 4,
+      "mh_kl": 7.374187527445187e-05,
+      "greedy_kl": 0.0030793061351763115,
+      "sir_kl": 0.004431621587614152
+    },
+    {
+      "budget": 6,
+      "mh_kl": 1.034004677847374e-06,
+      "greedy_kl": 4.806751682489684e-05,
+      "sir_kl": 0.00189717840457395
+    },
+    {
+      "budget": 9,
+      "mh_kl": 1.8013543759964076e-09,
+      "greedy_kl": 9.021470839600822e-08,
+      "sir_kl": 0.0008219574727696237
+    },
+    {
+      "budget": 13,
+      "mh_kl": 3.9657813220734225e-13,
+      "greedy_kl": 2.077718822224421e-11,
+      "sir_kl": 0.00038773852404208435
+    },
+    {
+      "budget": 21,
+      "mh_kl": 3.580590062115416e-16,
+      "greedy_kl": 3.1297663754349466e-16,
+      "sir_kl": 0.0001465587100389432
+    },
+    {
+      "budget": 33,
+      "mh_kl": 4.0052606387189123e-16,
+      "greedy_kl": 4.675933002343713e-16,
+      "sir_kl": 5.8866655305861524e-05
+    },
+    {
+      "budget": 51,
+      "mh_kl": 4.091230419078034e-16,
+      "greedy_kl": 4.091230419078034e-16,
+      "sir_kl": 2.452192837261902e-05
+    }
+  ],
+  "quadrature": {
+    "normalization_residual": 3.552713678800501e-15,
+    "quadrature_error": 1.036503405029395e-13,
+    "estimated_l1_error": 1.243804086035274e-12,
+    "requested_tolerance": 1e-13,
+    "termination": "Target precision could not be reached due to rounding error.",
+    "roundoff_limited": true,
+    "evaluations": 525,
+    "omitted_lower_mass_bound": 1.0000000000000007e-15,
+    "omitted_upper_mass_bound": 2.6819080063293185e-72
+  }
+}

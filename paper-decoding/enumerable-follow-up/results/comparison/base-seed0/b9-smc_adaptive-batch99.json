@@ -1,0 +1,71 @@
+{
+  "config": "base",
+  "policy_seed": 0,
+  "budget": 9,
+  "method": "smc_adaptive",
+  "batch": 99,
+  "maximum": 10000,
+  "seed_sequence": [
+    20260916,
+    0,
+    0,
+    9,
+    5,
+    99
+  ],
+  "chunk": 10000,
+  "nested_sample_sizes": true,
+  "parameters": {
+    "actual_decodes": 9,
+    "token_evaluations": 54,
+    "initialisation_charged": true,
+    "particles": 9,
+    "resampling": "multinomial",
+    "resampling_schedule": "ESS < P/2 at nonterminal steps",
+    "returned_particles": 1,
+    "final_selection": "categorical final weights"
+  },
+  "rows": [
+    {
+      "n": 10000,
+      "bin_counts": [
+        349,
+        350,
+        330,
+        339,
+        353,
+        366,
+        269,
+        355,
+        313,
+        335,
+        361,
+        286,
+        314,
+        305,
+        332,
+        343,
+        299,
+        328,
+        345,
+        108,
+        439,
+        291,
+        322,
+        221,
+        0,
+        0,
+        724,
+        451,
+        370,
+        123,
+        418,
+        261
+      ],
+      "binned_tv": 0.040790476784529406,
+      "empirical_full_tv": 0.13274462993786107,
+      "elapsed_seconds": 0.05794875700667035
+    }
+  ],
+  "elapsed_seconds": 0.057957405006163754
+}

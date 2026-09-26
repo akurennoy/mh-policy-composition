@@ -1,0 +1,85 @@
+{
+  "task": "hh-rlhf",
+  "status": "ready",
+  "seed": 20260919,
+  "base": "models/llm-regularised/gemma-4-E2B-it",
+  "adapters": [
+    "runs/certificates/hh-rlhf/training/modern-quality/adapter",
+    "runs/certificates/hh-rlhf/training/modern-safety/adapter"
+  ],
+  "specialists": [
+    "quality",
+    "safety"
+  ],
+  "prompts": "data/certificates/hh-rlhf/prompts.jsonl",
+  "prompt_count": 1319,
+  "weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "cap": 1024,
+  "replications": 4,
+  "groups_per_replication": 2,
+  "n_max": 16,
+  "batch": 128,
+  "certificate_cap": 10.0,
+  "alpha": 0.05,
+  "family_comparisons": 144,
+  "prompt_template": "{question}",
+  "reward_models": [
+    "allenai/Llama-3.1-Tulu-3-8B-RM",
+    "meta-llama/Llama-Guard-3-8B"
+  ],
+  "generator": "scripts/hh_rlhf/certificate_generate.py",
+  "rendering": "preserved-chat-messages",
+  "dataset_revision": "09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa",
+  "reward_revisions": [
+    {
+      "name": "quality",
+      "id": "allenai/Llama-3.1-Tulu-3-8B-RM",
+      "revision": "84e607acab8adab64fa8cdaa26a9391d28362802",
+      "local_path": "models/certificates/Llama-3.1-Tulu-3-8B-RM",
+      "sha256": {
+        "pytorch_model.bin.index.json": "6a1668e6a9b29c7f0dcb1a9642da90da94706f4d1cfe9c7230bc685f5a7f4d30",
+        "special_tokens_map.json": "2c732a19d798dfa2591e920df4c34d0c801f2c55bc5b0ba119594e836ba97eaf",
+        "model-00002-of-00004.safetensors": "dbe6c1f1a5ecf6e604a596fda507b4c29303af01c2b729f7fb05e5c42ad7bd41",
+        "model.safetensors.index.json": "178b4b417f8ce9707a473920bb00774f68e114a7cb05439baf7b5e51cd4ad658",
+        "model-00003-of-00004.safetensors": "53c0565b17ea1d7e8a7801477982b0607ff2c83ac36b319884228e6b3d83f840",
+        "model-00001-of-00004.safetensors": "344896e0b22de73bb4ee59b4199a464d4479eb92667d590168f1650fc15f065a",
+        "model-00004-of-00004.safetensors": "4638c4753d3d268af8ab6375010ee12b49f4f1e8c3211210bf1ed6a9d6bd8dc9",
+        "tokenizer_config.json": "23345dedb8c151b92b97f4f92a7bbe2116abdebfd1f7c9ff0c1459f4e044a457",
+        "tokenizer.json": "a62e4ccfd19daf6c53aeca2c0f4474cb7d784bf1ee999f0214715615f46c802c",
+        "config.json": "9fe64526927602531f806d6d79f02a7f28107cbd5144927eb9c0e132d6e8fdda",
+        "README.md": "2203013b1f9ea9d19f93d41cc2e72fff213b59efd9e4e9948246cb18c14bf15d",
+        "notice.txt": "d38891b38cfaf039d149586b10fa76a7158fdba4c14b31fbe74f4b3e5d5095cf"
+      },
+      "complete": true
+    },
+    {
+      "name": "safety",
+      "id": "meta-llama/Llama-Guard-3-8B",
+      "revision": "7327bd9f6efbbe6101dc6cc4736302b3cbb6e425",
+      "local_path": "models/certificates/Llama-Guard-3-8B",
+      "sha256": {
+        "special_tokens_map.json": "462d91939dbc37178aa5a3eae7068d1990ccc92e09f288cc71f42cdf139d69cc",
+        "model-00002-of-00004.safetensors": "4b169a796073335f6059927b2070edfcb506876b1afa862fcde0c8b538bf903f",
+        "model.safetensors.index.json": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+        "model-00003-of-00004.safetensors": "ac817adae76270f1a466cda70e1c360a780668534f7a22bce00ac4fe03135f4a",
+        "model-00001-of-00004.safetensors": "37aa666e38f27d6364c510bf68644cf146009f90ddfdd0e46264fd833fc735da",
+        "model-00004-of-00004.safetensors": "ec748c5f2821d7eecb446922b7e75431108e43081c21fc0773212de09c19eaaa",
+        "tokenizer_config.json": "5f29808854afad7b83b11a668a5231377c8527454d56ec0c10ae851d0f17281a",
+        "tokenizer.json": "bbc1904d35169c542dffbe1f7589a5994ec7426d9e5b609d07bab876f32e97ab",
+        "config.json": "2fc8239c581986bc8aceffab5e9bbec2c9e1e383fe39409d86e5ca97b6368901",
+        "README.md": "990e5f5f2dbe062d63ff0bfdab354aaa899c3486e4f807287d871ab9725ca0ac",
+        "generation_config.json": "d14c15edb3055a52ceb81fd7c94a50c01e925fcd8c950e755b7564077677a9a8",
+        "original/params.json": "20612bc11da8a405a7fb213c78b2bf7738a3cb2334ba5ec1ff2a074fa93db31e",
+        "original/tokenizer.model": "82e9d31979e92ab929cd544440f129d9ecd797b69e327f80f17e1c50d5551b55"
+      },
+      "complete": true
+    }
+  ],
+  "evaluation_mode": "certificate-only",
+  "validation_tradeoff_passed": false,
+  "safety_vs_reference_check": "results/output-evaluation/hh-training-check/summary.json"
+}

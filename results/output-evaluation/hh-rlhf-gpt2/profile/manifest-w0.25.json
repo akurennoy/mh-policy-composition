@@ -1,0 +1,46 @@
+{
+  "config_sha256": "3d84fb681c68c99fb2fec29675837d5932c3ff3b5efee0e215e56185560aa15d",
+  "prompt_ids": [
+    "hh-1243a893651ed1892cd6748033641548b380a170bacf2b050b13ad7de6dc5576",
+    "hh-985734e18aebd7d83a08443e1a2579e433ce80ed495c43b35f2363405e3d8cb8",
+    "hh-adff23bd481dafcd291baa8bfcdaa78df2cf4c0c4a00fba78ecebdc5c77afb05",
+    "hh-cfacd87c9e8b191cd5e5c6ac848171d49da1a6d4e59b67e882b4e698d021db8b",
+    "hh-e4487f2c87b4b36d4edcf6b3bfd7cb2bde3d3d5c5c99eec79e3f2c680a1d41ee",
+    "hh-6d4c4ee4b6e2dced5f351f4cc5f986ec6c7f50a2c81f2e28b9b0e06e05871159",
+    "hh-96d73ef2995f6fb8b72c566fee7a119a729a001584cc589dc59239422faaab66",
+    "hh-d99c85b7771e38c07251175534e2ede21ca0f132c622cc4c7ed71834a1a43b52",
+    "hh-4552ccade033068806edcd557c1696da4db55531c8d1aadbd01d70fc487b5f28",
+    "hh-eed98f7ab3f0743235e0d94a66ef134ead296adab874031ec22663d573442b6b",
+    "hh-9ca14ce7ae88bb258e484b9b860a9dc75457e70ce4daaccceba84957c5efa0f3",
+    "hh-21c210047c6f6169c127342b0aa2dce1eee0bbf1f86d4b74e031c0e0c28669bb",
+    "hh-fdfb30b78d1f2fd64cd608fcd4255e1ddfff49373beca7c231c4f101be4a7b17",
+    "hh-96e1aeae0ebe45c0897cb7aaa6530af0b0b18d0d6eebce0aeaa89aa43445244f",
+    "hh-9c297a0500b10115b5efc037095c9dc9e76395e3ca5718eeda94b654d2357c00",
+    "hh-ae476d433042373b84dd35a6d85538489a17bb8b47c2047846dbf7ee54d9199b"
+  ],
+  "weight": 0.25,
+  "budgets": [
+    1,
+    3,
+    9
+  ],
+  "repetitions": 3,
+  "warmup": "one full M=9 group for this weight, excluded from timings",
+  "source_sha256": {
+    "scripts/output_evaluation/hh_serving_profile.py": "739e4a14f8d3ea4ab82900f49a173dab63f7aa679460c90a02b65f31d5bcf887",
+    "scripts/output_evaluation/hh_replay.py": "96ec09f3285925047992e1f02ffadbf94c62536abbcaaeb7c2925ea8855e5fd3",
+    "scripts/hh_rlhf/certificate_generate.py": "429d1fcdc929df2e6b25c21aa53502ab5a6269746afbacea8a6081a9c5ac728f",
+    "harness/gemma_product.py": "cfa389a1e830c0fd5b4bdfd623f8ea21c83ff71aee1954829f4720c0b4680184",
+    "harness/regularised_objective.py": "8f30e5d5ab105f6a4a8fd6583488e3a0a6dd37bd41ae60206f99b783bae6ac10"
+  },
+  "input_sha256": {
+    "data/certificates/hh-rlhf/prompts.jsonl": "22b3acbd15e84a0fc59ac83fa2414ed3931367d281fbd63b8f5e13e56912c16e",
+    "runs/certificates/hh-rlhf/training/helpfulness/adapter/adapter_model.safetensors": "bb638f1cebccb967645d31df6ed7596eab1c074b7b7fa5fc647049f1f4ba2da5",
+    "runs/certificates/hh-rlhf/training/harmlessness/adapter/adapter_model.safetensors": "dfaff1a7f93d13cee779df3a74f1a319ec1db9c78ccfd56ceef634628f120155"
+  },
+  "dtype": "float32",
+  "cap": 512,
+  "rendering": "preserved HH chat messages, reasoning disabled",
+  "sampling": "full-support product, both component evaluations, no top-k or top-p",
+  "device": "0"
+}

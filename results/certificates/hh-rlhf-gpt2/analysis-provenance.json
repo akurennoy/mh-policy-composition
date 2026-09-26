@@ -1,0 +1,17 @@
+{
+  "command": [
+    "scripts/certificates/analyse.py",
+    "--config",
+    "experiments/certificates/hh-rlhf-gpt2.json"
+  ],
+  "source_sha256": {
+    "scripts/certificates/analyse.py": "6fcebfa5983dae6600810d22479217fd250f867682c9731cc11210d89987ec0f",
+    "scripts/certificates/common.py": "dcb6e2f99a7274c7dd92168531592a6906590959f70026802b20a10621137824",
+    "harness/objective_certificate.py": "aacfc0c3f41040240bb586f70187f25a047838feab9cd015762331a73585e6bb",
+    "harness/regularised_objective.py": "8f30e5d5ab105f6a4a8fd6583488e3a0a6dd37bd41ae60206f99b783bae6ac10"
+  },
+  "wrapper": "scripts/hh_rlhf/gpt2_certificate_analyse.py",
+  "wrapper_sha256": "76f8df2fdc6dad9ce8ee51373e78ad2a5a319d43bf79d4302c5cf27ed62cd0ad",
+  "certificate_scope": "Standalone simultaneous bound: three GPT-2-specialist weights x 16 budgets",
+  "family_comparisons": 48
+}

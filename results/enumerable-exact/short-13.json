@@ -1,0 +1,83 @@
+{
+  "config": "short",
+  "rep": 13,
+  "policy_seed": [
+    20260720,
+    3,
+    13
+  ],
+  "includes_sir": true,
+  "rows": [
+    {
+      "budget": 1,
+      "mh_kl": 0.05707517096638666,
+      "greedy_kl": 2.192295246667408,
+      "sir_kl": 0.05707517096638748
+    },
+    {
+      "budget": 2,
+      "mh_kl": 0.0041158395543419235,
+      "greedy_kl": 0.06722470938757474,
+      "sir_kl": 0.01484816967660895
+    },
+    {
+      "budget": 3,
+      "mh_kl": 0.00043884685356109995,
+      "greedy_kl": 0.004251074452322845,
+      "sir_kl": 0.00654126458742765
+    },
+    {
+      "budget": 4,
+      "mh_kl": 5.57475408675558e-05,
+      "greedy_kl": 0.00044014030191505144,
+      "sir_kl": 0.0036452013252052176
+    },
+    {
+      "budget": 6,
+      "mh_kl": 1.1036162773602859e-06,
+      "greedy_kl": 7.664077408646062e-06,
+      "sir_kl": 0.0015998662239104754
+    },
+    {
+      "budget": 9,
+      "mh_kl": 4.074184917888146e-09,
+      "greedy_kl": 2.5511059159147748e-08,
+      "sir_kl": 0.000703955310243495
+    },
+    {
+      "budget": 13,
+      "mh_kl": 3.3869140781534618e-12,
+      "greedy_kl": 1.939334577077825e-11,
+      "sir_kl": 0.0003351204365275931
+    },
+    {
+      "budget": 21,
+      "mh_kl": -7.245347533227593e-16,
+      "greedy_kl": -6.721219754070735e-16,
+      "sir_kl": 0.00012763796218463177
+    },
+    {
+      "budget": 33,
+      "mh_kl": -7.492652968873415e-16,
+      "greedy_kl": -7.259714109607616e-16,
+      "sir_kl": 5.149359271598166e-05
+    },
+    {
+      "budget": 51,
+      "mh_kl": -7.823161696071726e-16,
+      "greedy_kl": -5.9674639256768e-16,
+      "sir_kl": 2.150839766531967e-05
+    }
+  ],
+  "quadrature": {
+    "normalization_residual": 1.1102230246251565e-16,
+    "quadrature_error": 9.002461290630746e-14,
+    "estimated_l1_error": 1.0802953548756896e-12,
+    "requested_tolerance": 1e-13,
+    "termination": "Target precision could not be reached due to rounding error.",
+    "roundoff_limited": true,
+    "evaluations": 483,
+    "omitted_lower_mass_bound": 1.0000000000000007e-15,
+    "omitted_upper_mass_bound": 2.277428234184558e-75
+  }
+}

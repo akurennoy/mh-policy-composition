@@ -1,0 +1,52 @@
+\paragraph{Observable output trade-offs.}
+We replay the same fresh pools to compare the local decoder, MH, SIR, and
+majority voting at $M\in\{1,2,3,5,9,17\}$. SIR outcomes are computed exactly by averaging over its conditional
+selection probabilities; MH replays the saved acceptance uniforms.
+At $M=17$, MH accuracy is $89.68\%$, $90.15\%$, and $90.29\%$ for $w_1=0.25$, $0.5$, and $0.75$,
+versus $88.50\%$, $88.88\%$, and $89.16\%$ for the local decoder. Mean returned lengths
+fall from 260, 292, and 330 tokens to 244, 264, and 288. MH--SIR accuracy differences
+are small: their paired 95\% intervals include zero at all three weights.
+MH nevertheless selects responses with higher expected $\log\rho$, by approximately
+$0.083$, $0.102$, and $0.096$ nats (paired intervals exclude zero). This quantity
+describes the selection mechanism; it is not an estimate of KL or consensus-objective improvement.
+Majority voting gives higher accuracy ($91.24\%$, $91.31\%$, and $91.48\%$), while
+returning longer responses (256, 287, and 324 tokens). It is a task-specific baseline
+at the same budget, not a sampler for the composed distribution. We do not claim an improvement over the accuracy--length frontier
+obtained by retuning the local decoder's weights.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/gsm8k-output-tradeoff.pdf}
+\caption{Accuracy and returned length on the same GSM8K pools. Labels mark
+candidate budgets; all methods agree at $M=1$. Curves connect tested budgets,
+not a retuned frontier. Invalid and capped outputs remain included. Full
+paired prompt-bootstrap intervals and cost measurements appear in
+Appendix~\ref{app:output-evaluation}. The consensus guarantee is established separately by the
+certificates in Figure~\ref{fig:toy} (right).}
+\label{fig:gsm8k-output-tradeoff}
+\end{figure}
+
+\paragraph{Serving cost.}
+Selection pays for all generated candidates, including discarded responses.
+For example, $M=9$ uses approximately 2,340, 2,624, and 2,977 generated response tokens
+per returned answer for $w_1=0.25$, $0.5$, and $0.75$. Table~\ref{tab:gsm8k-serving-cost}
+profiles actual end-to-end generation and selection on one H200, including
+both component-policy evaluations. These serving batches contain one prompt
+and $M$ responses, distinct from the larger batches used for the certificate evaluation.
+\begin{table}[t]\centering\small
+\begin{tabular}{rrrr}\toprule $w_1$ & $M$ & MH mean latency (s) & Peak allocated (GB)\\\midrule
+0.25 & 1 & 17.47 & 41.12\\
+0.25 & 3 & 20.25 & 41.24\\
+0.25 & 9 & 22.53 & 41.57\\
+0.5 & 1 & 21.11 & 41.13\\
+0.5 & 3 & 25.30 & 41.25\\
+0.5 & 9 & 27.99 & 41.61\\
+0.75 & 1 & 21.45 & 41.13\\
+0.75 & 3 & 25.10 & 41.25\\
+0.75 & 9 & 28.90 & 41.65\\
+\bottomrule\end{tabular}
+\caption{Measured serving cost on a single H200 GPU, using 16 hash-selected prompts and three
+timed repetitions per prompt, budget, and weight after warm-up. Model loading is
+reported separately in the artifacts. Raw timing repetitions and all methods'
+selection overheads are retained.}\label{tab:gsm8k-serving-cost}
+\end{table}

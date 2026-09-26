@@ -1,0 +1,45 @@
+{
+  "arguments": {
+    "candidates": "runs/llm-regularised/binary1024-training-candidates",
+    "reward": "short",
+    "beta": 0.1,
+    "rank": 16,
+    "lr": 5e-06,
+    "batch": 4,
+    "accumulation": 8,
+    "epochs": 1,
+    "benchmark_steps": 0,
+    "max_pairs": 10000,
+    "run_name": "brevity1024-short-beta0.1-r16",
+    "resume": null
+  },
+  "seed": 20260915,
+  "counts": {
+    "candidate_prompts": 4000,
+    "usable_prompts": 3949,
+    "informative_pairs": 22909,
+    "selected_pairs": 10000
+  },
+  "training_signature": {
+    "beta": 0.1,
+    "rank": 16,
+    "lr": 5e-06,
+    "batch": 4,
+    "accumulation": 8,
+    "epochs": 1,
+    "seed": 20260915,
+    "pair_fingerprint": "5c28efb7d8983b0e44a77b6f0ca6d785c9b6e1d6047ce446ff4e03df30e4c73e",
+    "attention_mask": "padded-query-self-edge-v1"
+  },
+  "source_sha256": "2b77078705a870bc644ab7c308f21427e8fb7aac8641b03d8cf4bf658ae41d33",
+  "checkpoint_revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
+  "lora_targets": "model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q_proj|k_proj|v_proj|o_proj)|mlp\\.(gate_proj|up_proj|down_proj))",
+  "reference": "same frozen base checkpoint, adapters disabled",
+  "response_convention": "raw prompt and generated tokens, including actual EOS; no retokenisation",
+  "trainable_parameters": 24158208,
+  "initial_step": 0,
+  "status": "complete",
+  "steps": 2500,
+  "elapsed_seconds": 4145.721731703961,
+  "peak_memory_gb": 52.975043584
+}

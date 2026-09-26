@@ -1,0 +1,171 @@
+{
+  "metrics": [
+    {
+      "policy": "reference",
+      "accuracy": 0.8671875,
+      "short256": 0.181640625,
+      "correct_and_short256": 0.1640625,
+      "mean_tokens": 417.365234375,
+      "cap_rate": 0.03125,
+      "invalid_rate": 0.037109375,
+      "empty_rate": 0.0,
+      "responses": 512,
+      "cap_count": 16
+    },
+    {
+      "policy": "old_accuracy",
+      "accuracy": 0.875,
+      "short256": 0.31640625,
+      "correct_and_short256": 0.26953125,
+      "mean_tokens": 361.974609375,
+      "cap_rate": 0.017578125,
+      "invalid_rate": 0.021484375,
+      "empty_rate": 0.0,
+      "responses": 512,
+      "cap_count": 9
+    },
+    {
+      "policy": "old_continuous_brevity",
+      "accuracy": 0.818359375,
+      "short256": 0.640625,
+      "correct_and_short256": 0.51953125,
+      "mean_tokens": 245.853515625,
+      "cap_rate": 0.00390625,
+      "invalid_rate": 0.03125,
+      "empty_rate": 0.0,
+      "responses": 512,
+      "cap_count": 2
+    },
+    {
+      "policy": "new_accuracy",
+      "accuracy": 0.857421875,
+      "short256": 0.1953125,
+      "correct_and_short256": 0.181640625,
+      "mean_tokens": 410.775390625,
+      "cap_rate": 0.03125,
+      "invalid_rate": 0.0390625,
+      "empty_rate": 0.0,
+      "responses": 512,
+      "cap_count": 16
+    },
+    {
+      "policy": "new_binary_brevity",
+      "accuracy": 0.8515625,
+      "short256": 0.51171875,
+      "correct_and_short256": 0.4453125,
+      "mean_tokens": 298.353515625,
+      "cap_rate": 0.015625,
+      "invalid_rate": 0.02734375,
+      "empty_rate": 0.0,
+      "responses": 512,
+      "cap_count": 8
+    }
+  ],
+  "contrasts": [
+    {
+      "policy": "new_binary_brevity",
+      "baseline": "new_accuracy",
+      "accuracy_delta": -0.005859375,
+      "accuracy_ci": [
+        -0.041015625,
+        0.029296875
+      ],
+      "short256_delta": 0.31640625,
+      "short256_ci": [
+        0.255810546875,
+        0.380859375
+      ]
+    },
+    {
+      "policy": "new_accuracy",
+      "baseline": "old_accuracy",
+      "accuracy_delta": -0.017578125,
+      "accuracy_ci": [
+        -0.0390625,
+        0.001953125
+      ],
+      "short256_delta": -0.12109375,
+      "short256_ci": [
+        -0.166015625,
+        -0.08002929687500027
+      ]
+    },
+    {
+      "policy": "new_binary_brevity",
+      "baseline": "old_continuous_brevity",
+      "accuracy_delta": 0.033203125,
+      "accuracy_ci": [
+        -0.005859375,
+        0.0703125
+      ],
+      "short256_delta": -0.12890625,
+      "short256_ci": [
+        -0.177734375,
+        -0.0859375
+      ]
+    },
+    {
+      "policy": "new_accuracy",
+      "baseline": "reference",
+      "accuracy_delta": -0.009765625,
+      "accuracy_ci": [
+        -0.0234375,
+        0.00390625
+      ],
+      "short256_delta": 0.013671875,
+      "short256_ci": [
+        -0.005859375,
+        0.033203125
+      ]
+    },
+    {
+      "policy": "new_binary_brevity",
+      "baseline": "reference",
+      "accuracy_delta": -0.015625,
+      "accuracy_ci": [
+        -0.046875,
+        0.015625
+      ],
+      "short256_delta": 0.330078125,
+      "short256_ci": [
+        0.267578125,
+        0.39458007812499973
+      ]
+    }
+  ],
+  "training": {
+    "correct": {
+      "counts": {
+        "candidate_prompts": 4000,
+        "usable_prompts": 453,
+        "informative_pairs": 1485,
+        "selected_pairs": 1485
+      },
+      "steps": 372,
+      "elapsed_seconds": 758.8690742929466,
+      "peak_memory_gb": 52.943424512,
+      "adapter": "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter"
+    },
+    "short256": {
+      "counts": {
+        "candidate_prompts": 4000,
+        "usable_prompts": 684,
+        "informative_pairs": 2239,
+        "selected_pairs": 2239
+      },
+      "steps": 560,
+      "elapsed_seconds": 805.2592996149324,
+      "peak_memory_gb": 51.133424128,
+      "adapter": "runs/llm-regularised/training/binary1024-short256-beta0.1-r16/adapter"
+    }
+  },
+  "specialist_quality": {
+    "brevity_gain_supported": true,
+    "accuracy_cost_supported": false,
+    "tradeoff_established": false,
+    "criterion": "Directional evidence from the prespecified paired prompt contrast: more brevity and less accuracy, with both pointwise 95% intervals excluding zero. This is an exploratory quality assessment, not proof of a frontier."
+  },
+  "design": "128 held-out validation prompts, four responses each. Cap1024, strict L<256 including EOS. Existing reference/old-specialist cap1024 samples reused; same decoding settings and prompt IDs.",
+  "intervals": "95% pointwise paired prompt bootstrap, 2000 draws. Exploratory validation; no official test.",
+  "training_method": "DPO discards ties and uses reward ordering; this does not train an exact optimum of a numeric reward objective."
+}

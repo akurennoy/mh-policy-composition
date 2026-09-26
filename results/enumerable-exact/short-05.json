@@ -1,0 +1,83 @@
+{
+  "config": "short",
+  "rep": 5,
+  "policy_seed": [
+    20260720,
+    3,
+    5
+  ],
+  "includes_sir": true,
+  "rows": [
+    {
+      "budget": 1,
+      "mh_kl": 0.011505926503526952,
+      "greedy_kl": 1.4559763622902802,
+      "sir_kl": 0.01150592650352646
+    },
+    {
+      "budget": 2,
+      "mh_kl": 0.000319721425713862,
+      "greedy_kl": 0.009901485225824663,
+      "sir_kl": 0.0029056576259632177
+    },
+    {
+      "budget": 3,
+      "mh_kl": 1.6310775262042346e-05,
+      "greedy_kl": 0.0003179035914633397,
+      "sir_kl": 0.0012984714288212466
+    },
+    {
+      "budget": 4,
+      "mh_kl": 9.239195025039816e-07,
+      "greedy_kl": 1.6308569008934622e-05,
+      "sir_kl": 0.0007326546179263907
+    },
+    {
+      "budget": 6,
+      "mh_kl": 4.058222437483154e-09,
+      "greedy_kl": 5.7329548847415276e-08,
+      "sir_kl": 0.00032670084693752193
+    },
+    {
+      "budget": 9,
+      "mh_kl": 3.3838071286061378e-12,
+      "greedy_kl": 3.212669897885769e-11,
+      "sir_kl": 0.00014553394305703805
+    },
+    {
+      "budget": 13,
+      "mh_kl": 8.60042433285059e-16,
+      "greedy_kl": 5.035272689593516e-15,
+      "sir_kl": 6.985363982258633e-05
+    },
+    {
+      "budget": 21,
+      "mh_kl": 1.1091793496667084e-16,
+      "greedy_kl": 2.499600997724576e-16,
+      "sir_kl": 2.6802830796836307e-05
+    },
+    {
+      "budget": 33,
+      "mh_kl": 9.602212371157431e-17,
+      "greedy_kl": 2.323494848705795e-16,
+      "sir_kl": 1.0862128858590185e-05
+    },
+    {
+      "budget": 51,
+      "mh_kl": 1.6542546139902784e-16,
+      "greedy_kl": 2.7295226341028515e-16,
+      "sir_kl": 4.549913185202762e-06
+    }
+  ],
+  "quadrature": {
+    "normalization_residual": 2.220446049250313e-16,
+    "quadrature_error": 1.1405244662037345e-13,
+    "estimated_l1_error": 1.3686293594444813e-12,
+    "requested_tolerance": 1e-13,
+    "termination": "Target precision could not be reached due to rounding error.",
+    "roundoff_limited": true,
+    "evaluations": 441,
+    "omitted_lower_mass_bound": 1.0000000000000007e-15,
+    "omitted_upper_mass_bound": 9.034812808872523e-74
+  }
+}

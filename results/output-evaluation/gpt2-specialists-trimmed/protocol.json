@@ -1,0 +1,20 @@
+{
+  "scoring": "preserve full prompt; trim only response tokens to 1,024 total GPT-2 tokens",
+  "specialists": [
+    "helpfulness",
+    "harmlessness"
+  ],
+  "response_generation_cap": 512,
+  "selection_prompts": 500,
+  "confirmation": "untouched 500 prompts, opened only after joint selection pass",
+  "gate": "both paired prompt Student-t 95% lower endpoints positive; degeneration <=1%",
+  "gpus": [
+    2,
+    3
+  ],
+  "source_sha256": {
+    "scripts/hh_rlhf/gpt2_trimmed_tradeoff.py": "1b26b5209bed11a1bd9c8303fe6ed300b3c134aa8178719b06cce94fd9152013",
+    "scripts/hh_rlhf/score_gpt2_trimmed.py": "2806a4890c66f7370b2db2cd891bef0fd74b07ed3ae5d2596b514c9803d910ad",
+    "scripts/hh_rlhf/development_candidates.py": "871f183695af928b7a06a8eb50b181eb4ba6e12b0e5d65bb7fed9ec5e5d92de8"
+  }
+}

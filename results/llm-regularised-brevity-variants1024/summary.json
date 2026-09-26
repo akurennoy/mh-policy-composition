@@ -1,0 +1,424 @@
+{
+  "metrics": [
+    {
+      "policy": "accuracy",
+      "accuracy": 0.857421875,
+      "mean_tokens": 410.775390625,
+      "below128": 0.0,
+      "below256": 0.1953125,
+      "cap_rate": 0.03125,
+      "invalid_rate": 0.0390625,
+      "empty_rate": 0.0,
+      "correct_below128": 0.0,
+      "correct_below256": 0.181640625,
+      "responses": 512,
+      "cap_count": 16
+    },
+    {
+      "policy": "binary256",
+      "accuracy": 0.8515625,
+      "mean_tokens": 298.353515625,
+      "below128": 0.015625,
+      "below256": 0.51171875,
+      "cap_rate": 0.015625,
+      "invalid_rate": 0.02734375,
+      "empty_rate": 0.0,
+      "correct_below128": 0.015625,
+      "correct_below256": 0.4453125,
+      "responses": 512,
+      "cap_count": 8
+    },
+    {
+      "policy": "binary128",
+      "accuracy": 0.865234375,
+      "mean_tokens": 416.099609375,
+      "below128": 0.0,
+      "below256": 0.185546875,
+      "cap_rate": 0.029296875,
+      "invalid_rate": 0.03515625,
+      "empty_rate": 0.0,
+      "correct_below128": 0.0,
+      "correct_below256": 0.169921875,
+      "responses": 512,
+      "cap_count": 15
+    },
+    {
+      "policy": "continuous",
+      "accuracy": 0.826171875,
+      "mean_tokens": 260.087890625,
+      "below128": 0.029296875,
+      "below256": 0.611328125,
+      "cap_rate": 0.001953125,
+      "invalid_rate": 0.0234375,
+      "empty_rate": 0.0,
+      "correct_below128": 0.01953125,
+      "correct_below256": 0.5,
+      "responses": 512,
+      "cap_count": 1
+    }
+  ],
+  "contrasts": [
+    {
+      "policy": "binary256",
+      "baseline": "accuracy",
+      "accuracy_delta": -0.005859375,
+      "accuracy_ci": [
+        -0.041015625,
+        0.029296875
+      ],
+      "mean_tokens_delta": -112.421875,
+      "mean_tokens_ci": [
+        -130.19384765625,
+        -94.67563476562503
+      ],
+      "below128_delta": 0.015625,
+      "below128_ci": [
+        0.001953125,
+        0.037109375
+      ],
+      "below256_delta": 0.31640625,
+      "below256_ci": [
+        0.255810546875,
+        0.380859375
+      ],
+      "cap_rate_delta": -0.015625,
+      "cap_rate_ci": [
+        -0.03515625,
+        0.001953125
+      ],
+      "invalid_rate_delta": -0.01171875,
+      "invalid_rate_ci": [
+        -0.03125,
+        0.005859375
+      ],
+      "empty_rate_delta": 0.0,
+      "empty_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "correct_below128_delta": 0.015625,
+      "correct_below128_ci": [
+        0.001953125,
+        0.037109375
+      ],
+      "correct_below256_delta": 0.263671875,
+      "correct_below256_ci": [
+        0.205078125,
+        0.326171875
+      ],
+      "accuracy_length_tradeoff_supported": false
+    },
+    {
+      "policy": "binary128",
+      "baseline": "accuracy",
+      "accuracy_delta": 0.0078125,
+      "accuracy_ci": [
+        -0.0078125,
+        0.0234375
+      ],
+      "mean_tokens_delta": 5.32421875,
+      "mean_tokens_ci": [
+        -4.619970703125,
+        14.606054687499997
+      ],
+      "below128_delta": 0.0,
+      "below128_ci": [
+        0.0,
+        0.0
+      ],
+      "below256_delta": -0.009765625,
+      "below256_ci": [
+        -0.02734375,
+        0.005859375
+      ],
+      "cap_rate_delta": -0.001953125,
+      "cap_rate_ci": [
+        -0.015625,
+        0.01171875
+      ],
+      "invalid_rate_delta": -0.00390625,
+      "invalid_rate_ci": [
+        -0.021484375,
+        0.01171875
+      ],
+      "empty_rate_delta": 0.0,
+      "empty_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "correct_below128_delta": 0.0,
+      "correct_below128_ci": [
+        0.0,
+        0.0
+      ],
+      "correct_below256_delta": -0.01171875,
+      "correct_below256_ci": [
+        -0.029296875,
+        0.0020019531249997335
+      ],
+      "accuracy_length_tradeoff_supported": false
+    },
+    {
+      "policy": "continuous",
+      "baseline": "accuracy",
+      "accuracy_delta": -0.03125,
+      "accuracy_ci": [
+        -0.0703125,
+        0.005859375
+      ],
+      "mean_tokens_delta": -150.6875,
+      "mean_tokens_ci": [
+        -172.099365234375,
+        -130.934228515625
+      ],
+      "below128_delta": 0.029296875,
+      "below128_ci": [
+        0.0078125,
+        0.056640625
+      ],
+      "below256_delta": 0.416015625,
+      "below256_ci": [
+        0.345703125,
+        0.486328125
+      ],
+      "cap_rate_delta": -0.029296875,
+      "cap_rate_ci": [
+        -0.056640625,
+        -0.0078125
+      ],
+      "invalid_rate_delta": -0.015625,
+      "invalid_rate_ci": [
+        -0.04296875,
+        0.009765625
+      ],
+      "empty_rate_delta": 0.0,
+      "empty_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "correct_below128_delta": 0.01953125,
+      "correct_below128_ci": [
+        0.00390625,
+        0.041015625
+      ],
+      "correct_below256_delta": 0.318359375,
+      "correct_below256_ci": [
+        0.248046875,
+        0.384765625
+      ],
+      "accuracy_length_tradeoff_supported": false
+    },
+    {
+      "policy": "binary128",
+      "baseline": "binary256",
+      "accuracy_delta": 0.013671875,
+      "accuracy_ci": [
+        -0.015625,
+        0.044921875
+      ],
+      "mean_tokens_delta": 117.74609375,
+      "mean_tokens_ci": [
+        100.462646484375,
+        137.19179687499997
+      ],
+      "below128_delta": -0.015625,
+      "below128_ci": [
+        -0.037109375,
+        -0.001953125
+      ],
+      "below256_delta": -0.326171875,
+      "below256_ci": [
+        -0.390625,
+        -0.263671875
+      ],
+      "cap_rate_delta": 0.013671875,
+      "cap_rate_ci": [
+        0.001953125,
+        0.029296875
+      ],
+      "invalid_rate_delta": 0.0078125,
+      "invalid_rate_ci": [
+        -0.0078125,
+        0.025390625
+      ],
+      "empty_rate_delta": 0.0,
+      "empty_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "correct_below128_delta": -0.015625,
+      "correct_below128_ci": [
+        -0.037109375,
+        -0.001953125
+      ],
+      "correct_below256_delta": -0.275390625,
+      "correct_below256_ci": [
+        -0.3359375,
+        -0.216796875
+      ],
+      "accuracy_length_tradeoff_supported": false
+    },
+    {
+      "policy": "continuous",
+      "baseline": "binary256",
+      "accuracy_delta": -0.025390625,
+      "accuracy_ci": [
+        -0.056640625,
+        0.0020019531249997335
+      ],
+      "mean_tokens_delta": -38.265625,
+      "mean_tokens_ci": [
+        -51.40771484375,
+        -27.181201171875003
+      ],
+      "below128_delta": 0.013671875,
+      "below128_ci": [
+        -0.001953125,
+        0.03515625
+      ],
+      "below256_delta": 0.099609375,
+      "below256_ci": [
+        0.0625,
+        0.140625
+      ],
+      "cap_rate_delta": -0.013671875,
+      "cap_rate_ci": [
+        -0.03125,
+        -0.001953125
+      ],
+      "invalid_rate_delta": -0.00390625,
+      "invalid_rate_ci": [
+        -0.01953125,
+        0.009765625
+      ],
+      "empty_rate_delta": 0.0,
+      "empty_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "correct_below128_delta": 0.00390625,
+      "correct_below128_ci": [
+        -0.00390625,
+        0.013671875
+      ],
+      "correct_below256_delta": 0.0546875,
+      "correct_below256_ci": [
+        0.01953125,
+        0.095703125
+      ],
+      "accuracy_length_tradeoff_supported": false
+    },
+    {
+      "policy": "continuous",
+      "baseline": "binary128",
+      "accuracy_delta": -0.0390625,
+      "accuracy_ci": [
+        -0.078125,
+        -0.00390625
+      ],
+      "mean_tokens_delta": -156.01171875,
+      "mean_tokens_ci": [
+        -177.9978515625,
+        -136.31025390625
+      ],
+      "below128_delta": 0.029296875,
+      "below128_ci": [
+        0.0078125,
+        0.056640625
+      ],
+      "below256_delta": 0.42578125,
+      "below256_ci": [
+        0.353515625,
+        0.49418945312499973
+      ],
+      "cap_rate_delta": -0.02734375,
+      "cap_rate_ci": [
+        -0.05078125,
+        -0.009765625
+      ],
+      "invalid_rate_delta": -0.01171875,
+      "invalid_rate_ci": [
+        -0.03515625,
+        0.009814453124999734
+      ],
+      "empty_rate_delta": 0.0,
+      "empty_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "correct_below128_delta": 0.01953125,
+      "correct_below128_ci": [
+        0.00390625,
+        0.041015625
+      ],
+      "correct_below256_delta": 0.330078125,
+      "correct_below256_ci": [
+        0.259765625,
+        0.39453125
+      ],
+      "accuracy_length_tradeoff_supported": true
+    }
+  ],
+  "training": {
+    "accuracy": {
+      "counts": {
+        "candidate_prompts": 4000,
+        "usable_prompts": 453,
+        "informative_pairs": 1485,
+        "selected_pairs": 1485
+      },
+      "microbatches": 372,
+      "optimizer_updates": 47,
+      "elapsed_seconds": 758.8690742929466,
+      "peak_memory_gb": 52.943424512,
+      "adapter": "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter"
+    },
+    "binary256": {
+      "counts": {
+        "candidate_prompts": 4000,
+        "usable_prompts": 684,
+        "informative_pairs": 2239,
+        "selected_pairs": 2239
+      },
+      "microbatches": 560,
+      "optimizer_updates": 70,
+      "elapsed_seconds": 805.2592996149324,
+      "peak_memory_gb": 51.133424128,
+      "adapter": "runs/llm-regularised/training/binary1024-short256-beta0.1-r16/adapter"
+    },
+    "binary128": {
+      "counts": {
+        "candidate_prompts": 4000,
+        "usable_prompts": 24,
+        "informative_pairs": 75,
+        "selected_pairs": 75
+      },
+      "microbatches": 19,
+      "optimizer_updates": 3,
+      "elapsed_seconds": 27.41187745705247,
+      "peak_memory_gb": 25.608088576,
+      "adapter": "runs/llm-regularised/training/brevity1024-short128-beta0.1-r16/adapter"
+    },
+    "continuous": {
+      "counts": {
+        "candidate_prompts": 4000,
+        "usable_prompts": 3949,
+        "informative_pairs": 22909,
+        "selected_pairs": 10000
+      },
+      "microbatches": 2500,
+      "optimizer_updates": 313,
+      "elapsed_seconds": 4145.721731703961,
+      "peak_memory_gb": 52.975043584,
+      "adapter": "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter"
+    }
+  },
+  "design": "Same fresh cap1024 reference candidate pool, 4000 prompts x4 candidates; same base, seed, beta0.1, rank16, lr5e-6, one epoch, batch4 accumulation8, at most10000 pairs. Validation128 prompts x4 responses; temperature1 top-p.95 top-k64 BF16 cap1024.",
+  "limitations": [
+    "Exploratory pointwise paired prompt bootstrap intervals (2000 draws); three reward variants compared.",
+    "Different tie rates yield different numbers of pairs and optimizer updates; observed differences do not isolate reward shape at matched training compute.",
+    "DPO uses reward ordering only. Continuous -L/1024 means shorter responses are preferred; numeric magnitudes are discarded.",
+    "Binary128 has only75 informative pairs in this pool; lack of effect would not establish lack of an attainable trade-off."
+  ],
+  "official_test_accessed": false
+}

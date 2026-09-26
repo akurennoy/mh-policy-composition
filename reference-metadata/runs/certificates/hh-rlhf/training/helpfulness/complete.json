@@ -1,0 +1,51 @@
+{
+  "arguments": {
+    "candidates": "runs/certificates/hh-rlhf/candidates/reference-train-cap512",
+    "reward": "helpfulness",
+    "score_subdir": "scored",
+    "pins": "data/certificates/hh-rlhf/pins.json",
+    "beta": 0.1,
+    "rank": 16,
+    "lr": 5e-06,
+    "batch": 4,
+    "accumulation": 8,
+    "epochs": 1,
+    "benchmark_steps": 0,
+    "max_pairs": 10000,
+    "run_name": "helpfulness",
+    "resume": "runs/certificates/hh-rlhf/training/helpfulness/step-800"
+  },
+  "seed": 20260921,
+  "counts": {
+    "candidate_prompts": 4000,
+    "usable_prompts": 3924,
+    "informative_pairs": 22936,
+    "selected_pairs": 10000,
+    "overflow_candidates": 31
+  },
+  "training_signature": {
+    "beta": 0.1,
+    "rank": 16,
+    "lr": 5e-06,
+    "batch": 4,
+    "accumulation": 8,
+    "epochs": 1,
+    "seed": 20260921,
+    "pair_fingerprint": "d34ebace2b00f9d8eeaba8b480f0c83db6e50191441b3e359e0a958b3c1eea91",
+    "attention_mask": "padded-query-self-edge-v1"
+  },
+  "source_sha256": "f943e7eb46142a7d9e78607decd27e1e460edd264286ef903b44b93ce21c22f4",
+  "reward_pins_sha256": "12d764f9a93b1a5ce35eb72bd6936ce42bb41fe968a6ced836f1397c8d16f8be",
+  "split_manifest_sha256": "7d58ea8d877e36be59404f23fc520db7675f7f9b278190c75896ebd859c8a02d",
+  "numerical_helpers_sha256": "2b77078705a870bc644ab7c308f21427e8fb7aac8641b03d8cf4bf658ae41d33",
+  "checkpoint_revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
+  "lora_targets": "model\\.language_model\\.layers\\.\\d+\\.(self_attn\\.(q_proj|k_proj|v_proj|o_proj)|mlp\\.(gate_proj|up_proj|down_proj))",
+  "reference": "same frozen base checkpoint, adapters disabled",
+  "response_convention": "raw prompt and generated tokens, including actual EOS; no retokenisation",
+  "trainable_parameters": 24158208,
+  "initial_step": 800,
+  "status": "complete",
+  "steps": 2500,
+  "elapsed_seconds": 2628.7065684061963,
+  "peak_memory_gb": 45.826685952
+}

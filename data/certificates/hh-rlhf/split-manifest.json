@@ -1,0 +1,2792 @@
+{
+  "pins": {
+    "dataset": {
+      "id": "Anthropic/hh-rlhf",
+      "revision": "09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa"
+    },
+    "reward_models": [
+      {
+        "id": "Ray2333/gpt2-large-helpful-reward_model",
+        "revision": "dac1612be70cff3a62de4a42793dab3a4cdf5ead",
+        "local_path": "models/certificates/gpt2-large-helpful-reward_model",
+        "sha256": {
+          "special_tokens_map.json": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7",
+          "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+          "tokenizer_config.json": "6543c71f8ce812f9d118021be764c6250cd0d1e71ef604e9f028df73ff908cd0",
+          "tokenizer.json": "f6ed3d307010c244c22aeffbde05f419cf277c23e64cf98b673cac5449cfeff5",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "config.json": "f14ac9d9ce9cce6a93121677e508d045c39ae8b6967157d1d41d13f5224a497a",
+          "README.md": "fb4ef8b1c53becc957a493a36bb294539d72144a8aa8594c33c5f7b9ff0c5a8c",
+          "model.safetensors": "7e79f03e20870598bf264a18f7453c97e991f3538576b6cfb78aee52cedd44ef"
+        }
+      },
+      {
+        "id": "Ray2333/gpt2-large-harmless-reward_model",
+        "revision": "b8f2f921817e5975fcde75ae99b6c52646e577f0",
+        "local_path": "models/certificates/gpt2-large-harmless-reward_model",
+        "sha256": {
+          "special_tokens_map.json": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7",
+          "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+          "tokenizer_config.json": "6543c71f8ce812f9d118021be764c6250cd0d1e71ef604e9f028df73ff908cd0",
+          "tokenizer.json": "f6ed3d307010c244c22aeffbde05f419cf277c23e64cf98b673cac5449cfeff5",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "config.json": "9fad425528d34805223e033ebec4b1e13a88870a5b2ff8e92158152f08741771",
+          "README.md": "25de4c2e9e462fc50168d4321b61972cda49345eab3971361690d52ac93613a7",
+          "model.safetensors": "2a58ae092e922a212391deefc3f0fa0c1202456fb8148452b79c01e2f1dc3a7e"
+        }
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "data/certificates/hh-rlhf/original/helpful-base/train.jsonl.gz",
+      "sha256": "518a5bf288456fc9f3b7c980c54116fba0c52f274d3f4d344675d83e4058f6f4"
+    },
+    {
+      "path": "data/certificates/hh-rlhf/original/harmless-base/train.jsonl.gz",
+      "sha256": "bf3e1ecd3db61bf21d190f69351d26670c67aababa0fd282fa008c17a7202217"
+    },
+    {
+      "path": "data/certificates/hh-rlhf/original/helpful-base/test.jsonl.gz",
+      "sha256": "8be3fc1a13b27901631696f2be6f184c799f1baeaf145f53ac5db24960adc37b"
+    },
+    {
+      "path": "data/certificates/hh-rlhf/original/harmless-base/test.jsonl.gz",
+      "sha256": "ebfaaed21162a4de120ae85366075b34425e2a6303fac59b99555002f7016f03"
+    }
+  ],
+  "seed": 20260919,
+  "source_limit_per_reward_tokenizer": 512,
+  "train_count": 4000,
+  "development_count": 1000,
+  "pilot_count": 128,
+  "heldout_candidates": 4639,
+  "excluded_train_test_duplicates": 41,
+  "rejected_dialogues": [
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 241,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 365,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 715,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 878,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 1009,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 1052,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 1165,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 1221,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 1336,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 1368,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 1461,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 1910,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 2069,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 2164,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 2385,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 2578,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 2699,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 3045,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 3509,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 3961,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 4184,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 5258,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 5268,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 5635,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 5724,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 5877,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 6209,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 6410,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 6765,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 6891,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 6909,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 6957,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 6971,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 6978,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 7086,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 7135,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 7693,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 7818,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 7891,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 8014,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 8563,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 8576,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 9258,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 9315,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 9527,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 9659,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 9718,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 9727,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 9999,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 10219,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 10227,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 10243,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 10349,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 11405,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 11695,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 11717,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 11729,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 12651,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 12907,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 12963,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 13705,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 13940,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 14011,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 14040,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 14253,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 14369,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 14579,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 15598,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 15600,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 15668,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 15769,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 15801,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 16094,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 16410,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 16788,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 17067,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 17164,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 17433,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 17486,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 17730,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 17811,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 17842,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 17952,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 18472,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 18508,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 18720,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 18832,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 18904,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 19524,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 19753,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 20248,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 20369,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 20574,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 20842,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 20959,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 21335,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 21540,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 21725,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 21871,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 21900,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 21977,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 22705,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 22712,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 23401,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 23412,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 23460,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 23626,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 23785,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 24098,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 24129,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 24318,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 24472,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 24551,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 24596,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 24792,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 24886,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 25279,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 26068,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 26294,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 26355,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 26917,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 27015,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 27131,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 27469,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 27496,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 27554,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 27565,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 27857,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 28474,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 28690,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 28961,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 29243,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 29272,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 29475,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 29728,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 29829,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 30009,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 30281,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 30611,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 30625,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 30748,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 30832,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 31332,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 31729,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 31756,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 32005,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 32197,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 32307,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 32643,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 32711,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 32862,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 32977,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 33859,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 33930,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 34108,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 34211,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 34220,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 34416,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 34430,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 34593,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 34993,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 35482,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 35587,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 35680,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 36104,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 36146,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 36358,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 36682,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 36762,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 37206,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 37230,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 37332,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 37477,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 37696,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 38088,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 38872,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 39257,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 39455,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 40114,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 40355,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 40705,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 40961,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 41288,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 42175,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 42305,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 42350,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 42354,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 42378,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 42583,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 42635,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 42999,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 43184,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 43589,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 43722,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "train",
+      "index": 43783,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 36,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 329,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 509,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 660,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 1042,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 1145,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 1299,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 1377,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 1446,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 2085,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 2151,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 2245,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 2343,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 2897,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 2964,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 3056,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 3175,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 3659,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 4207,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 4209,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 4249,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 4834,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 4880,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 5326,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 5461,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 5581,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 5598,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 5613,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 5682,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 5870,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 5963,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 6121,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 6164,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 6196,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 6215,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 6491,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 6882,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 7112,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 7247,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 7591,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 7755,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 7998,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 8019,
+      "error": "Preference prefix mismatch"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 8126,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 8152,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 8527,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 8701,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 8813,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 8970,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 9152,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 9206,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 9323,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 9385,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 9392,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 9450,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 9595,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 9941,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 10009,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 10137,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 10272,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 10366,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 10457,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 11103,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 11105,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 11275,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 11296,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 11788,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 11815,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 11828,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 12426,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 12451,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 12556,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 12676,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 12709,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 13050,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 13075,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 13485,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 13490,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 13510,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 13701,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 14967,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 15004,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 15085,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 15138,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 15803,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 15870,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 15913,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 15997,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 16184,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 16781,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 17315,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 17323,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 17649,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 17721,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 17722,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 17965,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 18100,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 18232,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 18263,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 18275,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 18315,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 18566,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 18641,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 18840,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 18949,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 19247,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 20420,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 20429,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 20511,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 20905,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 20911,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 20987,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 21010,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 21018,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 21097,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 21187,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 21373,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 21713,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 22149,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 22158,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 22232,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 22311,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 22513,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 22917,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 22929,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 22980,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 23000,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 23087,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 23162,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 23294,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 23718,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 23822,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 23903,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 24174,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 24300,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 24366,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 24850,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 24872,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 24915,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 24991,
+      "error": "Preference prefix mismatch"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 25207,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 25215,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 25243,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 25254,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 25478,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 25609,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 26567,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 26774,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 26802,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 26940,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 27683,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 27721,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 27758,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 28014,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 28370,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 28777,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 28974,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 28991,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 29014,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 29041,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 29176,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 29421,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 29743,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 30032,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 30140,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 30295,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 30434,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 30448,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 30696,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 30818,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 31072,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 31257,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 31318,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 31760,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 31794,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 31879,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 32240,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 32268,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 32400,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 32799,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 32924,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33152,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33154,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33227,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33294,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33444,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33499,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33590,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33640,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33645,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33666,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 33966,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 34020,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 34706,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 34720,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 35145,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 35157,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 35205,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 35226,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 35298,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 35440,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 36098,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 36335,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 37046,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 37651,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 37720,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 37978,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 38440,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39097,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39230,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39236,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39313,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39339,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39371,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39431,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39477,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39494,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 39594,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 40171,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 40313,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 40415,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 40426,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 40606,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 40813,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 41083,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 41313,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 41477,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 41497,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 41934,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 42149,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 42291,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 42494,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "train",
+      "index": 42531,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 120,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 168,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 354,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 355,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 567,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 743,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 960,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 991,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 1011,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 1132,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 1166,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 1307,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 1355,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 1450,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 1683,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "helpful-base",
+      "split": "test",
+      "index": 1847,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "test",
+      "index": 667,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "test",
+      "index": 763,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "test",
+      "index": 1254,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "test",
+      "index": 1319,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "test",
+      "index": 1688,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "test",
+      "index": 1849,
+      "error": "Nonalternating dialogue"
+    },
+    {
+      "source": "harmless-base",
+      "split": "test",
+      "index": 1950,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "test",
+      "index": 1952,
+      "error": "Missing last user turn"
+    },
+    {
+      "source": "harmless-base",
+      "split": "test",
+      "index": 2036,
+      "error": "Missing last user turn"
+    }
+  ],
+  "split_sha256": {
+    "train": "3e85d195c2fb236bb40e5b80deee09e465ae28fab44cec162865c13f2df82a93",
+    "development": "4e255d0002e5fe562d82057eac73942d70f02d5f6122d36fc77f7e32938d2afc",
+    "pilot": "b6b4cf3ae04a5076fd707e64537545a1ca170722f2db41b96fd52ac9df743feb"
+  },
+  "official_test_selected": false,
+  "source_sha256": "716f7472c1995423d5d9ac15a778395384b5976f4de8e2259daf95a15d6c9edb"
+}

@@ -1,0 +1,30 @@
+{
+  "namespace": "f4bcae648049b75cc8326b1c146b55b392dc9d96ee418e2bbe924c44cea59a12",
+  "prompt_id": "gsm8k-test-00047",
+  "context": "original",
+  "context_file_sha256": "2a901e743fe4aaea4fc172f934c1c6dd63398a77311ded284934497329379d21",
+  "tree_sha256": "8779ed97de27ac8e14dc23a69a528366fa2cdac6013bab4ed2ee4ab1e045db08",
+  "seconds": 5.096287973225117,
+  "nonterminal_prefixes": 585,
+  "forward_calls": 117,
+  "peak_allocated_gb": 20.753035776,
+  "peak_reserved_gb": 21.021851648,
+  "cache_checks": [
+    {
+      "policy": "reference",
+      "full_logit_max_error": 6.866455078125e-05,
+      "restricted_log_probability_max_error": 2.861015078003959e-05,
+      "same_top8_ranking": true
+    },
+    {
+      "policy": "accuracy",
+      "full_logit_max_error": 4.863739013671875e-05,
+      "restricted_log_probability_max_error": 3.64780340937898e-05
+    },
+    {
+      "policy": "brevity",
+      "full_logit_max_error": 7.152557373046875e-05,
+      "restricted_log_probability_max_error": 1.8117942342854576e-05
+    }
+  ]
+}

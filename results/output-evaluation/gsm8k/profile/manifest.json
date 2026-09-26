@@ -1,0 +1,44 @@
+{
+  "config_sha256": "0ecf043897e66498dd8e97c3d7d5b1e93a871f3192f623c377c06c86b5cb9eb4",
+  "prompt_ids": [
+    "gsm8k-test-00178",
+    "gsm8k-test-00568",
+    "gsm8k-test-00691",
+    "gsm8k-test-01271",
+    "gsm8k-test-01033",
+    "gsm8k-test-00919",
+    "gsm8k-test-01013",
+    "gsm8k-test-01001",
+    "gsm8k-test-00781",
+    "gsm8k-test-00019",
+    "gsm8k-test-00075",
+    "gsm8k-test-00278",
+    "gsm8k-test-00470",
+    "gsm8k-test-00414",
+    "gsm8k-test-00790",
+    "gsm8k-test-00535"
+  ],
+  "budgets": [
+    1,
+    3,
+    9
+  ],
+  "repetitions": 3,
+  "warmup": "one full M=9 group per weight per process launch, excluded from timings",
+  "source_sha256": {
+    "scripts/output_evaluation/serving_profile.py": "cb2fe0b5d6007e0c7e59399891e7edbfb4095a6907cd111a8dfcb418eac0c251",
+    "scripts/output_evaluation/replay.py": "07ec77299973d0e30315716a88ccb1e9d0c2c0d93a4f0c99a4c42dfd8c548f70",
+    "harness/gemma_product.py": "cfa389a1e830c0fd5b4bdfd623f8ea21c83ff71aee1954829f4720c0b4680184",
+    "harness/regularised_objective.py": "8f30e5d5ab105f6a4a8fd6583488e3a0a6dd37bd41ae60206f99b783bae6ac10",
+    "harness/gsm_rewards.py": "7d1477c575a59d98b03549f364dc8d188f3ce56e45cde7187fab550e996a24a1"
+  },
+  "input_sha256": {
+    "data/certificates/gsm8k/prompts.jsonl": "655d62ea6d933571e58161f3a8c01f0da1b761d60d8eb57c36fcd17d1b2b25ec",
+    "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter/adapter_model.safetensors": "2683b693a33666ea3d0a76b611cc19247e1c42e9d73c6bcdafd496da94cd8a51",
+    "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter/adapter_model.safetensors": "d66f038924b44e285ddd2ea9ddd7b25a11edf03e635183dcd19d24356d820103"
+  },
+  "dtype": "float32",
+  "cap": 1024,
+  "sampling": "full support product, both component evaluations, no top-k/p",
+  "device": "3"
+}

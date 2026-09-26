@@ -1,0 +1,116 @@
+\section{GSM8K output-level replay and cost}\label{app:output-evaluation}
+The analysis reuses all 538,152 archived responses and verifies the 7,914 raw
+batch checksums, record identities, saved seeds and acceptance uniforms, the probability identity,
+and GSM8K answer extraction. The bootstrap resamples whole prompts, retaining all eight
+groups of each resampled prompt, and uses common draws across methods, weights, and budgets (10,000
+draws, seed 20260922). The intervals below are descriptive pointwise 95\% percentile
+intervals, not the simultaneous fixed-cohort certificate bounds of Appendix~\ref{app:gsm8k-protocol}.
+The local decoder returns the first proposal (proposal zero). MH replays the
+fresh proposals in generation order. SIR results are exact expectations conditional on each pool; independently
+seeded sampled selections are also archived. Majority voting counts normalized valid
+answers, breaks ties by earliest appearance, returns the first response with the
+winning answer, and falls back to proposal zero when all answers are invalid.
+Invalid candidates still count toward generation cost, and no selection rule
+uses the gold answer. Token costs include EOS tokens and all discarded candidates.
+Tables~\ref{tab:gsm8k-output-025}--\ref{tab:gsm8k-output-075} report output-level
+results for each weight, and Table~\ref{tab:gsm8k-mh-sir} reports the paired MH--SIR differences.
+\begin{table}[p]\centering\scriptsize
+\begin{tabular}{llrrr}\toprule Method & $M$ & Accuracy (\%) [95\% CI] & Length [95\% CI] & Total tokens\\\midrule
+Local ($q_w$) & 1 & 88.50 [86.99, 89.93] & 259.6 [254.1, 265.3] & 259.6\\
+MH & 1 & 88.50 [86.99, 89.93] & 259.6 [254.1, 265.3] & 259.6\\
+SIR & 1 & 88.50 [86.99, 89.93] & 259.6 [254.1, 265.3] & 259.6\\
+Majority vote & 1 & 88.50 [86.99, 89.93] & 259.6 [254.1, 265.3] & 259.6\\
+MH & 2 & 89.16 [87.65, 90.58] & 251.2 [246.2, 256.3] & 519.8\\
+SIR & 2 & 89.13 [87.63, 90.54] & 251.6 [246.6, 256.8] & 519.8\\
+Majority vote & 2 & 88.98 [87.50, 90.40] & 258.8 [253.4, 264.3] & 519.8\\
+MH & 3 & 89.26 [87.77, 90.68] & 248.4 [243.7, 253.3] & 779.8\\
+SIR & 3 & 89.30 [87.81, 90.71] & 249.0 [244.2, 253.9] & 779.8\\
+Majority vote & 3 & 90.14 [88.65, 91.57] & 257.5 [252.2, 262.9] & 779.8\\
+MH & 5 & 89.48 [87.97, 90.88] & 246.5 [241.9, 251.2] & 1299.3\\
+SIR & 5 & 89.48 [88.01, 90.87] & 246.7 [242.2, 251.4] & 1299.3\\
+Majority vote & 5 & 90.52 [89.05, 91.94] & 257.0 [251.7, 262.3] & 1299.3\\
+MH & 9 & 89.45 [87.94, 90.87] & 244.6 [240.1, 249.2] & 2339.6\\
+SIR & 9 & 89.58 [88.10, 90.98] & 245.1 [240.6, 249.7] & 2339.6\\
+Majority vote & 9 & 90.84 [89.36, 92.26] & 256.5 [251.4, 261.7] & 2339.6\\
+MH & 17 & 89.68 [88.17, 91.08] & 243.6 [239.2, 248.0] & 4422.8\\
+SIR & 17 & 89.64 [88.17, 91.04] & 244.1 [239.7, 248.6] & 4422.8\\
+Majority vote & 17 & 91.24 [89.77, 92.66] & 255.7 [250.7, 260.8] & 4422.8\\
+\bottomrule\end{tabular}
+\caption{Output-level results at each candidate budget for $w_1=0.25$. Length counts the tokens of the returned response; total tokens include all generated candidates.}\label{tab:gsm8k-output-025}
+\end{table}
+\begin{table}[p]\centering\scriptsize
+\begin{tabular}{llrrr}\toprule Method & $M$ & Accuracy (\%) [95\% CI] & Length [95\% CI] & Total tokens\\\midrule
+Local ($q_w$) & 1 & 88.88 [87.40, 90.29] & 291.6 [285.0, 298.5] & 291.6\\
+MH & 1 & 88.88 [87.40, 90.29] & 291.6 [285.0, 298.5] & 291.6\\
+SIR & 1 & 88.88 [87.40, 90.29] & 291.6 [285.0, 298.5] & 291.6\\
+Majority vote & 1 & 88.88 [87.40, 90.29] & 291.6 [285.0, 298.5] & 291.6\\
+MH & 2 & 89.83 [88.36, 91.21] & 277.5 [271.7, 283.5] & 583.5\\
+SIR & 2 & 89.74 [88.28, 91.11] & 277.9 [272.1, 283.9] & 583.5\\
+Majority vote & 2 & 89.39 [87.93, 90.77] & 289.5 [283.1, 295.9] & 583.5\\
+MH & 3 & 90.09 [88.65, 91.47] & 272.3 [266.8, 277.9] & 874.0\\
+SIR & 3 & 90.03 [88.58, 91.40] & 272.8 [267.3, 278.4] & 874.0\\
+Majority vote & 3 & 90.37 [88.89, 91.76] & 288.5 [282.2, 294.9] & 874.0\\
+MH & 5 & 90.16 [88.70, 91.54] & 268.2 [263.0, 273.5] & 1456.7\\
+SIR & 5 & 90.13 [88.69, 91.52] & 268.7 [263.5, 274.0] & 1456.7\\
+Majority vote & 5 & 91.03 [89.59, 92.40] & 287.8 [281.6, 294.1] & 1456.7\\
+MH & 9 & 90.09 [88.61, 91.48] & 265.4 [260.3, 270.5] & 2624.2\\
+SIR & 9 & 90.18 [88.72, 91.56] & 266.1 [261.0, 271.2] & 2624.2\\
+Majority vote & 9 & 91.04 [89.58, 92.45] & 287.4 [281.3, 293.7] & 2624.2\\
+MH & 17 & 90.15 [88.68, 91.54] & 263.5 [258.5, 268.6] & 4955.8\\
+SIR & 17 & 90.17 [88.70, 91.54] & 263.9 [258.9, 268.9] & 4955.8\\
+Majority vote & 17 & 91.31 [89.84, 92.69] & 286.6 [280.4, 292.8] & 4955.8\\
+\bottomrule\end{tabular}
+\caption{Output-level results at each candidate budget for $w_1=0.5$. Length counts the tokens of the returned response; total tokens include all generated candidates.}\label{tab:gsm8k-output-050}
+\end{table}
+\begin{table}[p]\centering\scriptsize
+\begin{tabular}{llrrr}\toprule Method & $M$ & Accuracy (\%) [95\% CI] & Length [95\% CI] & Total tokens\\\midrule
+Local ($q_w$) & 1 & 89.16 [87.65, 90.53] & 330.1 [322.2, 338.0] & 330.1\\
+MH & 1 & 89.16 [87.65, 90.53] & 330.1 [322.2, 338.0] & 330.1\\
+SIR & 1 & 89.16 [87.65, 90.53] & 330.1 [322.2, 338.0] & 330.1\\
+Majority vote & 1 & 89.16 [87.65, 90.53] & 330.1 [322.2, 338.0] & 330.1\\
+MH & 2 & 89.92 [88.46, 91.28] & 312.2 [305.1, 319.3] & 661.8\\
+SIR & 2 & 89.85 [88.39, 91.22] & 312.7 [305.6, 319.7] & 661.8\\
+Majority vote & 2 & 89.73 [88.26, 91.08] & 327.0 [319.5, 334.6] & 661.8\\
+MH & 3 & 90.16 [88.69, 91.54] & 304.3 [297.7, 310.9] & 992.3\\
+SIR & 3 & 90.11 [88.67, 91.48] & 305.1 [298.5, 311.7] & 992.3\\
+Majority vote & 3 & 90.58 [89.12, 91.94] & 325.3 [318.0, 332.7] & 992.3\\
+MH & 5 & 90.15 [88.68, 91.55] & 297.6 [291.4, 303.9] & 1653.7\\
+SIR & 5 & 90.24 [88.79, 91.61] & 298.2 [292.0, 304.5] & 1653.7\\
+Majority vote & 5 & 91.06 [89.60, 92.42] & 324.2 [317.0, 331.5] & 1653.7\\
+MH & 9 & 90.47 [89.00, 91.83] & 292.3 [286.4, 298.3] & 2976.6\\
+SIR & 9 & 90.35 [88.89, 91.70] & 293.6 [287.6, 299.6] & 2976.6\\
+Majority vote & 9 & 91.22 [89.76, 92.60] & 323.9 [316.8, 331.2] & 2976.6\\
+MH & 17 & 90.29 [88.81, 91.66] & 288.4 [282.7, 294.1] & 5619.2\\
+SIR & 17 & 90.42 [88.97, 91.78] & 289.5 [283.8, 295.1] & 5619.2\\
+Majority vote & 17 & 91.48 [90.03, 92.85] & 323.9 [316.7, 331.1] & 5619.2\\
+\bottomrule\end{tabular}
+\caption{Output-level results at each candidate budget for $w_1=0.75$. Length counts the tokens of the returned response; total tokens include all generated candidates.}\label{tab:gsm8k-output-075}
+\end{table}
+\begin{table}[p]\centering\scriptsize
+\begin{tabular}{rrrr}\toprule $w_1$ & $M$ & MH--SIR accuracy (pp) [95\% CI] & MH--SIR selected $\log\rho$ [95\% CI]\\\midrule
+0.25 & 1 & 0.00 [0.00, 0.00] & 0.0000 [0.0000, 0.0000]\\
+0.25 & 2 & 0.03 [-0.12, 0.17] & 0.0594 [0.0524, 0.0662]\\
+0.25 & 3 & -0.04 [-0.20, 0.12] & 0.0853 [0.0767, 0.0938]\\
+0.25 & 5 & 0.00 [-0.19, 0.20] & 0.0802 [0.0681, 0.0923]\\
+0.25 & 9 & -0.13 [-0.34, 0.08] & 0.0883 [0.0753, 0.1018]\\
+0.25 & 17 & 0.03 [-0.22, 0.28] & 0.0826 [0.0675, 0.0979]\\
+0.5 & 1 & 0.00 [0.00, 0.00] & 0.0000 [0.0000, 0.0000]\\
+0.5 & 2 & 0.09 [-0.03, 0.21] & 0.0513 [0.0445, 0.0581]\\
+0.5 & 3 & 0.06 [-0.08, 0.18] & 0.0782 [0.0692, 0.0870]\\
+0.5 & 5 & 0.03 [-0.12, 0.18] & 0.1084 [0.0972, 0.1198]\\
+0.5 & 9 & -0.09 [-0.27, 0.08] & 0.1155 [0.1013, 0.1296]\\
+0.5 & 17 & -0.01 [-0.20, 0.17] & 0.1019 [0.0850, 0.1190]\\
+0.75 & 1 & 0.00 [0.00, 0.00] & 0.0000 [0.0000, 0.0000]\\
+0.75 & 2 & 0.07 [-0.06, 0.20] & 0.0570 [0.0507, 0.0634]\\
+0.75 & 3 & 0.05 [-0.08, 0.18] & 0.0723 [0.0635, 0.0810]\\
+0.75 & 5 & -0.08 [-0.23, 0.07] & 0.0858 [0.0746, 0.0971]\\
+0.75 & 9 & 0.12 [-0.07, 0.30] & 0.0981 [0.0843, 0.1116]\\
+0.75 & 17 & -0.14 [-0.32, 0.04] & 0.0961 [0.0801, 0.1123]\\
+\bottomrule\end{tabular}
+\caption{Paired MH-minus-SIR differences on identical fresh pools. The difference in
+selected $\log\rho$ describes the selection mechanism and is not a KL improvement.
+Accuracy differences are in percentage points (pp).}\label{tab:gsm8k-mh-sir}\end{table}
+Fresh-pool effective sample sizes and maximum normalized weights are recorded
+in \texttt{pool-concentration.csv}; they are distinct from the recorded-pool diagnostic of Appendix~\ref{app:llm-protocol}.
+The companion code provides separate CPU replay commands for the raw
+selections and for a compact cache.

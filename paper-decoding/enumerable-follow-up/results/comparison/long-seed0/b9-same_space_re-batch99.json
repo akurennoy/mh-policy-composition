@@ -1,0 +1,74 @@
+{
+  "config": "long",
+  "policy_seed": 0,
+  "budget": 9,
+  "method": "same_space_re",
+  "batch": 99,
+  "maximum": 10000,
+  "seed_sequence": [
+    20260916,
+    2,
+    0,
+    9,
+    6,
+    99
+  ],
+  "chunk": 10000,
+  "nested_sample_sizes": true,
+  "parameters": {
+    "actual_decodes": 9,
+    "token_evaluations": 90,
+    "initialisation_charged": true,
+    "betas": [
+      1.0,
+      0.5,
+      0.0
+    ],
+    "sweeps": 2,
+    "order": "all local updates then adjacent swaps in increasing replica index",
+    "returned_replica": 0
+  },
+  "rows": [
+    {
+      "n": 10000,
+      "bin_counts": [
+        326,
+        355,
+        331,
+        340,
+        334,
+        315,
+        343,
+        360,
+        343,
+        338,
+        322,
+        339,
+        326,
+        308,
+        331,
+        332,
+        283,
+        326,
+        352,
+        314,
+        313,
+        290,
+        304,
+        289,
+        322,
+        294,
+        330,
+        269,
+        259,
+        258,
+        245,
+        209
+      ],
+      "binned_tv": 0.04018671731506853,
+      "empirical_full_tv": 0.5579643739753144,
+      "elapsed_seconds": 0.12273615400772542
+    }
+  ],
+  "elapsed_seconds": 0.12300938900443725
+}

@@ -1,0 +1,66 @@
+{
+  "config": "peaky",
+  "policy_seed": 0,
+  "budget": 9,
+  "method": "q",
+  "batch": 99,
+  "maximum": 10000,
+  "seed_sequence": [
+    20260916,
+    1,
+    0,
+    9,
+    0,
+    99
+  ],
+  "chunk": 10000,
+  "nested_sample_sizes": true,
+  "parameters": {
+    "actual_decodes": 1,
+    "token_evaluations": 6,
+    "initialisation_charged": true
+  },
+  "rows": [
+    {
+      "n": 10000,
+      "bin_counts": [
+        3696,
+        948,
+        838,
+        608,
+        607,
+        295,
+        321,
+        117,
+        253,
+        28,
+        0,
+        0,
+        0,
+        670,
+        199,
+        54,
+        190,
+        118,
+        114,
+        75,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        550,
+        38,
+        106,
+        37,
+        54,
+        84
+      ],
+      "binned_tv": 0.5164415505629592,
+      "empirical_full_tv": 0.5231872986927867,
+      "elapsed_seconds": 0.0054071220074547455
+    }
+  ],
+  "elapsed_seconds": 0.005413386999862269
+}

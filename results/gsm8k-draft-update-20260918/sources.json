@@ -1,0 +1,18 @@
+{
+  "specialists.json": {
+    "source": "results/llm-regularised-selected-validation1024/summary.json",
+    "sha256": "468d4601dbc7503ff11a85c8127e133ebb6018db94e43dc2bc0b0aac77d5d5b7"
+  },
+  "pilot.json": {
+    "source": "results/llm-regularised-continuous1024-pilot/fit-256/summary.json",
+    "sha256": "f178e0c2638e49c4d486cbbb8bd93ddae8d32bad658ede9116bf12f508820579"
+  },
+  "pilot-curve.csv": {
+    "source": "results/llm-regularised-continuous1024-pilot/fit-256/curve.csv",
+    "sha256": "2167969a22a70de02ee0a4755ff7214429a3cb6aba2f4646e3d64b068c4e2e7a"
+  },
+  "certificate.json": {
+    "source": "results/llm-regularised-continuous1024-pilot/fit-256/certificate.json",
+    "sha256": "0a90ab8c00b0b235ad4885e71e0575963c3d49bca7b099c314f3bae569fd837e"
+  }
+}

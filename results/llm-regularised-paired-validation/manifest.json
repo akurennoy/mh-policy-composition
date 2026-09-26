@@ -1,0 +1,51 @@
+{
+  "command": "python scripts/llm_regularised_paired_validation.py --trials 100 --bootstrap 200",
+  "seed": 20260918,
+  "independent_trials": 100,
+  "evaluation_groups": 32,
+  "budget_n": 8,
+  "fit_sizes": [
+    256,
+    1024,
+    4096
+  ],
+  "cases": {
+    "near": {
+      "q": [
+        0.5,
+        0.5
+      ],
+      "weights": [
+        1,
+        1.1
+      ]
+    },
+    "broad": {
+      "q": [
+        0.8,
+        0.15,
+        0.05
+      ],
+      "weights": [
+        1,
+        10,
+        1000
+      ]
+    },
+    "rare": {
+      "q": [
+        0.999,
+        0.001
+      ],
+      "weights": [
+        1,
+        1000000
+      ]
+    }
+  },
+  "source_sha256": {
+    "scripts/llm_regularised_paired_validation.py": "9ecea53ee4a471ae495462530d2df1df285bcc8c027716129e7fd010b86c8638",
+    "harness/paired_objective.py": "193d2ef6769a3547ede70acf6b448563cec60b0c1c364261de20542be7f7cfcb",
+    "harness/regularised_objective.py": "8f30e5d5ab105f6a4a8fd6583488e3a0a6dd37bd41ae60206f99b783bae6ac10"
+  }
+}

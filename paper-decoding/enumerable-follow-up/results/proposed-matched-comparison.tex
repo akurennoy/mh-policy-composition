@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{TV on 32 fixed bins of $\log\rho$ at nine full-sequence equivalents, except for the one-decode $q_w$ reference. Every method, including MH, uses eight independent batches of $10^6$ complete algorithm runs. Entries are means of batch TVs; Monte Carlo uncertainty, exact reference values, and sensitivity studies are reported separately. New runs use policy seed 0.}
+\label{tab:matched}
+\begin{tabular}{lccc}
+\toprule
+Method & Base & Peaky & Long\\
+\midrule
+$q_w$ (one decode) & 0.2378 & 0.5156 & 0.3024\\
+MH correction & 0.0025 & 0.0378 & 0.0076\\
+SIR & 0.0301 & 0.0870 & 0.0429\\
+Maximum-score selection & 0.4725 & 0.2154 & 0.4122\\
+SMC, every step & 0.0522 & 0.1063 & 0.0685\\
+SMC, adaptive & 0.0301 & 0.0736 & 0.0431\\
+Same-space replica exchange & 0.0146 & 0.1097 & 0.0333\\
+Length-space replica exchange & 0.0100 & 0.1162 & 0.0535\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All table entries use empirical bin frequencies with equal sample counts. Exact propagation is reported separately for the uncorrected and MH laws. Sampling from the exact target supplies a descriptive diagnostic; it is neither subtracted as a universal bias correction nor treated as a significance threshold. The new runs use independent streams for each configuration, policy seed, budget, method, and batch; historical sampling provenance remains unavailable.
+
+The comparison is restricted to binned total variation, a lower bound on full-distribution total variation. It does not rank the samplers by their regularised objectives. Sensitivity across policy instances and deployment budgets must be considered before generalising the seed-0 ranking. The exact standalone MH convergence study and reward--reference-KL frontier are unchanged.

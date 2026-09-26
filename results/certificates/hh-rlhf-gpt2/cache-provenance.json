@@ -1,0 +1,91 @@
+{
+  "task": "hh-rlhf-gpt2",
+  "shape": [
+    3,
+    1319,
+    8,
+    17
+  ],
+  "source_files_verified": 7914,
+  "source_hash_sequence_sha256": "29258bc15238f0c64d19b99524c62bccd15daef1643ca84ffe53a1c4e11531cf",
+  "cache_sha256": "1168f0363010d5efb63772439626a8405d892aec723ec25ddbaa56d515adbbd7",
+  "config": {
+    "task": "hh-rlhf-gpt2",
+    "status": "ready",
+    "seed": 20260919,
+    "base": "models/llm-regularised/gemma-4-E2B-it",
+    "adapters": [
+      "runs/certificates/hh-rlhf/training/helpfulness/adapter",
+      "runs/certificates/hh-rlhf/training/harmlessness/adapter"
+    ],
+    "specialists": [
+      "helpfulness",
+      "harmlessness"
+    ],
+    "prompts": "data/certificates/hh-rlhf/prompts.jsonl",
+    "prompt_count": 1319,
+    "weights": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "cap": 512,
+    "replications": 4,
+    "groups_per_replication": 2,
+    "n_max": 16,
+    "batch": 128,
+    "certificate_cap": 10.0,
+    "alpha": 0.05,
+    "family_comparisons": 48,
+    "certificate_scope": "Standalone simultaneous bound: three GPT-2-specialist weights x 16 budgets",
+    "prompt_template": "{question}",
+    "generator": "scripts/hh_rlhf/certificate_generate.py",
+    "analyser": "scripts/hh_rlhf/gpt2_certificate_analyse.py",
+    "rendering": "preserved-chat-messages",
+    "evaluation_mode": "confirmed-tradeoff",
+    "validation_summary": "results/output-evaluation/gpt2-specialists-trimmed/summary.json",
+    "tradeoff_scoring_policy": "response-only trim to 1,024 total GPT-2 tokens",
+    "reward_models": [
+      "Ray2333/gpt2-large-helpful-reward_model",
+      "Ray2333/gpt2-large-harmless-reward_model"
+    ],
+    "reward_revisions": [
+      {
+        "id": "Ray2333/gpt2-large-helpful-reward_model",
+        "revision": "dac1612be70cff3a62de4a42793dab3a4cdf5ead",
+        "local_path": "models/certificates/gpt2-large-helpful-reward_model",
+        "sha256": {
+          "special_tokens_map.json": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7",
+          "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+          "tokenizer_config.json": "6543c71f8ce812f9d118021be764c6250cd0d1e71ef604e9f028df73ff908cd0",
+          "tokenizer.json": "f6ed3d307010c244c22aeffbde05f419cf277c23e64cf98b673cac5449cfeff5",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "config.json": "f14ac9d9ce9cce6a93121677e508d045c39ae8b6967157d1d41d13f5224a497a",
+          "README.md": "fb4ef8b1c53becc957a493a36bb294539d72144a8aa8594c33c5f7b9ff0c5a8c",
+          "model.safetensors": "7e79f03e20870598bf264a18f7453c97e991f3538576b6cfb78aee52cedd44ef"
+        }
+      },
+      {
+        "id": "Ray2333/gpt2-large-harmless-reward_model",
+        "revision": "b8f2f921817e5975fcde75ae99b6c52646e577f0",
+        "local_path": "models/certificates/gpt2-large-harmless-reward_model",
+        "sha256": {
+          "special_tokens_map.json": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7",
+          "vocab.json": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+          "tokenizer_config.json": "6543c71f8ce812f9d118021be764c6250cd0d1e71ef604e9f028df73ff908cd0",
+          "tokenizer.json": "f6ed3d307010c244c22aeffbde05f419cf277c23e64cf98b673cac5449cfeff5",
+          "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+          "config.json": "9fad425528d34805223e033ebec4b1e13a88870a5b2ff8e92158152f08741771",
+          "README.md": "25de4c2e9e462fc50168d4321b61972cda49345eab3971361690d52ac93613a7",
+          "model.safetensors": "2a58ae092e922a212391deefc3f0fa0c1202456fb8148452b79c01e2f1dc3a7e"
+        }
+      }
+    ],
+    "adapter_sha256": {
+      "helpfulness": "bb638f1cebccb967645d31df6ed7596eab1c074b7b7fa5fc647049f1f4ba2da5",
+      "harmlessness": "dfaff1a7f93d13cee779df3a74f1a319ec1db9c78ccfd56ceef634628f120155"
+    }
+  },
+  "contains": "Per-proposal log density ratios, saved acceptance uniforms, rollout seeds, prompt IDs and mixture weights. No generated texts or model tensors.",
+  "elapsed_seconds": 32.45736105227843
+}

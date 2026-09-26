@@ -1,0 +1,15 @@
+{
+  "adapters": [
+    {
+      "specialist": "helpfulness",
+      "adapter_path": "runs/certificates/hh-rlhf/training/helpfulness/adapter",
+      "adapter_sha256": "bb638f1cebccb967645d31df6ed7596eab1c074b7b7fa5fc647049f1f4ba2da5"
+    },
+    {
+      "specialist": "harmlessness",
+      "adapter_path": "runs/certificates/hh-rlhf/training/harmlessness/adapter",
+      "adapter_sha256": "dfaff1a7f93d13cee779df3a74f1a319ec1db9c78ccfd56ceef634628f120155"
+    }
+  ],
+  "note": "Large adapter weights remain in the companion artifact inventory"
+}

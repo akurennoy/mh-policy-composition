@@ -1,0 +1,208 @@
+{
+  "files": [
+    {
+      "path": "models/certificates/gpt2-large-harmless-reward_model/config.json",
+      "group": "reward-models",
+      "bytes": 1037,
+      "sha256": "9fad425528d34805223e033ebec4b1e13a88870a5b2ff8e92158152f08741771",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-harmless-reward_model/merges.txt",
+      "group": "reward-models",
+      "bytes": 456318,
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-harmless-reward_model/model.safetensors",
+      "group": "reward-models",
+      "bytes": 3096171120,
+      "sha256": "2a58ae092e922a212391deefc3f0fa0c1202456fb8148452b79c01e2f1dc3a7e",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-harmless-reward_model/special_tokens_map.json",
+      "group": "reward-models",
+      "bytes": 438,
+      "sha256": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-harmless-reward_model/tokenizer.json",
+      "group": "reward-models",
+      "bytes": 2107652,
+      "sha256": "f6ed3d307010c244c22aeffbde05f419cf277c23e64cf98b673cac5449cfeff5",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-harmless-reward_model/tokenizer_config.json",
+      "group": "reward-models",
+      "bytes": 514,
+      "sha256": "6543c71f8ce812f9d118021be764c6250cd0d1e71ef604e9f028df73ff908cd0",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-harmless-reward_model/vocab.json",
+      "group": "reward-models",
+      "bytes": 798156,
+      "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-helpful-reward_model/config.json",
+      "group": "reward-models",
+      "bytes": 1036,
+      "sha256": "f14ac9d9ce9cce6a93121677e508d045c39ae8b6967157d1d41d13f5224a497a",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-helpful-reward_model/merges.txt",
+      "group": "reward-models",
+      "bytes": 456318,
+      "sha256": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-helpful-reward_model/model.safetensors",
+      "group": "reward-models",
+      "bytes": 3096171120,
+      "sha256": "7e79f03e20870598bf264a18f7453c97e991f3538576b6cfb78aee52cedd44ef",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-helpful-reward_model/special_tokens_map.json",
+      "group": "reward-models",
+      "bytes": 438,
+      "sha256": "98412137ae43c77f8af52eb51b19c3536d3242cb55339167d841005fa94a23b7",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-helpful-reward_model/tokenizer.json",
+      "group": "reward-models",
+      "bytes": 2107652,
+      "sha256": "f6ed3d307010c244c22aeffbde05f419cf277c23e64cf98b673cac5449cfeff5",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-helpful-reward_model/tokenizer_config.json",
+      "group": "reward-models",
+      "bytes": 514,
+      "sha256": "6543c71f8ce812f9d118021be764c6250cd0d1e71ef604e9f028df73ff908cd0",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/certificates/gpt2-large-helpful-reward_model/vocab.json",
+      "group": "reward-models",
+      "bytes": 798156,
+      "sha256": "3ba3c3109ff33976c4bd966589c11ee14fcaa1f4c9e5e154c2ed7f99d80709e7",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/llm-regularised/gemma-4-E2B-it/chat_template.jinja",
+      "group": "base-model",
+      "bytes": 18569,
+      "sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/llm-regularised/gemma-4-E2B-it/config.json",
+      "group": "base-model",
+      "bytes": 4954,
+      "sha256": "1b28f3d2c3100f6c594754b81107428bd7b822a7f48272ca681dae9d2ec38330",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/llm-regularised/gemma-4-E2B-it/generation_config.json",
+      "group": "base-model",
+      "bytes": 208,
+      "sha256": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/llm-regularised/gemma-4-E2B-it/model.safetensors",
+      "group": "base-model",
+      "bytes": 10246621918,
+      "sha256": "2db5482b20d746879bb3ef79b5203e9075a2e2b98f54ec7c2f281c1477ddc550",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/llm-regularised/gemma-4-E2B-it/processor_config.json",
+      "group": "base-model",
+      "bytes": 1689,
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/llm-regularised/gemma-4-E2B-it/tokenizer.json",
+      "group": "base-model",
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "status": "snapshot"
+    },
+    {
+      "path": "models/llm-regularised/gemma-4-E2B-it/tokenizer_config.json",
+      "group": "base-model",
+      "bytes": 3082,
+      "sha256": "9f4fec4b1dc6ecddf8f4a92e9caea5971c0e67d81309f3f9066a2bee8c362633",
+      "status": "snapshot"
+    },
+    {
+      "path": "runs/certificates/hh-rlhf/training/harmlessness/adapter/adapter_config.json",
+      "group": "certificate-responses-and-adapters",
+      "bytes": 1248,
+      "sha256": "b5aec16caa1c9871c37cef659d37e09a3710a6251eb37a594dd921c1fb09ff8d",
+      "status": "snapshot"
+    },
+    {
+      "path": "runs/certificates/hh-rlhf/training/harmlessness/adapter/adapter_model.safetensors",
+      "group": "certificate-responses-and-adapters",
+      "bytes": 96693360,
+      "sha256": "dfaff1a7f93d13cee779df3a74f1a319ec1db9c78ccfd56ceef634628f120155",
+      "status": "snapshot"
+    },
+    {
+      "path": "runs/certificates/hh-rlhf/training/helpfulness/adapter/adapter_config.json",
+      "group": "certificate-responses-and-adapters",
+      "bytes": 1248,
+      "sha256": "b5aec16caa1c9871c37cef659d37e09a3710a6251eb37a594dd921c1fb09ff8d",
+      "status": "snapshot"
+    },
+    {
+      "path": "runs/certificates/hh-rlhf/training/helpfulness/adapter/adapter_model.safetensors",
+      "group": "certificate-responses-and-adapters",
+      "bytes": 96693360,
+      "sha256": "bb638f1cebccb967645d31df6ed7596eab1c074b7b7fa5fc647049f1f4ba2da5",
+      "status": "snapshot"
+    },
+    {
+      "path": "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter/adapter_config.json",
+      "group": "responses-and-adapters",
+      "bytes": 1248,
+      "sha256": "b5aec16caa1c9871c37cef659d37e09a3710a6251eb37a594dd921c1fb09ff8d",
+      "status": "snapshot"
+    },
+    {
+      "path": "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter/adapter_model.safetensors",
+      "group": "responses-and-adapters",
+      "bytes": 96693360,
+      "sha256": "2683b693a33666ea3d0a76b611cc19247e1c42e9d73c6bcdafd496da94cd8a51",
+      "status": "snapshot"
+    },
+    {
+      "path": "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter/adapter_config.json",
+      "group": "responses-and-adapters",
+      "bytes": 1248,
+      "sha256": "b5aec16caa1c9871c37cef659d37e09a3710a6251eb37a594dd921c1fb09ff8d",
+      "status": "snapshot"
+    },
+    {
+      "path": "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter/adapter_model.safetensors",
+      "group": "responses-and-adapters",
+      "bytes": 96693360,
+      "sha256": "d66f038924b44e285ddd2ea9ddd7b25a11edf03e635183dcd19d24356d820103",
+      "status": "snapshot"
+    }
+  ],
+  "note": "Hash inventory for optional fresh GPU reconstruction. Weights are not bundled; CPU numerical reproduction uses included compact caches."
+}

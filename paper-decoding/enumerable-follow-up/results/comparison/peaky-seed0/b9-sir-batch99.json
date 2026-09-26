@@ -1,0 +1,68 @@
+{
+  "config": "peaky",
+  "policy_seed": 0,
+  "budget": 9,
+  "method": "sir",
+  "batch": 99,
+  "maximum": 10000,
+  "seed_sequence": [
+    20260916,
+    1,
+    0,
+    9,
+    2,
+    99
+  ],
+  "chunk": 10000,
+  "nested_sample_sizes": true,
+  "parameters": {
+    "actual_decodes": 9,
+    "token_evaluations": 54,
+    "initialisation_charged": true,
+    "candidates": 9,
+    "selection": "categorical rho weights"
+  },
+  "rows": [
+    {
+      "n": 10000,
+      "bin_counts": [
+        423,
+        295,
+        552,
+        390,
+        489,
+        378,
+        410,
+        209,
+        504,
+        51,
+        0,
+        0,
+        0,
+        1366,
+        452,
+        138,
+        508,
+        297,
+        260,
+        182,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1856,
+        118,
+        405,
+        126,
+        215,
+        376
+      ],
+      "binned_tv": 0.09178957572310997,
+      "empirical_full_tv": 0.10739468018826816,
+      "elapsed_seconds": 0.0704630460095359
+    }
+  ],
+  "elapsed_seconds": 0.07047403699834831
+}

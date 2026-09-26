@@ -1,0 +1,287 @@
+{
+  "frozen": {
+    "model_id": "google/gemma-4-E2B-it",
+    "revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
+    "adapter_paths": [
+      "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter",
+      "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter"
+    ],
+    "adapter_sha256": [
+      "2683b693a33666ea3d0a76b611cc19247e1c42e9d73c6bcdafd496da94cd8a51",
+      "d66f038924b44e285ddd2ea9ddd7b25a11edf03e635183dcd19d24356d820103"
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "dtype": "float32",
+    "temperature": 1.0,
+    "full_vocabulary": true,
+    "top_k": null,
+    "top_p": null,
+    "cap": 1024,
+    "reasoning_mode": false,
+    "prompt_template": "Solve the following problem. Show your solution and end with exactly one line of the form #### <numerical answer>.\n\n{question}",
+    "prompt_file_sha256": "fb2bfc877046b4b20d775bb1f4aed3ddca81eba21f72cacc4bc0bdf6b758209a",
+    "replications": 4,
+    "blocks": 32,
+    "n_max": 16,
+    "batch": 128,
+    "seed": 20260915,
+    "decoder_sha256": "cfa389a1e830c0fd5b4bdfd623f8ea21c83ff71aee1954829f4720c0b4680184",
+    "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+    "chat_template_sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5",
+    "torch_version": "2.14.0+cu130",
+    "parser_sha256": "7d1477c575a59d98b03549f364dc8d188f3ce56e45cde7187fab550e996a24a1"
+  },
+  "fit_size": 256,
+  "bootstrap_draws": 200,
+  "rows": [
+    {
+      "iteration": 0,
+      "rollouts": 1,
+      "mh": 0.0,
+      "mh_lower": 0.0,
+      "mh_upper": 0.0,
+      "sir": 0.0,
+      "sir_lower": 0.0,
+      "sir_upper": 0.0,
+      "sir_fitting_groups": 0,
+      "certificate_mean": 0.0,
+      "certificate_lower": 0.0
+    },
+    {
+      "iteration": 1,
+      "rollouts": 2,
+      "mh": 1.183642025993594,
+      "mh_lower": 0.8953815228499747,
+      "mh_upper": 1.5491978685469663,
+      "sir": 1.141254548519223,
+      "sir_lower": 0.8625140423367273,
+      "sir_upper": 1.4984273658022527,
+      "sir_fitting_groups": 256,
+      "certificate_mean": 1.0057345483553473,
+      "certificate_lower": 0.6291415254064426
+    },
+    {
+      "iteration": 2,
+      "rollouts": 3,
+      "mh": 1.6061405621421028,
+      "mh_lower": 1.206921689408684,
+      "mh_upper": 2.1453348372881,
+      "sir": 1.5591499528771964,
+      "sir_lower": 1.1734288397627213,
+      "sir_upper": 2.0840458368829964,
+      "sir_fitting_groups": 128,
+      "certificate_mean": 1.4110331215519634,
+      "certificate_lower": 1.03313969563329
+    },
+    {
+      "iteration": 4,
+      "rollouts": 5,
+      "mh": 1.9577123134277807,
+      "mh_lower": 1.4563111445317443,
+      "mh_upper": 2.6248186105632954,
+      "sir": 1.9075259090002554,
+      "sir_lower": 1.4372885461215776,
+      "sir_upper": 2.571624999656321,
+      "sir_fitting_groups": 64,
+      "certificate_mean": 1.763047200409975,
+      "certificate_lower": 1.3877764324152224
+    },
+    {
+      "iteration": 8,
+      "rollouts": 9,
+      "mh": 2.187925934312208,
+      "mh_lower": 1.6429416682330327,
+      "mh_upper": 2.879699422834297,
+      "sir": 2.13812193229758,
+      "sir_lower": 1.6262535329853376,
+      "sir_upper": 2.822070868068341,
+      "sir_fitting_groups": 32,
+      "certificate_mean": 2.029932864595829,
+      "certificate_lower": 1.654662096601076
+    },
+    {
+      "iteration": 16,
+      "rollouts": 17,
+      "mh": 2.343311180625002,
+      "mh_lower": 1.7411699509263656,
+      "mh_upper": 3.0525502201140484,
+      "sir": 2.312120393059263,
+      "sir_lower": 1.7309312455264456,
+      "sir_upper": 3.0239073941578276,
+      "sir_fitting_groups": 16,
+      "certificate_mean": 2.248229704023907,
+      "certificate_lower": 1.8729589360291543
+    }
+  ],
+  "sir_method": "Independent disjoint fitting groups estimate f_M(u)=M E[sigmoid(u-logsumexp(U_1,...,U_(M-1)))]; integrate candidate selection exactly inside each evaluation pool",
+  "uncertainty": "Pointwise hierarchical prompt/fitting/block bootstrap, refitting SIR density each draw; does not cover finite fitting approximation bias",
+  "certificate": {
+    "rows": [
+      {
+        "iteration": 0,
+        "pool_size": 1,
+        "groups": 2048,
+        "mean": 0.0,
+        "clipped_mean": 0.0,
+        "clipped_fraction": 0.0,
+        "lower": 0.0
+      },
+      {
+        "iteration": 1,
+        "pool_size": 2,
+        "groups": 2048,
+        "mean": 1.0057345483553473,
+        "clipped_mean": 1.0044122934011952,
+        "clipped_fraction": 0.0009765625,
+        "lower": 0.6291415254064426
+      },
+      {
+        "iteration": 2,
+        "pool_size": 3,
+        "groups": 2048,
+        "mean": 1.4110331215519634,
+        "clipped_mean": 1.4084104636280423,
+        "clipped_fraction": 0.00146484375,
+        "lower": 1.03313969563329
+      },
+      {
+        "iteration": 3,
+        "pool_size": 4,
+        "groups": 2048,
+        "mean": 1.6110430302103946,
+        "clipped_mean": 1.610685903558178,
+        "clipped_fraction": 0.0009765625,
+        "lower": 1.2354151355634255
+      },
+      {
+        "iteration": 4,
+        "pool_size": 5,
+        "groups": 2048,
+        "mean": 1.763047200409975,
+        "clipped_mean": 1.763047200409975,
+        "clipped_fraction": 0.0,
+        "lower": 1.3877764324152224
+      },
+      {
+        "iteration": 5,
+        "pool_size": 6,
+        "groups": 2048,
+        "mean": 1.8511184547556265,
+        "clipped_mean": 1.8511184547556265,
+        "clipped_fraction": 0.0,
+        "lower": 1.4758476867608739
+      },
+      {
+        "iteration": 6,
+        "pool_size": 7,
+        "groups": 2048,
+        "mean": 1.9364806418304201,
+        "clipped_mean": 1.9364806418304201,
+        "clipped_fraction": 0.0,
+        "lower": 1.5612098738356677
+      },
+      {
+        "iteration": 7,
+        "pool_size": 8,
+        "groups": 2048,
+        "mean": 1.977650006856936,
+        "clipped_mean": 1.977650006856936,
+        "clipped_fraction": 0.0,
+        "lower": 1.6023792388621834
+      },
+      {
+        "iteration": 8,
+        "pool_size": 9,
+        "groups": 2048,
+        "mean": 2.029932864595829,
+        "clipped_mean": 2.029932864595829,
+        "clipped_fraction": 0.0,
+        "lower": 1.654662096601076
+      },
+      {
+        "iteration": 9,
+        "pool_size": 10,
+        "groups": 2048,
+        "mean": 2.071217165993472,
+        "clipped_mean": 2.071217165993472,
+        "clipped_fraction": 0.0,
+        "lower": 1.6959463979987195
+      },
+      {
+        "iteration": 10,
+        "pool_size": 11,
+        "groups": 2048,
+        "mean": 2.120477754462454,
+        "clipped_mean": 2.120477754462454,
+        "clipped_fraction": 0.0,
+        "lower": 1.7452069864677013
+      },
+      {
+        "iteration": 11,
+        "pool_size": 12,
+        "groups": 2048,
+        "mean": 2.150751008455464,
+        "clipped_mean": 2.150751008455464,
+        "clipped_fraction": 0.0,
+        "lower": 1.7754802404607113
+      },
+      {
+        "iteration": 12,
+        "pool_size": 13,
+        "groups": 2048,
+        "mean": 2.1839216812899793,
+        "clipped_mean": 2.1837750350026344,
+        "clipped_fraction": 0.00048828125,
+        "lower": 1.8085042670078817
+      },
+      {
+        "iteration": 13,
+        "pool_size": 14,
+        "groups": 2048,
+        "mean": 2.202332865783251,
+        "clipped_mean": 2.202332865783251,
+        "clipped_fraction": 0.0,
+        "lower": 1.8270620977884984
+      },
+      {
+        "iteration": 14,
+        "pool_size": 15,
+        "groups": 2048,
+        "mean": 2.221965159946401,
+        "clipped_mean": 2.221965159946401,
+        "clipped_fraction": 0.0,
+        "lower": 1.8466943919516483
+      },
+      {
+        "iteration": 15,
+        "pool_size": 16,
+        "groups": 2048,
+        "mean": 2.2326596255670554,
+        "clipped_mean": 2.2326596255670554,
+        "clipped_fraction": 0.0,
+        "lower": 1.8573888575723028
+      },
+      {
+        "iteration": 16,
+        "pool_size": 17,
+        "groups": 2048,
+        "mean": 2.248229704023907,
+        "clipped_mean": 2.248229704023907,
+        "clipped_fraction": 0.0,
+        "lower": 1.8729589360291543
+      }
+    ],
+    "cap": 10.0,
+    "alpha": 0.05,
+    "comparisons": 16,
+    "hoeffding_penalty": 0.37527076799475256,
+    "units": "Delta J / beta (nats)",
+    "scope": "Simultaneous over recorded MH budgets, conditional on fixed pilot prompts and checkpoints; not a population-prompt bound",
+    "design": "Cap 10 nats and familywise alpha .05 fixed before computing certificates on existing exploratory pilot records; no cap tuning",
+    "formula": "G_M = logmeanexp(log_rho[1:M]) - mean(log_rho[1:M]); M=n+1"
+  },
+  "official_test_accessed": false
+}
