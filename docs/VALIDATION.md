@@ -15,6 +15,6 @@ The release audit checked the following on Python 3.12.13 with the pinned CPU en
 
 The release preserves original scientific seeds, splits, public model revisions and numerical caches. Portability edits replace local paths, remove obsolete operational orchestration and private repository provenance, and allow numerical replay without trained tensors. Original tree source hashes are retained alongside release source hashes so these edits do not masquerade as the original source snapshot.
 
-The nearby-policy illustration is deferred and explicitly excluded from these reproduction claims. Fresh GPU training, full raw-response regeneration and the hundreds of millions of matched-compute Monte Carlo trials were not repeated during this packaging audit. The supplied code and frozen parameters support those expensive routes.
+Fresh GPU training, full raw-response regeneration and the hundreds of millions of matched-compute Monte Carlo trials were not repeated during this packaging audit. The supplied code and frozen parameters support those expensive routes.
 
 Text, array-string metadata and PDFs were scanned for identifying strings and credential patterns. PDF document metadata was cleared. No model tensors, optimizer states, source Git history, symlinks, or files over 20 MB are distributed. An anonymous initial commit is used for the release repository; a hosting account's identity is outside the contents of an archive. Use the ZIP for anonymous submission.

@@ -29,7 +29,7 @@ For GSM8K run `scripts/llm_regularised_binary_pipeline.py`, then `scripts/llm_re
 
 After adapters exist, `python scripts/certificates/run.py --config experiments/certificates/gsm8k.json --gpus 2` generates GSM8K pools. The same runner accepts `experiments/certificates/hh-rlhf-gpt2.json`, which specifies the HH generator/analyser. Output replay without `--aggregate-only` rebuilds caches from fresh records; HH requires `scripts/output_evaluation/hh_reward_score.py` to score responses first. Serving scripts without `--summarize-only` perform fresh timing trials. For tree extraction follow `experiments/llm-tree/README.md`.
 
-Exact replay from released caches is the primary low-cost reproduction route. No tensor downloads, expensive training or fresh serving measurements were performed as part of the release audit. The nearby-policy illustration is explicitly deferred; do not interpret its reference PDF as a reproducible numerical artifact.
+Exact replay from released caches is the primary low-cost reproduction route. No tensor downloads, expensive training or fresh serving measurements were performed as part of the release audit.
 
 For a fresh HH training run, move `results/output-evaluation/gpt2-specialists` and `results/output-evaluation/gpt2-specialists-trimmed` aside first: their frozen source/protocol metadata describes the original run and must not be treated as a new-run sentinel. Keep copies for comparison. Then generate both original logical shards, preserving `--shards 2`:
 

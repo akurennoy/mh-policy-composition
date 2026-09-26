@@ -2,7 +2,7 @@
 
 Code and compact experimental artifacts for **Metropolis–Hastings Dominates Importance Resampling for Policy Composition**.
 
-This release covers the enumerable experiments, matched-compute comparisons, reward–KL frontier, continuation-tree experiments, GSM8K and HH-RLHF certificates, output evaluations, specialist checks, serving profiles, and archived estimator diagnostics. **The nearby-policy illustration in the right panel of `finite-budget-results.pdf` is pending. Its original generating instance is not included and that panel cannot yet be reproduced.** The archived PDF is a visual reference only for that panel.
+This release covers the enumerable experiments, matched-compute comparisons, reward–KL frontier, continuation-tree experiments, GSM8K and HH-RLHF certificates, output evaluations, specialist checks, serving profiles, and archived estimator diagnostics.
 
 ## Quick start (CPU)
 

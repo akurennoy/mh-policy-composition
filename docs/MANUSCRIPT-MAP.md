@@ -3,7 +3,6 @@
 | Experiment or display | Code / configuration | Included cache and reference | Reproduction |
 |---|---|---|---|
 | Enumerable finite-budget MH/SIR; greedy initialization | `experiment.py`, `tools/enumerable_exact.py`, `harness/llm_tree.py` | `results/enumerable-exact`, `reference-results/enumerable-exact` | `python reproduce.py run enumerable-exact` |
-| Nearby-policy panel | Pending original instance and generating script | Reference PDF `paper-decoding/figures/finite-budget-results.pdf` only | Not yet reproducible; deferred from this release |
 | Matched-compute table; 23-instance sensitivity; budgets 9/18/36 | `paper-decoding/enumerable-follow-up/{run_comparison,refine_comparison,report}.py` | Per-batch JSON, bin-mass caches, aggregate CSVs in that directory's `results`; `reference-results/enumerable-matched` | `python reproduce.py run matched-budget` |
 | Reward–KL frontier | `scripts/exp53_toy_frontier.py` | `results/exp53/toy-frontier.npz` | `frontier-plot`; `frontier-regenerate` for fresh numerical calculation |
 | Analytic appendix examples and controls | `paper-decoding/scripts/verify_appendix_examples.py`; enumerable follow-up control scripts | Enumerable follow-up result JSON | `appendix-controls` |
