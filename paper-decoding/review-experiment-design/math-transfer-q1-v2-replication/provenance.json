@@ -1,0 +1,30 @@
+{
+  "config": "experiments/q1-math/math-transfer-q1-v2-replication.json",
+  "config_sha256": "b766821907c32abe50feb9ae4ba62c9e0a87f9ac45ba78c0946bc3bfc461f68d",
+  "manifest": "experiments/q1-math/PILOT-MANIFEST-v2.json",
+  "manifest_sha256": "6249645e2e411399cae97cc2b5b4a7286de5bbadbc17598782ec367a788d430e",
+  "cohort_sha256": "de16a5772fde1ad8b9e7b812612e53e7d631811a8db425a4812d36f30fc7be44",
+  "records_sha256": {
+    "0.5": "e76c2fbd8f1690ba9efec927044aa16535375eee01e3356f64c1d429ac8c26d3",
+    "0.75": "9d25b119570316efdf1ad2a5379afac42282e331e38efb4ceba3f9a891409fd3"
+  },
+  "analysis_cache_sha256": "6a353163983bb8d98018bda8e9227c682c776ab37d1b08fd9a0082f518e04449",
+  "source_sha256": {
+    "paper-decoding/scripts/q1_math_analysis.py": "56ae2a6a3c03e8382396a7fbc9798c09047b15ad21288f37a47c158df77b416c",
+    "scripts/q1_math/records.py": "9eb91e47c165e977ed7045831f79d8426de1eab96a7f2af6891f3d2b0b9d77f2",
+    "harness/math_grader.py": "42f63942072d068102d9f17b968bc4c10f8861fd6fc107ca4c741e234133ade3",
+    "harness/forced_readout.py": "721d147356d98b7d1aa05cc9efd1d7f00cf6e6632e09d761cf0453427015d197",
+    "harness/selection_alignment.py": "e5b1fe0d3924a07e4c49437fe308887fe22abbdd6689cfbe298e7a31940de7d1",
+    "harness/paired_objective.py": "193d2ef6769a3547ede70acf6b448563cec60b0c1c364261de20542be7f7cfcb",
+    "scripts/output_evaluation/replay.py": "07ec77299973d0e30315716a88ccb1e9d0c2c0d93a4f0c99a4c42dfd8c548f70"
+  },
+  "generation_manifests": [
+    "runs/certificates/math-transfer-q1-v2-replication/w0.5/manifest-shard0.json",
+    "runs/certificates/math-transfer-q1-v2-replication/w0.5/manifest-shard1.json",
+    "runs/certificates/math-transfer-q1-v2-replication/w0.75/manifest-shard0.json",
+    "runs/certificates/math-transfer-q1-v2-replication/w0.75/manifest-shard1.json"
+  ],
+  "manifest_drift": [],
+  "numpy_version": "2.5.3",
+  "seconds": 2.877400311001111
+}

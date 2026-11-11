@@ -36,7 +36,7 @@ MH & 17 & 89.68 [88.17, 91.08] & 243.6 [239.2, 248.0] & 4422.8\\
 SIR & 17 & 89.64 [88.17, 91.04] & 244.1 [239.7, 248.6] & 4422.8\\
 Majority vote & 17 & 91.24 [89.77, 92.66] & 255.7 [250.7, 260.8] & 4422.8\\
 \bottomrule\end{tabular}
-\caption{Output-level results at each candidate budget for $w_1=0.25$. Length counts the tokens of the returned response; total tokens include all generated candidates.}\label{tab:gsm8k-output-025}
+\caption{Output-level results at each candidate budget for $w_1=0.25$. Length counts the tokens of the returned response. Total tokens include all generated candidates.}\label{tab:gsm8k-output-025}
 \end{table}
 \begin{table}[p]\centering\scriptsize
 \begin{tabular}{llrrr}\toprule Method & $M$ & Accuracy (\%) [95\% CI] & Length [95\% CI] & Total tokens\\\midrule
@@ -60,7 +60,7 @@ MH & 17 & 90.15 [88.68, 91.54] & 263.5 [258.5, 268.6] & 4955.8\\
 SIR & 17 & 90.17 [88.70, 91.54] & 263.9 [258.9, 268.9] & 4955.8\\
 Majority vote & 17 & 91.31 [89.84, 92.69] & 286.6 [280.4, 292.8] & 4955.8\\
 \bottomrule\end{tabular}
-\caption{Output-level results at each candidate budget for $w_1=0.5$. Length counts the tokens of the returned response; total tokens include all generated candidates.}\label{tab:gsm8k-output-050}
+\caption{Output-level results at each candidate budget for $w_1=0.5$. Length counts the tokens of the returned response. Total tokens include all generated candidates.}\label{tab:gsm8k-output-050}
 \end{table}
 \begin{table}[p]\centering\scriptsize
 \begin{tabular}{llrrr}\toprule Method & $M$ & Accuracy (\%) [95\% CI] & Length [95\% CI] & Total tokens\\\midrule
@@ -84,7 +84,7 @@ MH & 17 & 90.29 [88.81, 91.66] & 288.4 [282.7, 294.1] & 5619.2\\
 SIR & 17 & 90.42 [88.97, 91.78] & 289.5 [283.8, 295.1] & 5619.2\\
 Majority vote & 17 & 91.48 [90.03, 92.85] & 323.9 [316.7, 331.1] & 5619.2\\
 \bottomrule\end{tabular}
-\caption{Output-level results at each candidate budget for $w_1=0.75$. Length counts the tokens of the returned response; total tokens include all generated candidates.}\label{tab:gsm8k-output-075}
+\caption{Output-level results at each candidate budget for $w_1=0.75$. Length counts the tokens of the returned response. Total tokens include all generated candidates.}\label{tab:gsm8k-output-075}
 \end{table}
 \begin{table}[p]\centering\scriptsize
 \begin{tabular}{rrrr}\toprule $w_1$ & $M$ & MH--SIR accuracy (pp) [95\% CI] & MH--SIR selected $\log\rho$ [95\% CI]\\\midrule
@@ -107,8 +107,8 @@ Majority vote & 17 & 91.48 [90.03, 92.85] & 323.9 [316.7, 331.1] & 5619.2\\
 0.75 & 9 & 0.12 [-0.07, 0.30] & 0.0981 [0.0843, 0.1116]\\
 0.75 & 17 & -0.14 [-0.32, 0.04] & 0.0961 [0.0801, 0.1123]\\
 \bottomrule\end{tabular}
-\caption{Paired MH-minus-SIR differences on identical fresh pools. The difference in
-selected $\log\rho$ describes the selection mechanism and is not a KL improvement.
+\caption{Paired MH-minus-SIR differences on identical fresh pools. The expectation of the selected $\log\rho$ difference is an upper
+bound on the KL advantage (Corollary~\ref{cor:gap-sandwich}).
 Accuracy differences are in percentage points (pp).}\label{tab:gsm8k-mh-sir}\end{table}
 Fresh-pool effective sample sizes and maximum normalized weights are recorded
 in \texttt{pool-concentration.csv}; they are distinct from the recorded-pool diagnostic of Appendix~\ref{app:llm-protocol}.

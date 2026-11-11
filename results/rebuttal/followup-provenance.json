@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "cpu_workers": 1,
+  "command": "python scripts/rebuttal_followup.py all --check",
+  "source_sha256": {
+    "scripts/rebuttal_followup.py": "92cb061c1f12f95d410a1028437ca50d9627fd8166646f37b08683a0c4327aff",
+    "scripts/rebuttal_analysis.py": "0d683e14111e486087f44b94093a5151fe73aa55b1ca04e2781e26ffa65e9b6b",
+    "harness/llm_tree.py": "6f92dc9dd00ee377f4e7b3fba3c76267b9c50c62e777641ad3e271eec0fc5dc9",
+    "harness/module_chain.py": "7d37cd712cd2c7d67e816be53393154aef9bd9a1e19b1edc461a35e1849ec019",
+    "scripts/exp55_matched_compute.py": "7347af7a42d1518a0f5d93677bfc6f92233b97633807fb625b4fa6816baa56cd",
+    "paper-decoding/scripts/review_task_alignment.py": "654eac5f467d47c9b195f4c08e32f77448a47650dd54b0920816b5ab895ac4ec",
+    "harness/selection_alignment.py": "e5b1fe0d3924a07e4c49437fe308887fe22abbdd6689cfbe298e7a31940de7d1"
+  },
+  "input_text_sha256": {
+    "results/rebuttal/gsm8k-alignment.csv": "36d83dc4dc816a38cdb4cdead70f45307c82772d813c37d75469f86b48124b18",
+    "results/rebuttal/equal-error-budgets.json": "da5bd300437f16050072f8ba116de513c0dfe141f8a9d2ea6433c1d8c5a4a26a"
+  },
+  "output_sha256": {
+    "alignment-summary.json": "ca3272874dce9eaef844beb02e383c983f9801bc52fe651375c88b2bb6b63925",
+    "variance-control.json": "8df6404fb1aff64f60aa66e2adc750488340f9703094d75dc14c018771c40e55",
+    "timing-control.json": "ba94b8a7a01fe92db2e13f613ebc045ecb84a2b7d00d6fe31db89aed335a0f9d",
+    "spread-regimes.json": "e743ff354438a625b36d6a1a6afa33a4de5aa2419fa93d61991c2d450659a520",
+    "spread-table.tex": "b9eee0d6775785c6fe239a65e72db80e7305a953b5b5dc3e6ebba84a8fd82375",
+    "reward-tilt.json": "2c0779b657833d0fdc6b016539688b9907a42c28be969ab2612cd5b63eee2251",
+    "reward-tilt-table.tex": "b76d7f309b6d3709571c74c2fd969b3242b9c4c41e033a1ab92e2f89b1899002"
+  },
+  "scope": {
+    "alignment-summary": "Checks frozen aggregate data. Raw-response recomputation requires the archived GSM8K response files.",
+    "variance-control": "Checks every integer budget through 32, with exact finite-support laws.",
+    "timing-control": "Replays the published example with the original production seeds. The full exploratory timing grid is not rerun.",
+    "spread-regimes": "Checks every integer budget through 129 in the 15 grid settings and the fixed-variance control, with exact finite-support laws, and summarizes recorded task weights.",
+    "reward-tilt": "Integrates both selection rules over all candidate subsets of the recorded HH-RLHF pools for a reward-tilted target. No responses are generated or scored."
+  },
+  "input_sha256": {
+    "results/certificates/gsm8k/certificate-cache.npz": "155fb3dd2a818dca005b7294acb6ef11c3aa3f7d864dd53a20932b6606d29ffa",
+    "results/certificates/hh-rlhf-gpt2/certificate-cache.npz": "1168f0363010d5efb63772439626a8405d892aec723ec25ddbaa56d515adbbd7",
+    "results/output-evaluation/hh-rlhf-gpt2/replay-cache.npz": "4921a33f4deced711c92dcc191e3254c235419901ed5fa55464749dcf66d2fbe"
+  }
+}

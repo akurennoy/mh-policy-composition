@@ -1,0 +1,469 @@
+{
+  "scope": "A different target from the policy product: proportional to q_w exp(R_w/temperature), with R_w the weighted reward-model score. Theorem 1 covers it. The first responses of the eight independent groups form an iid pool, and all subsets and selection randomness are integrated. Higher reward than SIR is expected by construction. Rewards are reward-model proxies. Intervals are pointwise whole-prompt bootstrap intervals.",
+  "cache_sha256": "4921a33f4deced711c92dcc191e3254c235419901ed5fa55464749dcf66d2fbe",
+  "prompts": 1319,
+  "candidates_per_prompt": 8,
+  "rows": [
+    {
+      "weight": 0.25,
+      "temperature": 0.25,
+      "M": 3,
+      "local_reward": -0.22129960329467085,
+      "sir_reward": 0.0445232175580909,
+      "mh_reward": 0.0624868412861046,
+      "mh_minus_sir": 0.01796362372801371,
+      "interval": [
+        0.017526110831440206,
+        0.018358267114816813
+      ],
+      "mh_gain_over_sir_gain": 1.0675774324807261
+    },
+    {
+      "weight": 0.25,
+      "temperature": 1.0,
+      "M": 3,
+      "local_reward": -0.22129960329467085,
+      "sir_reward": -0.09570365199687267,
+      "mh_reward": -0.06107918963726315,
+      "mh_minus_sir": 0.034624462359609504,
+      "interval": [
+        0.03306014526816371,
+        0.03611438114344539
+      ],
+      "mh_gain_over_sir_gain": 1.2756813575742747
+    },
+    {
+      "weight": 0.25,
+      "temperature": 4.0,
+      "M": 3,
+      "local_reward": -0.22129960329467085,
+      "sir_reward": -0.18605849726551565,
+      "mh_reward": -0.1698420150359513,
+      "mh_minus_sir": 0.016216482229564372,
+      "interval": [
+        0.015142759968276593,
+        0.01728939861939624
+      ],
+      "mh_gain_over_sir_gain": 1.460158152134849
+    },
+    {
+      "weight": 0.25,
+      "temperature": 0.25,
+      "M": 5,
+      "local_reward": -0.22129960329467085,
+      "sir_reward": 0.13795572695010672,
+      "mh_reward": 0.16055380387098006,
+      "mh_minus_sir": 0.02259807692087333,
+      "interval": [
+        0.02190464975504635,
+        0.023262285826065446
+      ],
+      "mh_gain_over_sir_gain": 1.0629025515236648
+    },
+    {
+      "weight": 0.25,
+      "temperature": 1.0,
+      "M": 5,
+      "local_reward": -0.22129960329467085,
+      "sir_reward": -0.06358925554306247,
+      "mh_reward": -0.030397967333993803,
+      "mh_minus_sir": 0.03319128820906866,
+      "interval": [
+        0.031279138866284785,
+        0.03509028039988208
+      ],
+      "mh_gain_over_sir_gain": 1.2104572634723023
+    },
+    {
+      "weight": 0.25,
+      "temperature": 4.0,
+      "M": 5,
+      "local_reward": -0.22129960329467085,
+      "sir_reward": -0.1787857043771042,
+      "mh_reward": -0.1679494043216009,
+      "mh_minus_sir": 0.010836300055503293,
+      "interval": [
+        0.010041481645658216,
+        0.011727577522518374
+      ],
+      "mh_gain_over_sir_gain": 1.254888409000421
+    },
+    {
+      "weight": 0.25,
+      "temperature": 0.25,
+      "M": 8,
+      "local_reward": -0.22129960329467085,
+      "sir_reward": 0.21411929154310824,
+      "mh_reward": 0.23935471698754393,
+      "mh_minus_sir": 0.025235425444435695,
+      "interval": [
+        0.02418885775809623,
+        0.026228943876507448
+      ],
+      "mh_gain_over_sir_gain": 1.0579566613751052
+    },
+    {
+      "weight": 0.25,
+      "temperature": 1.0,
+      "M": 8,
+      "local_reward": -0.22129960329467085,
+      "sir_reward": -0.04305934346734424,
+      "mh_reward": -0.014940956193996421,
+      "mh_minus_sir": 0.028118387273347815,
+      "interval": [
+        0.0258165018402444,
+        0.030384352363474816
+      ],
+      "mh_gain_over_sir_gain": 1.1577555334613403
+    },
+    {
+      "weight": 0.25,
+      "temperature": 4.0,
+      "M": 8,
+      "local_reward": -0.22129960329467085,
+      "sir_reward": -0.17465468427405192,
+      "mh_reward": -0.16771881800278032,
+      "mh_minus_sir": 0.006935866271271619,
+      "interval": [
+        0.006402004051098387,
+        0.0075686770742820165
+      ],
+      "mh_gain_over_sir_gain": 1.1486950008039605
+    },
+    {
+      "weight": 0.5,
+      "temperature": 0.25,
+      "M": 3,
+      "local_reward": 0.37942398074239253,
+      "sir_reward": 0.547327395968374,
+      "mh_reward": 0.5662996687837379,
+      "mh_minus_sir": 0.01897227281536397,
+      "interval": [
+        0.01855557609049565,
+        0.019378777601831095
+      ],
+      "mh_gain_over_sir_gain": 1.112995157304151
+    },
+    {
+      "weight": 0.5,
+      "temperature": 1.0,
+      "M": 3,
+      "local_reward": 0.37942398074239253,
+      "sir_reward": 0.44333301068746617,
+      "mh_reward": 0.4659865432272125,
+      "mh_minus_sir": 0.02265353253974635,
+      "interval": [
+        0.02163994985648165,
+        0.023616451157027582
+      ],
+      "mh_gain_over_sir_gain": 1.354465285409837
+    },
+    {
+      "weight": 0.5,
+      "temperature": 4.0,
+      "M": 3,
+      "local_reward": 0.37942398074239253,
+      "sir_reward": 0.39629325122565406,
+      "mh_reward": 0.40437719536598077,
+      "mh_minus_sir": 0.008083944140326666,
+      "interval": [
+        0.0076106736563728,
+        0.008516279228988916
+      ],
+      "mh_gain_over_sir_gain": 1.4792112467665965
+    },
+    {
+      "weight": 0.5,
+      "temperature": 0.25,
+      "M": 5,
+      "local_reward": 0.37942398074239253,
+      "sir_reward": 0.6018539634916926,
+      "mh_reward": 0.6249283488165656,
+      "mh_minus_sir": 0.023074385324872885,
+      "interval": [
+        0.02241268850389761,
+        0.023744432366104778
+      ],
+      "mh_gain_over_sir_gain": 1.1037377472212457
+    },
+    {
+      "weight": 0.5,
+      "temperature": 1.0,
+      "M": 5,
+      "local_reward": 0.37942398074239253,
+      "sir_reward": 0.4576197848331234,
+      "mh_reward": 0.4764495997080861,
+      "mh_minus_sir": 0.018829814874962672,
+      "interval": [
+        0.017775397623856833,
+        0.019847780710269568
+      ],
+      "mh_gain_over_sir_gain": 1.2408033921246517
+    },
+    {
+      "weight": 0.5,
+      "temperature": 4.0,
+      "M": 5,
+      "local_reward": 0.37942398074239253,
+      "sir_reward": 0.3996825894629212,
+      "mh_reward": 0.4047658278401975,
+      "mh_minus_sir": 0.0050832383772762765,
+      "interval": [
+        0.0047875525192513455,
+        0.005366128306596262
+      ],
+      "mh_gain_over_sir_gain": 1.2509174468691582
+    },
+    {
+      "weight": 0.5,
+      "temperature": 0.25,
+      "M": 8,
+      "local_reward": 0.37942398074239253,
+      "sir_reward": 0.6435790992563614,
+      "mh_reward": 0.6682943141973557,
+      "mh_minus_sir": 0.024715214940994316,
+      "interval": [
+        0.02366551720997867,
+        0.02577950823957694
+      ],
+      "mh_gain_over_sir_gain": 1.0935632634341228
+    },
+    {
+      "weight": 0.5,
+      "temperature": 1.0,
+      "M": 8,
+      "local_reward": 0.37942398074239253,
+      "sir_reward": 0.466105760140235,
+      "mh_reward": 0.47991878171231356,
+      "mh_minus_sir": 0.013813021572078631,
+      "interval": [
+        0.012809742024588887,
+        0.014808196256452515
+      ],
+      "mh_gain_over_sir_gain": 1.1593532304947392
+    },
+    {
+      "weight": 0.5,
+      "temperature": 4.0,
+      "M": 8,
+      "local_reward": 0.37942398074239253,
+      "sir_reward": 0.4015929315678443,
+      "mh_reward": 0.4047843850115739,
+      "mh_minus_sir": 0.003191453443729527,
+      "interval": [
+        0.003001485342310441,
+        0.003369136661953893
+      ],
+      "mh_gain_over_sir_gain": 1.1439605089504512
+    },
+    {
+      "weight": 0.75,
+      "temperature": 0.25,
+      "M": 3,
+      "local_reward": 1.1836787939763043,
+      "sir_reward": 1.468394628699823,
+      "mh_reward": 1.488276142958075,
+      "mh_minus_sir": 0.019881514258252204,
+      "interval": [
+        0.019516593158052292,
+        0.02021881013977594
+      ],
+      "mh_gain_over_sir_gain": 1.069829323955791
+    },
+    {
+      "weight": 0.75,
+      "temperature": 1.0,
+      "M": 3,
+      "local_reward": 1.1836787939763043,
+      "sir_reward": 1.3159224744041031,
+      "mh_reward": 1.3529751875018141,
+      "mh_minus_sir": 0.0370527130977111,
+      "interval": [
+        0.03563857967615475,
+        0.03842978030530436
+      ],
+      "mh_gain_over_sir_gain": 1.2801851323091438
+    },
+    {
+      "weight": 0.75,
+      "temperature": 4.0,
+      "M": 3,
+      "local_reward": 1.1836787939763043,
+      "sir_reward": 1.2206898515280682,
+      "mh_reward": 1.2376610083153923,
+      "mh_minus_sir": 0.01697115678732429,
+      "interval": [
+        0.015923227013455173,
+        0.0179174303612681
+      ],
+      "mh_gain_over_sir_gain": 1.458542876371152
+    },
+    {
+      "weight": 0.75,
+      "temperature": 0.25,
+      "M": 5,
+      "local_reward": 1.1836787939763043,
+      "sir_reward": 1.561479562858103,
+      "mh_reward": 1.586880934281675,
+      "mh_minus_sir": 0.025401371423572135,
+      "interval": [
+        0.024825515937548438,
+        0.025982192601892568
+      ],
+      "mh_gain_over_sir_gain": 1.067234832524968
+    },
+    {
+      "weight": 0.75,
+      "temperature": 1.0,
+      "M": 5,
+      "local_reward": 1.1836787939763043,
+      "sir_reward": 1.3476160738707357,
+      "mh_reward": 1.3812239415358833,
+      "mh_minus_sir": 0.03360786766514769,
+      "interval": [
+        0.031796567888973365,
+        0.03532899362619613
+      ],
+      "mh_gain_over_sir_gain": 1.2050044241724012
+    },
+    {
+      "weight": 0.75,
+      "temperature": 4.0,
+      "M": 5,
+      "local_reward": 1.1836787939763043,
+      "sir_reward": 1.2282262077373507,
+      "mh_reward": 1.2394039332117652,
+      "mh_minus_sir": 0.011177725474414587,
+      "interval": [
+        0.010368578123381995,
+        0.011918940146003346
+      ],
+      "mh_gain_over_sir_gain": 1.2509174951069475
+    },
+    {
+      "weight": 0.75,
+      "temperature": 0.25,
+      "M": 8,
+      "local_reward": 1.1836787939763043,
+      "sir_reward": 1.6330664440241307,
+      "mh_reward": 1.6617399151714385,
+      "mh_minus_sir": 0.028673471147307835,
+      "interval": [
+        0.027613958488863808,
+        0.029645635882275322
+      ],
+      "mh_gain_over_sir_gain": 1.0638056500757336
+    },
+    {
+      "weight": 0.75,
+      "temperature": 1.0,
+      "M": 8,
+      "local_reward": 1.1836787939763043,
+      "sir_reward": 1.3672396976176988,
+      "mh_reward": 1.394033589718694,
+      "mh_minus_sir": 0.026793892100994896,
+      "interval": [
+        0.024807154635858763,
+        0.028895093996761514
+      ],
+      "mh_gain_over_sir_gain": 1.1459673142236204
+    },
+    {
+      "weight": 0.75,
+      "temperature": 4.0,
+      "M": 8,
+      "local_reward": 1.1836787939763043,
+      "sir_reward": 1.2324888536926262,
+      "mh_reward": 1.2396126776239174,
+      "mh_minus_sir": 0.007123823931291265,
+      "interval": [
+        0.006577290947844521,
+        0.007626039284066574
+      ],
+      "mh_gain_over_sir_gain": 1.1459499122249384
+    }
+  ],
+  "product_target": [
+    {
+      "weight": 0.25,
+      "M": 3,
+      "mh_minus_sir": 0.000494649725402732,
+      "interval": [
+        -0.00035524204632790394,
+        0.001397490507129379
+      ]
+    },
+    {
+      "weight": 0.25,
+      "M": 5,
+      "mh_minus_sir": 0.0006432631730685838,
+      "interval": [
+        -0.00038366413574838343,
+        0.0017450140812906704
+      ]
+    },
+    {
+      "weight": 0.25,
+      "M": 8,
+      "mh_minus_sir": 0.0003942514108105208,
+      "interval": [
+        -0.0008210525573668328,
+        0.0017155275288865829
+      ]
+    },
+    {
+      "weight": 0.5,
+      "M": 3,
+      "mh_minus_sir": -0.0010987351673686654,
+      "interval": [
+        -0.0016830961087655357,
+        -0.000565670310203617
+      ]
+    },
+    {
+      "weight": 0.5,
+      "M": 5,
+      "mh_minus_sir": -0.0017183058557219096,
+      "interval": [
+        -0.0024626822593237525,
+        -0.0010458399429497144
+      ]
+    },
+    {
+      "weight": 0.5,
+      "M": 8,
+      "mh_minus_sir": -0.0020832564708691825,
+      "interval": [
+        -0.003024534023755002,
+        -0.001140682150346408
+      ]
+    },
+    {
+      "weight": 0.75,
+      "M": 3,
+      "mh_minus_sir": -0.003912551669748386,
+      "interval": [
+        -0.004802832949688731,
+        -0.0029321217192149556
+      ]
+    },
+    {
+      "weight": 0.75,
+      "M": 5,
+      "mh_minus_sir": -0.004672929951074078,
+      "interval": [
+        -0.0057794895975716255,
+        -0.003547962286762523
+      ]
+    },
+    {
+      "weight": 0.75,
+      "M": 8,
+      "mh_minus_sir": -0.0050564197753340395,
+      "interval": [
+        -0.006433361355133135,
+        -0.0036955305227486025
+      ]
+    }
+  ]
+}

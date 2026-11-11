@@ -1,7 +1,6 @@
 """Render manuscript tables/text from completed output-evaluation summaries."""
 import json
 from pathlib import Path
-import shutil
 ROOT=Path(__file__).resolve().parents[2]
 METHOD_NAMES={'q':r'Local ($q_w$)','mh':'MH','sir':'SIR','vote':'Majority vote'}
 
@@ -10,7 +9,6 @@ def main():
     d=json.loads((out/'summary.json').read_text());profile=json.loads((out/'profile/summary.json').read_text())
     if not d['complete'] or not profile['complete']:raise ValueError('Cannot present incomplete deliverables')
     generated=ROOT/'paper-decoding/generated';generated.mkdir(exist_ok=True)
-    fig=ROOT/'paper-decoding/figures/gsm8k-output-tradeoff.pdf';shutil.copyfile(out/'accuracy-length.pdf',fig)
     primary=r'''\paragraph{Observable output trade-offs.}
 We replay the same fresh pools to compare the local decoder, MH, SIR, and
 majority voting at $M\in\{1,2,3,5,9,17\}$. SIR outcomes are computed exactly by averaging over its conditional
@@ -80,14 +78,14 @@ results for each weight, and Table~\ref{tab:gsm8k-mh-sir} reports the paired MH-
         for r in d['rows']:
             if r['weight']!=w:continue
             appendix+=f"{METHOD_NAMES[r['method']]} & {r['M']} & {100*r['accuracy']:.2f} [{100*r['accuracy_lo']:.2f}, {100*r['accuracy_hi']:.2f}] & {r['length']:.1f} [{r['length_lo']:.1f}, {r['length_hi']:.1f}] & {r['generated_tokens']:.1f}"+r'\\'+'\n'
-        appendix+=r'\bottomrule\end{tabular}'+f'\n\\caption{{Output-level results at each candidate budget for $w_1={w}$. Length counts the tokens of the returned response; total tokens include all generated candidates.}}\\label{{tab:gsm8k-output-{int(round(100*w)):03d}}}\n'+r'\end{table}'+'\n'
+        appendix+=r'\bottomrule\end{tabular}'+f'\n\\caption{{Output-level results at each candidate budget for $w_1={w}$. Length counts the tokens of the returned response. Total tokens include all generated candidates.}}\\label{{tab:gsm8k-output-{int(round(100*w)):03d}}}\n'+r'\end{table}'+'\n'
     appendix+=r'\begin{table}[p]\centering\scriptsize'+'\n'+r'\begin{tabular}{rrrr}\toprule $w_1$ & $M$ & MH--SIR accuracy (pp) [95\% CI] & MH--SIR selected $\log\rho$ [95\% CI]\\\midrule'+'\n'
     for r in d['contrasts']:
         if r['contrast']!='mh-minus-sir':continue
         appendix+=f"{r['weight']} & {r['M']} & {100*r['accuracy']:.2f} [{100*r['accuracy_lo']:.2f}, {100*r['accuracy_hi']:.2f}] & {r['selected_log_rho']:.4f} [{r['selected_log_rho_lo']:.4f}, {r['selected_log_rho_hi']:.4f}]"+r'\\'+'\n'
     appendix+=r'''\bottomrule\end{tabular}
-\caption{Paired MH-minus-SIR differences on identical fresh pools. The difference in
-selected $\log\rho$ describes the selection mechanism and is not a KL improvement.
+\caption{Paired MH-minus-SIR differences on identical fresh pools. The expectation of the selected $\log\rho$ difference is an upper
+bound on the KL advantage (Corollary~\ref{cor:gap-sandwich}).
 Accuracy differences are in percentage points (pp).}\label{tab:gsm8k-mh-sir}\end{table}
 Fresh-pool effective sample sizes and maximum normalized weights are recorded
 in \texttt{pool-concentration.csv}; they are distinct from the recorded-pool diagnostic of Appendix~\ref{app:llm-protocol}.
@@ -96,7 +94,5 @@ selections and for a compact cache.
 '''
     (generated/'gsm8k-output-appendix.tex').write_text(appendix)
     paper=ROOT/'paper-decoding/main.tex';text=paper.read_text()
-    app_input=r'\input{generated/gsm8k-output-appendix}'
-    if app_input not in text:text=text.replace(r'\end{document}',app_input+'\n\n'+r'\end{document}')
     paper.write_text(text)
 if __name__=='__main__':main()

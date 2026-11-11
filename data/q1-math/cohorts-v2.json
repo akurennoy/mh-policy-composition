@@ -1,0 +1,55 @@
+{
+  "seed": 20261107,
+  "sizes": {
+    "feasibility-v2": 8
+  },
+  "order": "sha256(f\"{seed}|{prompt_id}\") ascending",
+  "position": "the slices immediately after the v1 cohorts (screen, replication, feasibility) in the same ordering",
+  "reason": "v1 feasibility problems were spent on the failed gate and its diagnostics; v2 needs unseen ones",
+  "eligible": 7382,
+  "excluded": {
+    "gold_not_single_box": 116,
+    "external_overlap": 0,
+    "duplicate_question": 2
+  },
+  "exclusion_rules": [
+    "gold solution must contain exactly one \\boxed/\\fbox",
+    "question (whitespace-normalised) must not appear in MATH-500 or GSM8K specialist training",
+    "questions duplicated within MATH train are dropped entirely"
+  ],
+  "grader": {
+    "version": "math-grader-v1"
+  },
+  "composition": {
+    "feasibility-v2": {
+      "level": {
+        "Level 2": 1,
+        "Level 3": 1,
+        "Level 4": 2,
+        "Level 5": 4
+      },
+      "type": {
+        "Algebra": 2,
+        "Counting & Probability": 3,
+        "Intermediate Algebra": 1,
+        "Number Theory": 2
+      }
+    }
+  },
+  "ids": {
+    "feasibility-v2": [
+      "math-train-intermediate_algebra-00201",
+      "math-train-counting_and_probability-00288",
+      "math-train-algebra-00892",
+      "math-train-number_theory-00163",
+      "math-train-number_theory-00030",
+      "math-train-counting_and_probability-00701",
+      "math-train-algebra-00741",
+      "math-train-counting_and_probability-00087"
+    ]
+  },
+  "disjoint_from_v1": true,
+  "sha256": {
+    "feasibility-v2.jsonl": "9d7c6bcafd052d0ee60f62de96f816887022c9cb26e4553b8a8a6283595562a5"
+  }
+}

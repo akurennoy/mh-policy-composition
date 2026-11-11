@@ -1,0 +1,146 @@
+{
+  "pilot": "math-transfer-q1",
+  "stage": "initial development screen",
+  "status": "frozen before any generation",
+  "policies": {
+    "base": "models/llm-regularised/gemma-4-E2B-it",
+    "adapters": [
+      "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter",
+      "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter"
+    ],
+    "specialists": [
+      "accuracy",
+      "continuous-brevity"
+    ],
+    "hashes": "recorded by scripts/certificates/generate.py in runs/certificates/math-transfer-q1/w*/manifest-shard*.json on the execution host"
+  },
+  "dirty_sources_at_freeze": [],
+  "source_sha256": {
+    "harness/math_grader.py": "42f63942072d068102d9f17b968bc4c10f8861fd6fc107ca4c741e234133ade3",
+    "harness/selection_alignment.py": "e5b1fe0d3924a07e4c49437fe308887fe22abbdd6689cfbe298e7a31940de7d1",
+    "harness/paired_objective.py": "193d2ef6769a3547ede70acf6b448563cec60b0c1c364261de20542be7f7cfcb",
+    "harness/gemma_product.py": "cfa389a1e830c0fd5b4bdfd623f8ea21c83ff71aee1954829f4720c0b4680184",
+    "scripts/certificates/generate.py": "aa6cdbd34dffa973930699e1c89999c78f975db05717efbfdf8daf75e5f6f9f0",
+    "scripts/certificates/run.py": "14c262a39005465109a671c178d58f1708f7f7598db51a601c41d6dc01c6141b",
+    "scripts/certificates/common.py": "dcb6e2f99a7274c7dd92168531592a6906590959f70026802b20a10621137824",
+    "scripts/output_evaluation/replay.py": "07ec77299973d0e30315716a88ccb1e9d0c2c0d93a4f0c99a4c42dfd8c548f70",
+    "scripts/q1_math/prepare.py": "fb3ce652548c6fc166fad697eb7ecbd5abfcf4d86d5c220153ddb1bffe623ee6",
+    "scripts/q1_math/records.py": "4240c7fa5757cc2fdae2abab0521194ed4fcaa7e27514f8063e3d27b90685f38",
+    "scripts/q1_math/feasibility.py": "2d9802d210c867e895fe1940ac74029fa921e1fa28510439e67c09a778b5812f",
+    "scripts/q1_math/manifest.py": "3be596cad13450f2dbfa13c75f1793796d30e0079bdd21cc19d1d096325a99bd",
+    "paper-decoding/scripts/q1_math_analysis.py": "9bb592c616cfd3d07da80b3521b3196266929e6fb448d60d50d716769307bdc6",
+    "experiments/q1-math/math-transfer-q1-feasibility.json": "737293523d82834b57cc120ebf9edfd706b2e04796465388282589bae663bf02"
+  },
+  "data_sha256": {
+    "data/q1-math/source.json": "256fa8a70a2fbcb89b017258b0763a82ea246f832fdc371fe6921de144106067",
+    "data/q1-math/cohorts.json": "5c81dd4b4c7db617d2dbcf60c36700c0ae2c66fb4c0272fcf2d0c585ce0f6005",
+    "data/q1-math/screen.jsonl": "995b372ae6c404bd0b7bd6eff607548fbb0782ddd9139712ba237e6a4a450a15",
+    "data/q1-math/replication.jsonl": "de16a5772fde1ad8b9e7b812612e53e7d631811a8db425a4812d36f30fc7be44",
+    "data/q1-math/feasibility.jsonl": "30213d1163a0c29c3d9a3f638d8c3cdbd722d0e71cc128d7afd9409b5b035a7a"
+  },
+  "design_sha256": {
+    "paper-decoding/docs/Q1-MATH-PILOT-HANDOFF.md": "3fc0a6965620dadb7f16dd9cae4d4b8eeaa6d68d2afb867568e1f921f21a8066",
+    "paper-decoding/REVIEW-EXPERIMENT-DESIGN.md": "99be6673da66a169187a37a0a2de6d6efaa8f27910e07c08c1919ed9c8131c27",
+    "paper-decoding/review-experiment-design/review-2026-11-07/REVIEW.md": "29ed934b999eb437b8419de6096a630bfb294f00dd59307003dfd9e4b8925a3f"
+  },
+  "main_config_draft": {
+    "task": "math-transfer-q1",
+    "status": "draft",
+    "seed": 20261107,
+    "base": "models/llm-regularised/gemma-4-E2B-it",
+    "adapters": [
+      "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter",
+      "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter"
+    ],
+    "specialists": [
+      "accuracy",
+      "continuous-brevity"
+    ],
+    "prompts": "data/q1-math/screen.jsonl",
+    "prompt_count": 100,
+    "weights": [
+      0.5,
+      0.75
+    ],
+    "cap": null,
+    "replications": 1,
+    "groups_per_replication": 1,
+    "n_max": 63,
+    "batch": 64,
+    "prompt_template": "Solve the following problem. Show your solution and put your final answer within \\boxed{{}}.\n\n{question}",
+    "grader": "harness/math_grader.py",
+    "analyser": "paper-decoding/scripts/q1_math_analysis.py",
+    "manifest": "experiments/q1-math/PILOT-MANIFEST.json"
+  },
+  "prompt_template": "Solve the following problem. Show your solution and put your final answer within \\boxed{{}}.\n\n{question}",
+  "grader": {
+    "version": "math-grader-v1",
+    "path": "harness/math_grader.py",
+    "convention": "last \\boxed{}/\\fbox{} answer, else a final \"#### <answer>\" line; normalised string or exact rational equality; no answer = incorrect and invalid"
+  },
+  "generation": {
+    "weights": [
+      0.5,
+      0.75
+    ],
+    "proposals_per_problem": 64,
+    "seed": 20261107,
+    "proposal": "full-vocabulary local product (harness/gemma_product.py), thinking disabled",
+    "cap_rule": "feasibility at cap 2048 on data/q1-math/feasibility.jsonl (8 problems x 8 proposals x 2 weights); cap 1024 if <= 5% exceed 1024 tokens, else 2048 if <= 5% are cap-terminated at 2048, else 4096 (scripts/q1_math/feasibility.py)"
+  },
+  "pools": {
+    "budgets": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      17,
+      33
+    ],
+    "construction": "floor(64/M) disjoint pools of consecutive proposal indices; remainder unused; identical pools for MH and SIR; MH starts at the pool's first proposal and makes M-1 independence proposals; selection integrated over order and acceptance"
+  },
+  "weighting": "pool contributions averaged within a problem, then problems averaged equally",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261107,
+    "unit": "problem; all pools, weights and budgets resampled together"
+  },
+  "sampled_replay": {
+    "problems": 20,
+    "description": "first 20 screen problems in cohort order",
+    "budgets": [
+      5,
+      17
+    ],
+    "draws_per_pool": 200,
+    "seed": 20261107
+  },
+  "decision_rule": {
+    "target": 0.02,
+    "nominate_net": 0.01,
+    "screen_problems": 100,
+    "screen_cells": 12,
+    "interval": "95% percentile interval, 10,000 paired whole-problem bootstrap draws",
+    "cells": "each accuracy weight w in {0.5, 0.75} and budget M in {2, 3, 5, 9, 17, 33}; M=1 is a control",
+    "net_lo_adj": "lower 0.025/12 percentile of the net bootstrap (Bonferroni across the 12 screen cells), because nomination selects one cell from the grid",
+    "no_opportunity": "B_hi < target",
+    "nominate": "net >= nominate_net and net_lo_adj > 0 and net_hi >= target",
+    "stop_alignment": "B_hi >= target and net_hi < target (the net gain is convincingly below the practical target)",
+    "inconclusive": "any other cell",
+    "overall": [
+      "replicate: any nominate cell; choose the largest net_lo_adj, ties to smaller M then smaller w",
+      "resolve_uncertainty: else any inconclusive cell; for each, with se = (net_hi - net_lo)/3.92, the total problems at which the expected adjusted lower bound clears 0 (needs net > 0: n = screen_problems * (z_adj se / net)^2, z_adj = Phi^-1(1 - 0.025/screen_cells)) or the expected upper bound falls below target (n = screen_problems * (1.96 se / (target - net))^2), whichever is smaller; report every inconclusive cell and recommend the cell with the largest net",
+      "stop: otherwise; reason opportunity if every cell has B below target at its point estimate, else positive_subtarget if some cell has net_lo_adj > 0, else alignment"
+    ]
+  },
+  "feasibility_gate": {
+    "max_invalid": 0.25,
+    "rule": "if the invalid-answer rate exceeds 25% at either weight, the main screen is not released; report and stop rather than change the prompt or grader"
+  },
+  "reserved": {
+    "replication": "data/q1-math/replication.jsonl (100 problems, untouched by this screen)",
+    "confirmation": "MATH-500, subject to a power calculation from paired problem-level variance"
+  },
+  "math500_prior_use": "MATH-500 was used by exp66/exp67 (Qwen powered-target tier, EXP64-67-RESULTS.md). It did not inform this configuration, but it must not be described as untouched."
+}

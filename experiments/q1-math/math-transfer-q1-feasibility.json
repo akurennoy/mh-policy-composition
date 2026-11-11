@@ -1,0 +1,29 @@
+{
+  "task": "math-transfer-q1-feasibility",
+  "status": "ready",
+  "seed": 20261107,
+  "base": "models/llm-regularised/gemma-4-E2B-it",
+  "adapters": [
+    "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter",
+    "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter"
+  ],
+  "specialists": [
+    "accuracy",
+    "continuous-brevity"
+  ],
+  "prompts": "data/q1-math/feasibility.jsonl",
+  "prompt_count": 8,
+  "weights": [
+    0.5,
+    0.75
+  ],
+  "cap": 2048,
+  "replications": 1,
+  "groups_per_replication": 1,
+  "n_max": 7,
+  "batch": 8,
+  "prompt_template": "Solve the following problem. Show your solution and put your final answer within \\boxed{{}}.\n\n{question}",
+  "grader": "harness/math_grader.py",
+  "analyser": "scripts/q1_math/feasibility.py",
+  "manifest": "experiments/q1-math/PILOT-MANIFEST.json"
+}

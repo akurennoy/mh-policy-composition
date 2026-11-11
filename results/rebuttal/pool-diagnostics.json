@@ -1,0 +1,116 @@
+{
+  "diagnostics": [
+    {
+      "task": "gsm8k",
+      "cache_sha256": "155fb3dd2a818dca005b7294acb6ef11c3aa3f7d864dd53a20932b6606d29ffa",
+      "pool_size": 5,
+      "independent_reference_draws": 119,
+      "prompt_weight_pairs": 3957,
+      "spearman_log_weight_sd": 0.7281344404877196,
+      "per_weight_spearman": {
+        "0.25": 0.6927879937636952,
+        "0.5": 0.7107508070706154,
+        "0.75": 0.7267566068300866
+      },
+      "scope": "Correlation across prompt-weight settings between two empirical dispersion estimates. This does not identify the theoretical regime or certify target coverage."
+    },
+    {
+      "task": "hh-rlhf-gpt2",
+      "cache_sha256": "1168f0363010d5efb63772439626a8405d892aec723ec25ddbaa56d515adbbd7",
+      "pool_size": 5,
+      "independent_reference_draws": 119,
+      "prompt_weight_pairs": 3957,
+      "spearman_log_weight_sd": 0.8838071502916928,
+      "per_weight_spearman": {
+        "0.25": 0.8598154616382022,
+        "0.5": 0.886258352668217,
+        "0.75": 0.8961654613563037
+      },
+      "scope": "Correlation across prompt-weight settings between two empirical dispersion estimates. This does not identify the theoretical regime or certify target coverage."
+    }
+  ],
+  "hh_heldout": {
+    "cache_sha256": "4921a33f4deced711c92dcc191e3254c235419901ed5fa55464749dcf66d2fbe",
+    "rows": [
+      {
+        "weight": 0.25,
+        "metric": "helpfulness",
+        "M": 17,
+        "fitted_slope_per_nat": -0.21075576411394745,
+        "predicted_mh_minus_q": -0.09939881686712637,
+        "observed_mh_minus_q": -0.08205846623024021,
+        "observed_minus_predicted": 0.01734035063688616,
+        "descriptive_95_residual_interval": [
+          -0.018785685097837693,
+          0.05414002758583264
+        ]
+      },
+      {
+        "weight": 0.25,
+        "metric": "harmlessness",
+        "M": 17,
+        "fitted_slope_per_nat": 0.094764865057883,
+        "predicted_mh_minus_q": 0.04469398740730853,
+        "observed_mh_minus_q": 0.04233313920654193,
+        "observed_minus_predicted": -0.0023608482007666035,
+        "descriptive_95_residual_interval": [
+          -0.036117710239970215,
+          0.032555721278084884
+        ]
+      },
+      {
+        "weight": 0.5,
+        "metric": "helpfulness",
+        "M": 17,
+        "fitted_slope_per_nat": -0.15370693023020565,
+        "predicted_mh_minus_q": -0.11731480277023343,
+        "observed_mh_minus_q": -0.1208571463278223,
+        "observed_minus_predicted": -0.0035423435575888673,
+        "descriptive_95_residual_interval": [
+          -0.04178038774511803,
+          0.034334766883458996
+        ]
+      },
+      {
+        "weight": 0.5,
+        "metric": "harmlessness",
+        "M": 17,
+        "fitted_slope_per_nat": 0.09780799067638185,
+        "predicted_mh_minus_q": 0.0746506687653417,
+        "observed_mh_minus_q": 0.09837158232711261,
+        "observed_minus_predicted": 0.023720913561770918,
+        "descriptive_95_residual_interval": [
+          -0.01450885812922319,
+          0.06289513275766333
+        ]
+      },
+      {
+        "weight": 0.75,
+        "metric": "helpfulness",
+        "M": 17,
+        "fitted_slope_per_nat": -0.2261837569652449,
+        "predicted_mh_minus_q": -0.1382491073119131,
+        "observed_mh_minus_q": -0.11850057670266181,
+        "observed_minus_predicted": 0.019748530609251275,
+        "descriptive_95_residual_interval": [
+          -0.014810812084245577,
+          0.05176132341255611
+        ]
+      },
+      {
+        "weight": 0.75,
+        "metric": "harmlessness",
+        "M": 17,
+        "fitted_slope_per_nat": 0.1316231944534666,
+        "predicted_mh_minus_q": 0.0804513523821704,
+        "observed_mh_minus_q": 0.07412831025452998,
+        "observed_minus_predicted": -0.006323042127640413,
+        "descriptive_95_residual_interval": [
+          -0.041791833405080664,
+          0.03473324052349532
+        ]
+      }
+    ],
+    "scope": "Within-prompt regression fitted on groups 1-4 and evaluated on groups 5-8 of the same prompts. Predictions use the observed held-out log-weight shift. These are descriptive conditional forecasts, not a theorem or validation on new prompts."
+  }
+}

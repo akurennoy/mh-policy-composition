@@ -8,8 +8,8 @@
     },
     {
       "path": "README.md",
-      "size": 2307,
-      "sha256": "694e1b87fad928f8d76c786abb45c19a807f35d1cf7431ebfd5b34b539f76290"
+      "size": 3248,
+      "sha256": "6b87a3551d53e959674671dd7a28877177f3fc6671d6617f2820c94b7a9ffbe2"
     },
     {
       "path": "data/certificates/gsm8k/original-test.jsonl",
@@ -97,19 +97,54 @@
       "sha256": "846426a9860d0d717afca61098d9d95a04e595ecad00bdb21eb292826d709f7d"
     },
     {
+      "path": "data/q1-math/cohorts-v2.json",
+      "size": 1627,
+      "sha256": "95a596974cbb1a1d60ded01e7e37557f0b42f97fa442957c8caf6a11f7b899a9"
+    },
+    {
+      "path": "data/q1-math/cohorts.json",
+      "size": 10561,
+      "sha256": "5c81dd4b4c7db617d2dbcf60c36700c0ae2c66fb4c0272fcf2d0c585ce0f6005"
+    },
+    {
+      "path": "data/q1-math/feasibility-v2.jsonl",
+      "size": 8144,
+      "sha256": "9d7c6bcafd052d0ee60f62de96f816887022c9cb26e4553b8a8a6283595562a5"
+    },
+    {
+      "path": "data/q1-math/feasibility.jsonl",
+      "size": 6396,
+      "sha256": "30213d1163a0c29c3d9a3f638d8c3cdbd722d0e71cc128d7afd9409b5b035a7a"
+    },
+    {
+      "path": "data/q1-math/replication.jsonl",
+      "size": 94839,
+      "sha256": "de16a5772fde1ad8b9e7b812612e53e7d631811a8db425a4812d36f30fc7be44"
+    },
+    {
+      "path": "data/q1-math/screen.jsonl",
+      "size": 95575,
+      "sha256": "995b372ae6c404bd0b7bd6eff607548fbb0782ddd9139712ba237e6a4a450a15"
+    },
+    {
+      "path": "data/q1-math/source.json",
+      "size": 1388,
+      "sha256": "256fa8a70a2fbcb89b017258b0763a82ea246f832fdc371fe6921de144106067"
+    },
+    {
       "path": "docs/MANUSCRIPT-MAP.md",
-      "size": 3534,
-      "sha256": "b78ddffd5dbab55332790b26efbbc5793c889ea61d819928ad0ea5169ef7da7a"
+      "size": 4928,
+      "sha256": "1c1bfa567649ee132ef3986db76a789b8d910e9aa3a02c4133ba6f2c9eaa2288"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "size": 7064,
-      "sha256": "b16ab5e618d0d0fc55e12ed4cd48263d6c773372034b74bf5f133b56cc15c390"
+      "size": 8259,
+      "sha256": "0df799f282daf1fe429b5ebd864e680d5336aee23872aa6e9081ca38f7edc4d2"
     },
     {
       "path": "docs/VALIDATION.md",
-      "size": 2852,
-      "sha256": "3767020c609064fadc041de8b4307a0e33f0be2332bd38c08af621631e7dde74"
+      "size": 3870,
+      "sha256": "f0ce151325248db722778741245c01a609c66002e731d1f06a931de90d12ac34"
     },
     {
       "path": "experiment.py",
@@ -147,6 +182,61 @@
       "sha256": "753a0da1b320f571621fe6495c5d7d7966705a9664627239b16868a946652299"
     },
     {
+      "path": "experiments/q1-math/PILOT-MANIFEST-v2.json",
+      "size": 10078,
+      "sha256": "ccd46ad8dbca8de9169c8d997222b4b9a7f0c77bf47839997b68c423a88a98fc"
+    },
+    {
+      "path": "experiments/q1-math/PILOT-MANIFEST.json",
+      "size": 7799,
+      "sha256": "158e7c3b4b4abdfdd513d8094a7ca4b44c9da0fa1642c217889697d5d629c103"
+    },
+    {
+      "path": "experiments/q1-math/README.md",
+      "size": 4099,
+      "sha256": "e9d9337f6ff23e4b64a583fd372d7987e378bf92779f9b70ad6e60c653489275"
+    },
+    {
+      "path": "experiments/q1-math/REPLICATION-PREREGISTRATION.md",
+      "size": 5263,
+      "sha256": "c761669252c305a504d6c7fb48c6e86837eb9eb06adcde172366e372b708d79f"
+    },
+    {
+      "path": "experiments/q1-math/V2-FORCED-READOUT.md",
+      "size": 6145,
+      "sha256": "9fe9139a2dc3fd536daed4810fa510b1d2b231cd18481f10242ae0495a0460dc"
+    },
+    {
+      "path": "experiments/q1-math/math-transfer-q1-feasibility.json",
+      "size": 849,
+      "sha256": "737293523d82834b57cc120ebf9edfd706b2e04796465388282589bae663bf02"
+    },
+    {
+      "path": "experiments/q1-math/math-transfer-q1-v2-feasibility.json",
+      "size": 1085,
+      "sha256": "c0100eda9f5f018ee33c2ae01170a0b92d9e084f3e256f5e4f98ca9ce9fde19e"
+    },
+    {
+      "path": "experiments/q1-math/math-transfer-q1-v2-replication.json",
+      "size": 1081,
+      "sha256": "6fbc6909ad0bf7731f2016f5aa6363e68114f86f3d0d92ba6e1215c1bf9db05c"
+    },
+    {
+      "path": "experiments/q1-math/math-transfer-q1-v2.json",
+      "size": 977,
+      "sha256": "a55f99c3b843fa6bd94b48b95913d90cdcd0342aa2351651837f7e0ac4d99fdb"
+    },
+    {
+      "path": "experiments/q1-math/math-transfer-q1.json",
+      "size": 848,
+      "sha256": "f0e3811eed06c953d10e857af2d89033d0cf0c28e078fa90406b0c523ab66ccd"
+    },
+    {
+      "path": "experiments/rebuttal/README.md",
+      "size": 14647,
+      "sha256": "7af4c88b64f777678436e5c9bc13d20f641eb25d034ab6ff825c3239613fa378"
+    },
+    {
       "path": "external-artifacts.json",
       "size": 7982,
       "sha256": "0260aade9e94bdbf63529cfd4303ebdc1da0d57d1b42ff3826f12f1db7fbfd89"
@@ -155,6 +245,11 @@
       "path": "harness/__init__.py",
       "size": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "harness/forced_readout.py",
+      "size": 8681,
+      "sha256": "721d147356d98b7d1aa05cc9efd1d7f00cf6e6632e09d761cf0453427015d197"
     },
     {
       "path": "harness/gemma_product.py",
@@ -177,6 +272,11 @@
       "sha256": "6f92dc9dd00ee377f4e7b3fba3c76267b9c50c62e777641ad3e271eec0fc5dc9"
     },
     {
+      "path": "harness/math_grader.py",
+      "size": 4822,
+      "sha256": "42f63942072d068102d9f17b968bc4c10f8861fd6fc107ca4c741e234133ade3"
+    },
+    {
       "path": "harness/mh.py",
       "size": 2333,
       "sha256": "c337448f2f2123687935ea1b4dbbd0a1b3bab9f046953334edbb212c780896e9"
@@ -185,6 +285,11 @@
       "path": "harness/mod_decode.py",
       "size": 7015,
       "sha256": "b12675764c4d443f5d1e9a6bee12c3780902cbdd8afb542d9b2538f4415cd5e7"
+    },
+    {
+      "path": "harness/module_chain.py",
+      "size": 7850,
+      "sha256": "7d37cd712cd2c7d67e816be53393154aef9bd9a1e19b1edc461a35e1849ec019"
     },
     {
       "path": "harness/objective_certificate.py",
@@ -217,9 +322,19 @@
       "sha256": "90a276e3eb5317f437230bd0ac59cf85e076a5ce833c3caa5e2faea3aec8e47a"
     },
     {
+      "path": "harness/selection_alignment.py",
+      "size": 2258,
+      "sha256": "e5b1fe0d3924a07e4c49437fe308887fe22abbdd6689cfbe298e7a31940de7d1"
+    },
+    {
       "path": "harness/sir_objective.py",
       "size": 1467,
       "sha256": "855ef60d66a57d7b036a7d93d9e73a804acde0e5992120a1cd606459ceedb902"
+    },
+    {
+      "path": "harness/smc_trace.py",
+      "size": 2228,
+      "sha256": "916e762bc6d8d16e552537c569fd3ed827c077ecb2de546d6ebcc54149a9f15b"
     },
     {
       "path": "harness/training_numerics.py",
@@ -230,6 +345,11 @@
       "path": "harness/validate_exact.py",
       "size": 7753,
       "sha256": "fa57952709f4372f3806b1b36ea9f2831cd6429f73d8038ced0da4a3ea7d8247"
+    },
+    {
+      "path": "paper-decoding/README.md",
+      "size": 3158,
+      "sha256": "ab894be4144d8a8e65233cb1675c1ac8e4ff865272532a380122785f52b34e46"
     },
     {
       "path": "paper-decoding/enumerable-follow-up/audit.py",
@@ -270,6 +390,16 @@
       "path": "paper-decoding/enumerable-follow-up/results/budget-sensitivity.png",
       "size": 169508,
       "sha256": "b769abc4e07daa816d58e5bb50e580d0922f0cf1a4a43187f4e77435f3cffab0"
+    },
+    {
+      "path": "paper-decoding/enumerable-follow-up/results/comparison-batches.csv",
+      "size": 1109604,
+      "sha256": "6a28f3b4d18f1877a466bba2f0a0e2ee5a2c7d00e9749cd3aca769c141dbc1d0"
+    },
+    {
+      "path": "paper-decoding/enumerable-follow-up/results/comparison-summary.csv",
+      "size": 104672,
+      "sha256": "ec02b16ec288555ec75c8bc84a5ffc595c5a1f658f0f8c9da77ea47880f8d00b"
     },
     {
       "path": "paper-decoding/enumerable-follow-up/results/comparison/base-seed0/b18-length_space_re-batch0.json",
@@ -11317,16 +11447,6 @@
       "sha256": "5c72806992c6f8a9c72e608f4e130785db0a8bbacf9de674350237455616e92d"
     },
     {
-      "path": "paper-decoding/enumerable-follow-up/results/comparison-batches.csv",
-      "size": 1109604,
-      "sha256": "6a28f3b4d18f1877a466bba2f0a0e2ee5a2c7d00e9749cd3aca769c141dbc1d0"
-    },
-    {
-      "path": "paper-decoding/enumerable-follow-up/results/comparison-summary.csv",
-      "size": 104672,
-      "sha256": "ec02b16ec288555ec75c8bc84a5ffc595c5a1f658f0f8c9da77ea47880f8d00b"
-    },
-    {
       "path": "paper-decoding/enumerable-follow-up/results/compute-audit.json",
       "size": 12047,
       "sha256": "a19b9e3ea96e13912032d4de15d7e1b903b96824791ddcf3b9ef91ffa69f395e"
@@ -11607,6 +11727,11 @@
       "sha256": "7336eb224ae53147ed5b1c7d601b439665df758fc189525a0caf9b85777bf765"
     },
     {
+      "path": "paper-decoding/enumerable-follow-up/results/refinement-summary.json",
+      "size": 412,
+      "sha256": "a6c1a3f512571e8a5dd39a6dad8b81a2112ca62032a07bc7d7e2efbb3598ab16"
+    },
+    {
       "path": "paper-decoding/enumerable-follow-up/results/refinement/base-seed5-mh-batch0.json",
       "size": 1936,
       "sha256": "e340f9b39555ab9bbf15da8cdc3354ebefc48769a3fd0525f4579fa9228a781f"
@@ -11687,11 +11812,6 @@
       "sha256": "2983c444a12c4652d3464bba156193e206cda71acfe1069303b51a2b714d3608"
     },
     {
-      "path": "paper-decoding/enumerable-follow-up/results/refinement-summary.json",
-      "size": 412,
-      "sha256": "a6c1a3f512571e8a5dd39a6dad8b81a2112ca62032a07bc7d7e2efbb3598ab16"
-    },
-    {
       "path": "paper-decoding/enumerable-follow-up/results/sample-size-sensitivity.png",
       "size": 130655,
       "sha256": "3dafee4aed78cb095339841493eb2805892c0bc2436d5e5f3876074f728b3bf9"
@@ -11717,49 +11837,129 @@
       "sha256": "ebc831e93ac02acd41f7a1af58a744e800f4f2cdb548f10ee995f5b473d7c59b"
     },
     {
+      "path": "paper-decoding/fancyhdr.sty",
+      "size": 20521,
+      "sha256": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea"
+    },
+    {
+      "path": "paper-decoding/figures/BUILD.md",
+      "size": 2406,
+      "sha256": "20780f97925bab699bef64543d0b9d402122982ee2630b500242f1053c5fe46a"
+    },
+    {
+      "path": "paper-decoding/figures/data/conv-hh.npz",
+      "size": 4810,
+      "sha256": "1718bee2182b2ba55cfca185996da8d616c7a655946942eb78ea9bac052ef765"
+    },
+    {
+      "path": "paper-decoding/figures/data/conv-t4.npz",
+      "size": 5070,
+      "sha256": "8e6e3305a3baada2d97a3071149dc91e0acaef6998335ccc5c513eeada30fa12"
+    },
+    {
+      "path": "paper-decoding/figures/data/greedy_init_kl.csv",
+      "size": 56647,
+      "sha256": "2024eeee0584da16a0ecac22d50bf36ab9304f01c4278b9a8c5d70244ccff528"
+    },
+    {
+      "path": "paper-decoding/figures/data/gsm8k_completed_certificate.csv",
+      "size": 4228,
+      "sha256": "e06aef0cc4daaa9ed63761ba02435935472cba2cb16339c785451b0e4905858c"
+    },
+    {
+      "path": "paper-decoding/figures/data/gsm8k_completed_summary.json",
+      "size": 1269646,
+      "sha256": "00ec5de4b8b839ceec8fee79d1da6ba034a6d6a5c572277c78bd53c77fc09b95"
+    },
+    {
+      "path": "paper-decoding/figures/data/nearby-model.json",
+      "size": 4132,
+      "sha256": "575eb5f55a684e8ce6138b0a6d9d9722db36b4cae91d714c06653c3a2afb7710"
+    },
+    {
+      "path": "paper-decoding/figures/data/theorem1_kl_vs_M_mean.csv",
+      "size": 5226,
+      "sha256": "680fbc9b68d8aeca79155927a7c34407ee8d62eec14b5b7db07658c70d2be717"
+    },
+    {
+      "path": "paper-decoding/figures/data/theorem2_kl_vs_delta_high_precision.csv",
+      "size": 6937,
+      "sha256": "ebfe210fde4db04f9a3a72adf80289478dca1b4fb1d97bcca2fda3b7e82e920b"
+    },
+    {
+      "path": "paper-decoding/figures/data/toy-frontier.npz",
+      "size": 12892,
+      "sha256": "d3a793ea673043bca5c33a294165f793199bd024ec5223f5b1c6643ab835c0dd"
+    },
+    {
       "path": "paper-decoding/figures/finite-budget-results.pdf",
-      "size": 43807,
-      "sha256": "4f6c85d741e10b21f988ae1c0a0a0d5accd50a133f3c471161755803af0e8bef"
+      "size": 46521,
+      "sha256": "938592324711fede20271d04c0b4b2caea0c9da98771016de7cd3cf36c844cb0"
     },
     {
       "path": "paper-decoding/figures/greedy-initialization.pdf",
-      "size": 38583,
-      "sha256": "9e14a6d66b30502c06d2c4eaaab2e8d6cf380bb4ed9788bafa1c40f694b972f4"
+      "size": 39498,
+      "sha256": "b6769b7350fc4df59e5080b2a2e4dfbd0f4b86adb6499ee9eaa9b7670db05438"
+    },
+    {
+      "path": "paper-decoding/figures/llm-results-values.csv",
+      "size": 18725,
+      "sha256": "c597e3297a4e07aa871e74bb82ea78aec9e269af08541246ddbef71b80806f44"
     },
     {
       "path": "paper-decoding/figures/llm-results.pdf",
-      "size": 60720,
-      "sha256": "8815287244d19dc5fdbef0a0b9fd34bb5c6da90dc99c81298390e877eff8d894"
+      "size": 61708,
+      "sha256": "1738a4429dcef7423628f51b997ee8c4f1779c923edcd5c504db4a9049d4ec0e"
     },
     {
       "path": "paper-decoding/figures/llm-tree-kl.pdf",
-      "size": 34506,
-      "sha256": "5bbed6bb8943d1970570971a05be8b1be43a5127fae11a521c354c41d6a62a46"
+      "size": 40778,
+      "sha256": "a76545138e6524c22d83683705f92f9a4b5ba0f15464d5175fde5a689be95384"
     },
     {
       "path": "paper-decoding/figures/method-overview-curves.tex",
-      "size": 2067,
-      "sha256": "623dc130a98308a5a7470a0ae5de7df32e0346938166e596bdf976a5e32cdeb4"
+      "size": 1242,
+      "sha256": "0aae682581321d32be4fc6347f64520694cc13ec68c43cbd0840f096f96ee9f6"
+    },
+    {
+      "path": "paper-decoding/figures/method-overview-values.csv",
+      "size": 1430,
+      "sha256": "6af0f0b3ec5e15f501bdb6a9fc53d5fd18684c793a885600d1a6a5069b75df5b"
     },
     {
       "path": "paper-decoding/figures/method-overview.pdf",
-      "size": 25357,
-      "sha256": "93da5628ae890903c6c6149a85b609a034235e945efe082314d89046c6baee9d"
+      "size": 17531,
+      "sha256": "00498d7def9e6078803430fbf8111a584b70f2296cca96fb3220c92bd1068c0b"
     },
     {
       "path": "paper-decoding/figures/method-overview.tex",
-      "size": 3830,
-      "sha256": "7b99d8d076ab978bf6c7dbebf93573b830982c46d925e6b319e9ee5c5e30a82d"
+      "size": 5040,
+      "sha256": "1737a8551c7975de831b905104865c0c7f7a8746d2d17216f30434c950f7bb10"
+    },
+    {
+      "path": "paper-decoding/figures/rebuttal-length-budget-checks.json",
+      "size": 3203,
+      "sha256": "695035f1b391eef9d7bb64403001ace740bf9ec472292c66b49f4166a5bf47e8"
+    },
+    {
+      "path": "paper-decoding/figures/rebuttal-length-budget-values.csv",
+      "size": 9302,
+      "sha256": "b79b308b4321f79237961dd1073e7a4186dd7d07e9cf3afac109469376203d06"
+    },
+    {
+      "path": "paper-decoding/figures/rebuttal-length-budget.pdf",
+      "size": 40271,
+      "sha256": "1f3e0cc57949eab3db3eb7455fe4591ba2417d20d76eef894a288306e81e8c25"
     },
     {
       "path": "paper-decoding/figures/toy-frontier.pdf",
-      "size": 52546,
-      "sha256": "cca962da7196b00128aa5fe5756c43cd3006d126952799cd877a0c309b41e847"
+      "size": 52547,
+      "sha256": "4cc4f9c3b19f4cb81d018d3252ea31e770cf04cfcdc9f101775e617d2e8a15e4"
     },
     {
       "path": "paper-decoding/generated/gsm8k-output-appendix.tex",
-      "size": 8231,
-      "sha256": "38c37a8e2d92d68057d061bb909f7c4f861b8d92644257ab7970c3423dbda352"
+      "size": 8258,
+      "sha256": "9445ebb78a0f91c42d2991c609664a773e6364ba46bc48b48fd0204907fe12a8"
     },
     {
       "path": "paper-decoding/generated/gsm8k-output-main.tex",
@@ -11768,18 +11968,223 @@
     },
     {
       "path": "paper-decoding/generated/hh-rlhf-output-appendix.tex",
-      "size": 10157,
-      "sha256": "1d1b74a0e4dcc594c505763432431a360dfaace37491cc99e17cfdef45733c16"
+      "size": 10493,
+      "sha256": "3df6d72f0b48acfde1d64051965be13bcc53061248ba29d1e1db42de9b57c557"
     },
     {
       "path": "paper-decoding/generated/llm-tree-appendix.tex",
-      "size": 16372,
-      "sha256": "ebea4220e2a8a37d891c9b63c3d2a18e67945d453ad709d2fce83d372430e1e4"
+      "size": 17338,
+      "sha256": "9817bc4a9507ec2f8327f3735352a2c216d8cc45f5f37ac91aa5a96307317ce4"
+    },
+    {
+      "path": "paper-decoding/iclr2027_conference.bst",
+      "size": 26973,
+      "sha256": "2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5"
+    },
+    {
+      "path": "paper-decoding/iclr2027_conference.sty",
+      "size": 9025,
+      "sha256": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6"
+    },
+    {
+      "path": "paper-decoding/main.pdf",
+      "size": 954840,
+      "sha256": "ebddfaec532badecafb5dd849bda5c7cf80b213a3c5f1051e42a50ed99e1febc"
+    },
+    {
+      "path": "paper-decoding/main.tex",
+      "size": 229257,
+      "sha256": "ce551092e1ced3cc931c1ae727a7c233f4182a44052c1b8e880390228f54fb93"
+    },
+    {
+      "path": "paper-decoding/natbib.sty",
+      "size": 45154,
+      "sha256": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d"
+    },
+    {
+      "path": "paper-decoding/rebuttal-revision-2026-11-07/results/exact-length-check.json",
+      "size": 76175,
+      "sha256": "bc96fb0227edf48d9cd819b33fcc02c9e41aaf5c56a61f972374468845ab4386"
+    },
+    {
+      "path": "paper-decoding/references.bib",
+      "size": 35862,
+      "sha256": "46ba8228382a5221c98d3cf12aa44268004a3d2c16c316beaba08b5356b45a60"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-exploratory/REPORT.md",
+      "size": 7798,
+      "sha256": "2a55002cddfcb992b3fbf4167d50456f771ba68030d79be0b299eae1ac3e27a5"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-exploratory/results.json",
+      "size": 22853,
+      "sha256": "eef7cf255a6308e2dde1ce2c2bbae89e3d1bf59c9557fa441fc87fd0ad89a9d1"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/PREREGISTERED.md",
+      "size": 3557,
+      "sha256": "d3a74734d33752058d35a772be98ffb337124d0775f3a0c87e12aca68c6070e5"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/REPORT.md",
+      "size": 5269,
+      "sha256": "112943862c2b134ee896b0bb34182426a1b4a504c102598306fee59e44f52bdb"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/analysis-cache.npz",
+      "size": 185758,
+      "sha256": "6a353163983bb8d98018bda8e9227c682c776ab37d1b08fd9a0082f518e04449"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/grid.csv",
+      "size": 7827,
+      "sha256": "40db55e4ffd30a4a0d65b2fed18b086014e78fe5efdf7fef14d2ac14ad292386"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/net-vs-M.png",
+      "size": 96349,
+      "sha256": "955d2f8e3ead47c9cea6cf3432dd63546664f7d863577bcab358cc0ac6262012"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/preregistered.json",
+      "size": 8580,
+      "sha256": "0ec28edc3ab4637d5a515a5641240b67aee59be7e7b27b7cb8ec0b069f6d3111"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/problem-contributions.csv",
+      "size": 197303,
+      "sha256": "21b3fadccde128606322c2b5f8a2c8326f07f88f59fbe1b42bd97387edd284ac"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/provenance.json",
+      "size": 1892,
+      "sha256": "b1a5c4e5ffe942f7a884e5f91daaa48afda9e54b6bd0b4fac28f038180b7c276"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/summary.json",
+      "size": 22782,
+      "sha256": "1b4103f9319c015a67add579fb156cf15ae88b0454b4ffd535c2de2b666351ee"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2/REPORT.md",
+      "size": 5267,
+      "sha256": "e59ac68cdcdeb5506466c5f6033edc0511f7a92d2053801ff1bcd72027d54ab9"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2/analysis-cache.npz",
+      "size": 183404,
+      "sha256": "20a3cb5f74727a65f189dffcd1c74752440816e20d19cfd7884aa9cc63d8ee0d"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2/grid.csv",
+      "size": 8010,
+      "sha256": "a69e23975950c685dcc2bdf27c0765d438614bdc91a4a96412235b727e42bdb7"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2/net-vs-M.png",
+      "size": 98549,
+      "sha256": "14c3a2f9c8ea95577de9da6a72434a8f01481d882c832d8de654cc188c997f44"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2/problem-contributions.csv",
+      "size": 196142,
+      "sha256": "986ffab5b68aba1053ebe97fdaa8e2dc9abd1fd32acf8b39abeffa1190a5a23f"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2/provenance.json",
+      "size": 1833,
+      "sha256": "12debff6124c7ba46553011cd6e183fd13feaaebcd46f82924ddc47a2e868a16"
+    },
+    {
+      "path": "paper-decoding/review-experiment-design/math-transfer-q1-v2/summary.json",
+      "size": 22990,
+      "sha256": "fdf86fd4a780d7d4eab90509ba342bd272d6fcbf19b36ce98c98b4c8544f1793"
+    },
+    {
+      "path": "paper-decoding/scripts/build_figures.py",
+      "size": 17439,
+      "sha256": "8ed3043708120ebdd24334fe28378c19597d20a527ce19cdcc3c03f412dcf59a"
+    },
+    {
+      "path": "paper-decoding/scripts/build_running_example.py",
+      "size": 2252,
+      "sha256": "b93876bdd82879d2b8536bf30582eddd3aa1c76557b1ad800b7f013edd9897f3"
+    },
+    {
+      "path": "paper-decoding/scripts/plot_finite_budget.py",
+      "size": 21459,
+      "sha256": "c2ad1ae76fbf01d4cc5544e8776990899d4258e524435e59ec6993b7dd2c9573"
+    },
+    {
+      "path": "paper-decoding/scripts/plot_length_budget.py",
+      "size": 13044,
+      "sha256": "212c44fac2b0956df81397bb41aaa38b4852a6b2dc801e7a7a4ed9b5f949fabb"
+    },
+    {
+      "path": "paper-decoding/scripts/plot_llm_results.py",
+      "size": 15853,
+      "sha256": "85716e59c633abc553965209e2032e66db36c2b5c0d7d9a078d6316771a115c8"
+    },
+    {
+      "path": "paper-decoding/scripts/plot_llm_tree.py",
+      "size": 7840,
+      "sha256": "d6064efed7a9ca300e6b494dc06e61ebf6a437160d2cb99684b418bb1975641c"
+    },
+    {
+      "path": "paper-decoding/scripts/plot_recorded_pool.py",
+      "size": 9477,
+      "sha256": "3ed5af82ff45c31a6684724f48344dad9e2fcd7b09e0ccabc9d2b3e8f2f34668"
+    },
+    {
+      "path": "paper-decoding/scripts/plot_style.py",
+      "size": 2949,
+      "sha256": "1d243cfa43bb5f740e0258834459a65425790db73e654be23a29968e893d314c"
+    },
+    {
+      "path": "paper-decoding/scripts/q1_math_analysis.py",
+      "size": 22274,
+      "sha256": "56ae2a6a3c03e8382396a7fbc9798c09047b15ad21288f37a47c158df77b416c"
+    },
+    {
+      "path": "paper-decoding/scripts/q1_math_replication_analysis.py",
+      "size": 9723,
+      "sha256": "2125143e8c62a58689dc81a92a97690039679b0288b74025ebdc603a0bbd5242"
+    },
+    {
+      "path": "paper-decoding/scripts/review_math_exploratory.py",
+      "size": 13377,
+      "sha256": "c5cf296a9889fb4a3f3f4d10f83ae0d0c550c50a383f475d612e957293cbe606"
+    },
+    {
+      "path": "paper-decoding/scripts/review_task_alignment.py",
+      "size": 22591,
+      "sha256": "654eac5f467d47c9b195f4c08e32f77448a47650dd54b0920816b5ab895ac4ec"
+    },
+    {
+      "path": "paper-decoding/scripts/test_length_budget_figure.py",
+      "size": 7419,
+      "sha256": "9de58e211b81fa36d2a4aba1ca78ecc22469d611f8f2f5339ad62c1bb078fb24"
+    },
+    {
+      "path": "paper-decoding/scripts/test_llm_results_figure.py",
+      "size": 4382,
+      "sha256": "dd7d875414d0f8cc1fdcc49ebc01fb4b0a9c120e67f57f8d161c448f13bf8219"
+    },
+    {
+      "path": "paper-decoding/scripts/test_llm_tree_figure.py",
+      "size": 3820,
+      "sha256": "27c67ed26c2649a04e2166fa44700c1e6fea96c1749d1c02218a4c7e42df6cc3"
     },
     {
       "path": "paper-decoding/scripts/verify_appendix_examples.py",
       "size": 4010,
       "sha256": "b9d3edd45dbaa2281e4380efd18f283bc1844a4e10991fbd96d37ae807f9eeee"
+    },
+    {
+      "path": "paper-decoding/scripts/verify_finite_budget.py",
+      "size": 7490,
+      "sha256": "d001a6c8da68fda6d8cf441c827ce4fc7ad0f80aa2a4c59b445116e03ddc2697"
     },
     {
       "path": "plot.py",
@@ -11948,8 +12353,8 @@
     },
     {
       "path": "reproduce.py",
-      "size": 3170,
-      "sha256": "72a8362b55b0ce9f51511710930b7a2ea09060de2adae3559547b48467900e87"
+      "size": 4225,
+      "sha256": "87565cf7103f0068ed9c79e281a413f39e5e4cbc065f7b979d1199cef720659f"
     },
     {
       "path": "requirements-cpu.lock",
@@ -17280,6 +17685,11 @@
       "path": "results/llm-tree/compute.json",
       "size": 328,
       "sha256": "532d14f214880a1c2978db9487bf97a554d7b61e4eb6e21f674f93aadd8b55c9"
+    },
+    {
+      "path": "results/llm-tree/evaluation-tree-cache-manifest.json",
+      "size": 368,
+      "sha256": "d0177d5b6dff0ab17b9052f8bcedc5ddf7459b0017dcbd55ca5136c41ff49534"
     },
     {
       "path": "results/llm-tree/evaluation/contexts/gsm8k-test-00042.json",
@@ -23537,11 +23947,6 @@
       "sha256": "132e30be803bdf835455b9dc99b3d8865dad59df77b102b8a962503859a2e394"
     },
     {
-      "path": "results/llm-tree/evaluation-tree-cache-manifest.json",
-      "size": 368,
-      "sha256": "d0177d5b6dff0ab17b9052f8bcedc5ddf7459b0017dcbd55ca5136c41ff49534"
-    },
-    {
       "path": "results/llm-tree/final-protocol.json",
       "size": 20459,
       "sha256": "87524b6dfabf03981299cc319592525bfa49e7813da8fda0d29f51a52e1e7b08"
@@ -23585,6 +23990,11 @@
       "path": "results/llm-tree/per-question.csv",
       "size": 1203989,
       "sha256": "1560f7ecda1a9455a6db35534ebad6fe0e4b17895580e5ed2aab212e7deac483"
+    },
+    {
+      "path": "results/llm-tree/pilot-verification.json",
+      "size": 933,
+      "sha256": "a1df97d056a58242fce115eda6af8c6ed64033092c31790a838a70cbaa320276"
     },
     {
       "path": "results/llm-tree/pilot/contexts/gsm8k-test-00030.json",
@@ -24217,11 +24627,6 @@
       "sha256": "d19c390f0e4b68576e86f47e90e96fd4f97ce2292af96badb6d6452816b526df"
     },
     {
-      "path": "results/llm-tree/pilot-verification.json",
-      "size": 933,
-      "sha256": "a1df97d056a58242fce115eda6af8c6ed64033092c31790a838a70cbaa320276"
-    },
-    {
       "path": "results/llm-tree/status.json",
       "size": 101,
       "sha256": "a04db4ced99b1ce6ef5e10546236cd087118c6257261ab2b11d81a34e0391769"
@@ -24235,51 +24640,6 @@
       "path": "results/llm-tree/summary.json",
       "size": 184552,
       "sha256": "5a20c54e54295a6cc50510b66435b2d06e163ea54fd96f3617dda1b5d83c8c87"
-    },
-    {
-      "path": "results/output-evaluation/gpt2-specialists/protocol.json",
-      "size": 1533,
-      "sha256": "2ee42ca70001e42a86a94daea2a11f25c9ccec310da7e981179b09e0552bbb55"
-    },
-    {
-      "path": "results/output-evaluation/gpt2-specialists/selection-provenance.json",
-      "size": 108363,
-      "sha256": "a637ec1fd29cbabcaaf4f905b509a5702a098321060134b48422b2e45453be48"
-    },
-    {
-      "path": "results/output-evaluation/gpt2-specialists/selection.json",
-      "size": 648,
-      "sha256": "db6a18aa61fff653c18789368339c374947a85e4986f54ccf62a5c24e01a16bf"
-    },
-    {
-      "path": "results/output-evaluation/gpt2-specialists/summary.json",
-      "size": 774,
-      "sha256": "d60bdbded74f7dc5707cf967e2221adebd1b22e4fec18784b690eae7542ccf4e"
-    },
-    {
-      "path": "results/output-evaluation/gpt2-specialists/training/artifacts.json",
-      "size": 541,
-      "sha256": "2b39ba7495ac7e98d0321ed6a63f103f687d6269a212a3bc7139edfdde42a50e"
-    },
-    {
-      "path": "results/output-evaluation/gpt2-specialists/training/harmlessness/complete.json",
-      "size": 1888,
-      "sha256": "0a08238cea599c513b4ca7dd1a4273d04d39f5dac80f7f16232425e2b36338b3"
-    },
-    {
-      "path": "results/output-evaluation/gpt2-specialists/training/harmlessness/manifest.json",
-      "size": 1772,
-      "sha256": "855046c8282fccfef154e9f5ec34d8df61e08b694458a8eccad2d5db08eb7fce"
-    },
-    {
-      "path": "results/output-evaluation/gpt2-specialists/training/helpfulness/complete.json",
-      "size": 1889,
-      "sha256": "7cadf023a06db2a363f9e058b2ceaf03767a83dd0f4d5c1f7a605a48730459af"
-    },
-    {
-      "path": "results/output-evaluation/gpt2-specialists/training/helpfulness/manifest.json",
-      "size": 1773,
-      "sha256": "025a702032493fe60cfc69be7921123b28b1ccbf6871ee23b7e7f5e9854366fa"
     },
     {
       "path": "results/output-evaluation/gpt2-specialists-trimmed/confirmation-provenance.json",
@@ -24315,6 +24675,11 @@
       "path": "results/output-evaluation/gpt2-specialists-trimmed/summary.json",
       "size": 3133,
       "sha256": "57a63afec2798d9f63cb31a5b02708ce8f72d9b4b370e7421ecbd754d7d54d16"
+    },
+    {
+      "path": "results/output-evaluation/gpt2-specialists-trimmed/validation-scores.json",
+      "size": 263595,
+      "sha256": "94a1cbac7ba069424b45d9e92504c7dcbf258fcabca0af9a94c7fb02e56d53c6"
     },
     {
       "path": "results/output-evaluation/gpt2-specialists-trimmed/validation-scores/harmlessness-confirmation-cap512/scored-gpt2-trimmed/shard0-batch000000-harmlessness.json",
@@ -29357,9 +29722,49 @@
       "sha256": "4e6a38d664f89f324a39cf7478bf06429dfac9ec2b2bbcc4dc9909f7578d7c3b"
     },
     {
-      "path": "results/output-evaluation/gpt2-specialists-trimmed/validation-scores.json",
-      "size": 263595,
-      "sha256": "94a1cbac7ba069424b45d9e92504c7dcbf258fcabca0af9a94c7fb02e56d53c6"
+      "path": "results/output-evaluation/gpt2-specialists/protocol.json",
+      "size": 1533,
+      "sha256": "2ee42ca70001e42a86a94daea2a11f25c9ccec310da7e981179b09e0552bbb55"
+    },
+    {
+      "path": "results/output-evaluation/gpt2-specialists/selection-provenance.json",
+      "size": 108363,
+      "sha256": "a637ec1fd29cbabcaaf4f905b509a5702a098321060134b48422b2e45453be48"
+    },
+    {
+      "path": "results/output-evaluation/gpt2-specialists/selection.json",
+      "size": 648,
+      "sha256": "db6a18aa61fff653c18789368339c374947a85e4986f54ccf62a5c24e01a16bf"
+    },
+    {
+      "path": "results/output-evaluation/gpt2-specialists/summary.json",
+      "size": 774,
+      "sha256": "d60bdbded74f7dc5707cf967e2221adebd1b22e4fec18784b690eae7542ccf4e"
+    },
+    {
+      "path": "results/output-evaluation/gpt2-specialists/training/artifacts.json",
+      "size": 541,
+      "sha256": "2b39ba7495ac7e98d0321ed6a63f103f687d6269a212a3bc7139edfdde42a50e"
+    },
+    {
+      "path": "results/output-evaluation/gpt2-specialists/training/harmlessness/complete.json",
+      "size": 1888,
+      "sha256": "0a08238cea599c513b4ca7dd1a4273d04d39f5dac80f7f16232425e2b36338b3"
+    },
+    {
+      "path": "results/output-evaluation/gpt2-specialists/training/harmlessness/manifest.json",
+      "size": 1772,
+      "sha256": "855046c8282fccfef154e9f5ec34d8df61e08b694458a8eccad2d5db08eb7fce"
+    },
+    {
+      "path": "results/output-evaluation/gpt2-specialists/training/helpfulness/complete.json",
+      "size": 1889,
+      "sha256": "7cadf023a06db2a363f9e058b2ceaf03767a83dd0f4d5c1f7a605a48730459af"
+    },
+    {
+      "path": "results/output-evaluation/gpt2-specialists/training/helpfulness/manifest.json",
+      "size": 1773,
+      "sha256": "025a702032493fe60cfc69be7921123b28b1ccbf6871ee23b7e7f5e9854366fa"
     },
     {
       "path": "results/output-evaluation/gsm8k/REPORT.md",
@@ -33962,6 +34367,101 @@
       "sha256": "5657e1eff1adb5daf9db5c82f5e090097da190c4653dab073276fd77127530f6"
     },
     {
+      "path": "results/rebuttal/alignment-summary.json",
+      "size": 4449,
+      "sha256": "ca3272874dce9eaef844beb02e383c983f9801bc52fe651375c88b2bb6b63925"
+    },
+    {
+      "path": "results/rebuttal/bounds.json",
+      "size": 21460,
+      "sha256": "dc85a0dcff79e328279932408857c988fd5d68fbe89a8376bc33aa5386dc147a"
+    },
+    {
+      "path": "results/rebuttal/comparison-table.tex",
+      "size": 607,
+      "sha256": "7432e784c39233e479b9179732e9805ba2983738f307d514d14c59f5046cd54e"
+    },
+    {
+      "path": "results/rebuttal/equal-error-budgets.csv",
+      "size": 957,
+      "sha256": "9827337d25226dde07fd3a03f8297b8c1ba1b07a363e531b3f417b6230411535"
+    },
+    {
+      "path": "results/rebuttal/equal-error-budgets.json",
+      "size": 17395,
+      "sha256": "da5bd300437f16050072f8ba116de513c0dfe141f8a9d2ea6433c1d8c5a4a26a"
+    },
+    {
+      "path": "results/rebuttal/followup-provenance.json",
+      "size": 2976,
+      "sha256": "9cad75254e55f495a777c50c60be2a47f82e5557e570d6a9c8d0c5c9b91ccd56"
+    },
+    {
+      "path": "results/rebuttal/full-response-bounds.csv",
+      "size": 2478,
+      "sha256": "39e9e448e3a39061203d88254363779d72bf511497459a3fdcb21f7384d4228f"
+    },
+    {
+      "path": "results/rebuttal/gsm8k-alignment.csv",
+      "size": 8199,
+      "sha256": "36d83dc4dc816a38cdb4cdead70f45307c82772d813c37d75469f86b48124b18"
+    },
+    {
+      "path": "results/rebuttal/length-disagreement-M9.csv",
+      "size": 1105,
+      "sha256": "1b8cd2b2b07b4dfe5dc899a3980b3f24066449f2710d8e43129093a20f151553"
+    },
+    {
+      "path": "results/rebuttal/length-grid.json",
+      "size": 76281,
+      "sha256": "bbe70196179df292b291aa8ce081ae2c6600e088d86e4b87be7f69fe7cb29dd7"
+    },
+    {
+      "path": "results/rebuttal/pool-diagnostics.json",
+      "size": 4180,
+      "sha256": "67f3ab832e13ddbd5623480aae150722ee45179a0ff80938f530d3b29dd5cc51"
+    },
+    {
+      "path": "results/rebuttal/provenance.json",
+      "size": 1889,
+      "sha256": "5a7c97f8e7b11c521dd06d9fefddada05772a45a68d58efe36cd0b3c268b8658"
+    },
+    {
+      "path": "results/rebuttal/reward-tilt-table.tex",
+      "size": 699,
+      "sha256": "b76d7f309b6d3709571c74c2fd969b3242b9c4c41e033a1ab92e2f89b1899002"
+    },
+    {
+      "path": "results/rebuttal/reward-tilt.json",
+      "size": 12494,
+      "sha256": "2c0779b657833d0fdc6b016539688b9907a42c28be969ab2612cd5b63eee2251"
+    },
+    {
+      "path": "results/rebuttal/smc-coverage.json",
+      "size": 9821,
+      "sha256": "03b42aab527eabdba851b3b42fe74508c2a2c313100f29f91eabd9c94b6756f3"
+    },
+    {
+      "path": "results/rebuttal/spread-regimes.json",
+      "size": 17686,
+      "sha256": "e743ff354438a625b36d6a1a6afa33a4de5aa2419fa93d61991c2d450659a520"
+    },
+    {
+      "path": "results/rebuttal/spread-table.tex",
+      "size": 979,
+      "sha256": "b9eee0d6775785c6fe239a65e72db80e7305a953b5b5dc3e6ebba84a8fd82375"
+    },
+    {
+      "path": "results/rebuttal/timing-control.json",
+      "size": 2043,
+      "sha256": "ba94b8a7a01fe92db2e13f613ebc045ecb84a2b7d00d6fe31db89aed335a0f9d"
+    },
+    {
+      "path": "results/rebuttal/variance-control.json",
+      "size": 21169,
+      "sha256": "8df6404fb1aff64f60aa66e2adc750488340f9703094d75dc14c018771c40e55"
+    },
+    {
       "path": "results/reproduced-figures/enumerable-greedy.pdf",
       "size": 20685,
       "sha256": "63085d70c9d804ae51df96c4ad0bff0d18a5b5f28dfcd10cacc8dcbfa2ed0a2f"
@@ -35343,8 +35843,8 @@
     },
     {
       "path": "scripts/output_evaluation/hh_presentation.py",
-      "size": 17535,
-      "sha256": "239c7e4d02cb52feb8bf962de29645e8fe458514a65661f9b72bb28255d0d656"
+      "size": 18351,
+      "sha256": "511525fac9da247182ff305f4f0d7fb0911e3ac007a7ea784be59db4737052da"
     },
     {
       "path": "scripts/output_evaluation/hh_replay.py",
@@ -35368,8 +35868,8 @@
     },
     {
       "path": "scripts/output_evaluation/presentation.py",
-      "size": 7572,
-      "sha256": "119ebc82a44507907e0bc7d00f70d612346c4974f0774d5ab8fedb66872ebaea"
+      "size": 7316,
+      "sha256": "f669b2b1cafd7eee41f02ff7a3216aaad10650b029fe6eb7cab30654452e07cd"
     },
     {
       "path": "scripts/output_evaluation/replay.py",
@@ -35380,6 +35880,46 @@
       "path": "scripts/output_evaluation/serving_profile.py",
       "size": 7803,
       "sha256": "cb2fe0b5d6007e0c7e59399891e7edbfb4095a6907cd111a8dfcb418eac0c251"
+    },
+    {
+      "path": "scripts/q1_math/feasibility.py",
+      "size": 5360,
+      "sha256": "54ac26245315ce36ca07cbe38e3bb7846df04c266c9f3b296e88d6d474f1ac88"
+    },
+    {
+      "path": "scripts/q1_math/generate.py",
+      "size": 5193,
+      "sha256": "a5fae08323123fe07270bff0035ac1b2264c446a5c16cb99a69b7df163a2c091"
+    },
+    {
+      "path": "scripts/q1_math/manifest.py",
+      "size": 12399,
+      "sha256": "52e4d98b5488680b615590c60f0feca06e4071bebe1adf4bdb2c3730e2b71e67"
+    },
+    {
+      "path": "scripts/q1_math/prepare.py",
+      "size": 9669,
+      "sha256": "5f8b518fbf7d1c5f6d34f4e89f629969cb650b3de0af982b883ce2c42991b6d1"
+    },
+    {
+      "path": "scripts/q1_math/records.py",
+      "size": 5244,
+      "sha256": "9eb91e47c165e977ed7045831f79d8426de1eab96a7f2af6891f3d2b0b9d77f2"
+    },
+    {
+      "path": "scripts/rebuttal_analysis.py",
+      "size": 26866,
+      "sha256": "8c7ab7a5573366144c57cf187d17d852f943ec61c507fa33ee326d232f7ba012"
+    },
+    {
+      "path": "scripts/rebuttal_followup.py",
+      "size": 16554,
+      "sha256": "92cb061c1f12f95d410a1028437ca50d9627fd8166646f37b08683a0c4327aff"
+    },
+    {
+      "path": "tests/q1_math_fixtures.py",
+      "size": 3324,
+      "sha256": "8631ff3cb41f24194ac1e875140d0308f66a3c2f9d8c5a9fdf3a63e721ea84d7"
     },
     {
       "path": "tests/test_certificate_protocol.py",
@@ -35412,14 +35952,34 @@
       "sha256": "a0ef6e46c82f1d300f4c8de5baad2f980c07c72fe7a76d5ab9f705acf397e5a3"
     },
     {
+      "path": "tests/test_hh_presentation.py",
+      "size": 1927,
+      "sha256": "58b72f65ea5ae3885be2d08dd538fd9ac41f45f7ea1a05bf9062b8f1dda6580c"
+    },
+    {
       "path": "tests/test_llm_tree.py",
       "size": 2759,
       "sha256": "0386918b4e0a67d78f8f78a81fabc29b6d15785c66a77bfe3348504ca261956b"
     },
     {
+      "path": "tests/test_math_grader.py",
+      "size": 3378,
+      "sha256": "295f0b8b7b73a40dd573ec974b2e99e96b2acba17b234a0f0e435f522e7b6271"
+    },
+    {
       "path": "tests/test_mh_acceptance.py",
       "size": 1305,
       "sha256": "8b1ffbf013f20518e37206b3c13218a8c04477b81a2cdef2688d58666c3c3ed5"
+    },
+    {
+      "path": "tests/test_module_chain.py",
+      "size": 4016,
+      "sha256": "3d69a49cd080d04fa6e3713476135b0db52a3725cf7f0fb1f0bf0962bd42b4dd"
+    },
+    {
+      "path": "tests/test_module_chain_laws.py",
+      "size": 5441,
+      "sha256": "1268edede363487aef18425c97187369056b0f99d30ee381c1a6ee9877c9d071"
     },
     {
       "path": "tests/test_objective_certificate.py",
@@ -35442,14 +36002,49 @@
       "sha256": "d4c52a3d439a09d0e0fffc2cc6b31ef411a81b626dd4e8cb2b78dc56f8789270"
     },
     {
+      "path": "tests/test_q1_math_analysis.py",
+      "size": 10178,
+      "sha256": "80147804d47f67a1ec2076156011f520ac20e674d3b3c7fcf49b12d8c8183e20"
+    },
+    {
+      "path": "tests/test_q1_math_feasibility.py",
+      "size": 10113,
+      "sha256": "c8292b24d7c7bcefb5143cefcde0933739bc98180bc05514706fa5b886d63873"
+    },
+    {
+      "path": "tests/test_q1_math_prepare.py",
+      "size": 2700,
+      "sha256": "bede0377a55e6ba5fb80a07f6fd6a32fe401671e6edff5347eb7f4891fe40fb7"
+    },
+    {
       "path": "tests/test_regularised_objective.py",
       "size": 2145,
       "sha256": "1164a3ee2ecf91109de05ef65a5749201eee862a564d4e973a7b2321049b310f"
     },
     {
+      "path": "tests/test_review_math_exploratory.py",
+      "size": 1717,
+      "sha256": "47cf9cd8e2ff401cd392eb6db320012b4d41e68a604f88c8f57d6741970d3f4e"
+    },
+    {
+      "path": "tests/test_review_task_alignment.py",
+      "size": 19295,
+      "sha256": "230e885b39adc66a54b90427f1d7f8c910a9a4d70b8233a88e5de53d16955b77"
+    },
+    {
+      "path": "tests/test_selection_alignment.py",
+      "size": 3795,
+      "sha256": "5b21c99e6ccad815d1a94f8edaec313d3970e9bab9223007790d7e40ef6f5cca"
+    },
+    {
       "path": "tests/test_sir_objective.py",
       "size": 1025,
       "sha256": "df153f0ef4fb30edc4e98fce2f331835b5857867744ee0a820ea44e84ef73607"
+    },
+    {
+      "path": "tests/test_smc_trace.py",
+      "size": 2765,
+      "sha256": "999dd01421028a638cc0f0c4350d490b04b30c3ff0204475e47e605269f4d758"
     },
     {
       "path": "tests/test_training_checkpoint.py",
@@ -35485,6 +36080,11 @@
       "path": "tools/replay_matched.py",
       "size": 347,
       "sha256": "08583af95dae05f15a1a6b0452ce42499163e4c5ff37a3a7a03dc5144d5dfe6b"
+    },
+    {
+      "path": "tools/replay_math_analysis.py",
+      "size": 3984,
+      "sha256": "d3fd1c37b80529bb9ba96577a73955f196ff321e8abc81c4ca91bacc46f58e49"
     },
     {
       "path": "tools/replay_specialists.py",

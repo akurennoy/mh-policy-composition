@@ -4,6 +4,16 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 CPU_TESTS=['test_regularised_objective.py','test_objective_certificate.py','test_priority_objective.py','test_sir_objective.py','test_mh_acceptance.py','test_certificate_protocol.py','test_llm_tree.py','test_output_replay.py','test_hh_output_replay.py','test_output_profile.py','test_hh_output_profile.py','test_hh_data.py','test_gpt2_specialists.py']
 JOBS={
+ 'rebuttal-comparisons':['scripts/rebuttal_analysis.py','all','--check'],
+ 'rebuttal-followup':['scripts/rebuttal_followup.py','all','--check'],
+ 'length-grid-figure':['paper-decoding/scripts/plot_length_budget.py'],
+ 'length-grid-figure-check':['paper-decoding/scripts/test_length_budget_figure.py'],
+ 'math-replication-cache':['paper-decoding/scripts/q1_math_replication_analysis.py','--cache','paper-decoding/review-experiment-design/math-transfer-q1-v2-replication/analysis-cache.npz','--out','results/rebuttal/math-replication-replay'],
+ 'math-screen-analysis':['tools/replay_math_analysis.py','--study','screen'],
+ 'math-exploratory':['tools/replay_math_analysis.py','--study','exploratory'],
+ 'math-replication-analysis':['tools/replay_math_analysis.py','--study','replication'],
+ 'llm-figure':['paper-decoding/scripts/plot_llm_results.py'],
+ 'llm-figure-check':['paper-decoding/scripts/test_llm_results_figure.py'],
  'manuscript-plots':['tools/plot_manuscript.py'],
  'specialists':['tools/replay_specialists.py'],
  'profile-gsm8k':['scripts/output_evaluation/serving_profile.py','--summarize-only'],
@@ -16,6 +26,8 @@ JOBS={
  'enumerable-exact':['tools/enumerable_exact.py','--workers','2'],
  'tree-analysis':['scripts/llm_tree/run.py','--stage','analysis'],
  'tree-presentation':['scripts/llm_tree/summarize.py'],
+ 'llm-tree-analysis':['scripts/llm_tree/run.py','--stage','analysis'],
+ 'llm-tree-presentation':['scripts/llm_tree/summarize.py'],
  'frontier-plot':['scripts/exp53_toy_frontier.py','--replot-from','results/exp53/toy-frontier.npz','--k-max','6'],
  'frontier-regenerate':['scripts/exp53_toy_frontier.py','--k-max','6'],
  'appendix-controls':['paper-decoding/scripts/verify_appendix_examples.py'],

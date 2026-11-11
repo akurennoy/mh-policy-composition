@@ -1,7 +1,5 @@
-% INSERTED APPENDIX F (2026-09-24).
-% Sources: experiments/llm-tree/config.json; results/llm-tree/{summary.json,
+% Sources: experiments/llm-tree/config.json and results/llm-tree/{summary.json,
 % per-question.csv,evaluation/validation.json,compute.json,input-manifest.json}.
-% Plots are unchanged copies of results/llm-tree/{kl,gain-certificate}.pdf.
 \clearpage
 \section{Trained LLM continuation-tree experiment}\label{app:llm-tree}
 
@@ -16,13 +14,14 @@ here, rather than the full-response policies.
 
 We reuse the Gemma-4-E2B-it accuracy and brevity DPO adapters and their shared
 reference model from Appendix~\ref{app:gsm8k-protocol}, with no additional
-training. A seeded permutation of the GSM8K test set selects five pilot
-questions and 50 separate evaluation questions (selection seed 20260924).
-The pilot checks implementation, numerical precision, memory, and runtime;
-the final protocol is frozen before evaluating the 50 questions. The original
-prompt template and tokenizer are reused. No questions are selected or
-excluded on the basis of reference correctness, specialist disagreement, or
-the observed MH--SIR gap.
+training. A seeded permutation of the GSM8K test set selects 5 pilot
+questions and 50 separate evaluation questions.
+These questions are held out from specialist training but belong to the
+same 1,319-question test cohort as the full-response study. The pilot checks
+implementation, numerical precision, memory, and runtime. The final protocol
+is frozen before evaluating the 50 questions. The original prompt template
+and tokenizer are reused. No questions are selected or excluded on the basis
+of reference correctness, specialist disagreement, or the observed MH--SIR gap.
 
 Each question supplies an \emph{original} context at the normal assistant
 response boundary and a \emph{midpoint} context. For the latter, we generate
@@ -31,24 +30,31 @@ the response-token count, and retain the first half of the non-EOS tokens,
 rounding down. We append these exact token IDs to the original context,
 without decoding and re-tokenizing or adding another assistant header.
 The protocol specifies the original context as a fallback for an empty
-midpoint; none of the 50 evaluation questions requires this fallback.
+midpoint. None of the 50 evaluation questions requires this fallback.
 
 For each context, we expand the reference model's top $K=8$ tokens at every
 reachable prefix through a horizon of $T=4$ additional tokens. Ties in reference
 logits are broken by ascending token ID. The same mask is applied to each
 adapter separately, at temperature 1. An EOS token ends a branch only if it
-is in the mask; at the horizon, the branch ends without an additional EOS
+is in the mask. At the horizon, the branch ends without an additional EOS
 factor. Without early EOS, this gives 585 nonterminal prefixes and 4,096
 leaves per context. We cache the allowed token IDs in reference order,
 selected logits, full-vocabulary log normalizers, prefix token IDs, and EOS
 IDs. All weights, budgets, and sensitivity checks reuse these evaluations.
 
 \paragraph{The restricted target.}
-Let $A(h)$ be the shared allowed-token set at prefix $h$, and write
-$\pi_a$ and $\pi_b$ for the accuracy and brevity policies after masking and
-separate renormalization. Within this appendix, $q_w$ and $\widehat p_w$
-denote the proposal and target on this tree. With accuracy weight
-$w=w_1\in\{0.25,0.5,0.75\}$, define
+Let $A(h)$ be the shared allowed-token set at prefix $h$. For
+$i\in\{a,b\}$, write $\pi_i^{\mathrm{full}}$ for the original accuracy or
+brevity policy and define its restricted conditional by
+\begin{equation}\label{eq:tree-target}
+ \pi_i(v\mid h)=
+ \frac{\pi_i^{\mathrm{full}}(v\mid h)}
+      {\sum_{u\in A(h)}\pi_i^{\mathrm{full}}(u\mid h)},
+ \qquad v\in A(h),
+\end{equation}
+with probability $0$ outside $A(h)$. Within this appendix, $q_w$ and
+$\widehat p_w$ denote the proposal and target on this tree. With accuracy
+weight $w=w_1\in\{0.25,0.5,0.75\}$, define
 \[
  z_w(h)=\sum_{v\in A(h)}\pi_a(v\mid h)^w\pi_b(v\mid h)^{1-w},
  \qquad
@@ -98,54 +104,68 @@ directly. DPO training alone does not establish that this restricted-policy
 consensus objective equals the original task-reward objective.
 
 \paragraph{Precision and implementation checks.}
-Model inference uses FP32 with TF32 disabled; probability arithmetic uses
-FP64. We check normalization before any numerical renormalization, the two
-target constructions, the $M=1$ identities, and the KL ordering. Diagnostic
-tests cover horizon one, identical adapters, a single nonzero policy weight,
-and agreement with direct MH and SIR calculations on tiny supports, including
-repeated candidate draws. The pilot also compares cached and direct model
-evaluation at 30 prefixes: the reference top-eight rankings agree, and the
-largest change in a restricted log probability is $4.80\times10^{-5}$.
-This model-inference variation is separate from the numerical-law precision
-checks, which are conditional on the cached logits.
+Model inference uses FP32 with TF32 disabled, and probability arithmetic
+uses FP64. We check normalization before any numerical renormalization,
+the two target constructions, the $M=1$ identities, and the KL ordering.
+Diagnostic tests cover horizon 1, identical adapters, a single nonzero
+policy weight, and agreement with direct MH and SIR calculations on tiny
+supports, including repeated candidate draws. The pilot also compares
+cached and direct model evaluation at 30 prefixes: the reference top-8
+rankings agree, and the largest change in a restricted log probability is
+$4.80\times10^{-5}$. This model-inference variation is separate from the
+numerical precision checks below, which are conditional on the cached logits.
 
-The nominal quadrature tolerance is $10^{-12}$; every evaluation is repeated
+The nominal quadrature tolerance is $10^{-12}$. Every evaluation is repeated
 at $10^{-13}$ and with extended-precision probability arithmetic. Pilot
 amendments, recorded before the final run, allow quadrature termination due
 to roundoff only when both its estimated $L^1$ error and its normalization
 residual are below $10^{-10}$, with independent law and KL stability checks.
 Across all 1,200 final context--weight--tree cases, the largest normalization
-residual is $1.94\times10^{-14}$ and the largest KL change under the precision
-checks is $1.91\times10^{-14}$ nats. All checks pass; no offending case is
-discarded. The prespecified reporting resolution is $10^{-10}$ nats, and
-smaller comparisons are reported as unresolved. These are numerical checks,
-not rigorous error bounds. Enumeration removes sampling and density-estimation
-error from the conditional KL calculations, while floating-point and
-quadrature error remain.
+residual is $1.93\times10^{-14}$ and the largest KL change under the precision
+checks is $1.91\times10^{-14}$ nats. All cases pass these checks.
+The prespecified reporting resolution is $10^{-10}$ nats, and smaller
+comparisons are reported as unresolved. These checks do not provide rigorous
+error bounds. Enumeration removes sampling and density-estimation error from
+the conditional KL calculations, while floating-point and quadrature error
+remain.
 
 \subsection{Results, certificates, and uncertainty}\label{app:llm-tree-results}
 
 Figure~\ref{fig:llm-tree-kl} shows mean divergences over the 50 questions
-for original and midpoint contexts at $w_1=0.5$. The tables below report divergences and actual
-consensus gains for both original and midpoint contexts. For the common
-certificate $G_M$ in~\eqref{eq:certificate}, we draw 100,000 IID pools of nine
-leaves from each enumerated proposal and use pool prefixes for smaller
-budgets. This requires no further model inference. We estimate $\E[G_M]$
-and its Monte Carlo standard error separately for every question, context,
-weight, and tree setting. Its expectation is a theoretical lower bound on
-both gains; the reported sample mean is not a certified lower confidence
-bound.
+for original and midpoint contexts at $w_1=0.5$. The tables below report
+results at all three weights. For the common certificate $G_M$
+in~\eqref{eq:certificate}, we draw 100,000 IID pools of 9 leaves from each
+enumerated proposal and use pool prefixes for smaller budgets. This requires
+no further model inference. We estimate $\E[G_M]$ and its Monte Carlo
+standard error separately for every question, context, weight, and tree
+setting. Its expectation is a theoretical lower bound on both gains.
+The reported sample mean is not a certified lower confidence bound.
 
 Arithmetic means over questions are the primary summaries. Pointwise 95\%
-intervals use 10,000 bootstrap samples of whole questions (seed 20260925),
+intervals use 10,000 bootstrap samples of whole questions,
 keeping both contexts, all weights, all budgets, and all sensitivity settings
 together within each resampled question. These intervals describe variation
-across questions. For the mean certificate, the separate Monte Carlo standard
-error is the root sum of squared per-question standard errors divided by 50.
+across questions and do not include model-inference uncertainty. For the
+mean certificate, the separate Monte Carlo standard error is the root sum
+of squared per-question standard errors divided by 50.
 
-\begin{table}[t]
+\begin{figure}[t]
 \centering
-\caption{\textbf{Direct comparisons at $M=9$ on top-eight, horizon-four trees.}
+\includegraphics[width=\linewidth]{figures/llm-tree-kl.pdf}
+\caption{\textbf{KL error on trained-policy continuation trees.}
+Means over 50 GSM8K questions at $w_1=0.5$, for original prompts (left)
+and midpoint contexts (right). Trees use a 4-token horizon and the
+reference's top 8 tokens at each prefix. The target is the product of
+these restricted policies, each renormalized separately. Shading shows
+pointwise 95\% question-bootstrap intervals, hatched for SIR. Dotted lines
+show local decoding. Downward triangles mark means below $10^{-10}$ nats,
+and interval endpoints below this floor are clipped.}
+\label{fig:llm-tree-kl}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Direct comparisons at $M=9$ on top-8, horizon-4 trees.}
 All numerical entries other than $w_1$ are in $10^{-6}$ nats and are means
 over 50 questions. Parentheses give the separate Monte Carlo standard error
 of the mean certificate. $D_S-D_H$ is the MH consensus advantage.
@@ -168,12 +188,12 @@ Midpoint & 0.75 & 860.2 & $<0.0001$ & 9.362 & 9.362 & 770.1 (0.479)\\
 \end{tabular}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{\textbf{Variation in the MH--SIR objective gap at $M=9$.}
-Primary top-eight, horizon-four setting. The first three numerical summaries
+Primary top-8, horizon-4 setting. The first three numerical summaries
 are in $10^{-6}$ nats. Intervals are pointwise 95\% question-bootstrap
-intervals for the mean; SD describes per-question variation. The last column
+intervals for the mean. SD describes per-question variation. The last column
 counts absolute per-question gaps no larger than $10^{-10}$ nats.}
 \label{tab:llm-tree-variation}
 \small
@@ -199,30 +219,29 @@ heterogeneity is substantial: for original contexts at $w_1=0.25$ and $0.5$,
 the largest single-question gap contributes about 98\% of the total gap.
 The original-context median gaps are only $2.84\times10^{-8}$ to
 $7.79\times10^{-8}$ nats. In midpoint contexts, mean MH KL at $M=9$ is
-unresolved below $10^{-10}$ nats at all three weights; this does not establish
-exact convergence or an unbounded relative advantage. The estimated mean
-certificate is approximately 75--90\% of mean MH gain at this budget.
-
-
+below the $10^{-10}$-nat reporting resolution at all three weights. This
+does not establish exact convergence or an unbounded relative advantage.
+The estimated mean certificate is approximately 75--90\% of mean MH gain
+at this budget.
 
 \Needspace{12\baselineskip}
-\subsection{Completed sensitivity checks}\label{app:llm-tree-sensitivity}
+\subsection{Horizon and token-mask sensitivity}\label{app:llm-tree-sensitivity}
 
-All three prespecified checks are complete for the same 50 questions, two
-contexts, three weights, and five budgets. We evaluate top-eight trees at
-horizons two and three, and top-four trees at horizon four, using only cached
+The three prespecified sensitivity checks use the same 50 questions, two
+contexts, three weights, and five budgets. We evaluate top-8 trees at
+horizons 2 and 3, and top-4 trees at horizon 4, using only cached
 logits. For a shorter horizon we stop at that depth and recompute the target
-normalization and output laws; the result is generally different from the
-corresponding marginal of the horizon-four target. For the top-four check,
-we keep the first four tokens in reference order at each reachable prefix
-and renormalize each adapter again. Each setting contributes 300
+normalization and output laws. The resulting target generally differs from
+the corresponding marginal of the horizon-4 target. For the top-4
+check, we keep the first 4 tokens in reference order at each reachable
+prefix and renormalize each adapter again. Each setting contributes 300
 context--weight cases, for 1,200 cases including the primary setting.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{\textbf{Horizon and mask sensitivity at $M=9$.}
 Mean MH consensus advantage $D_S-D_H$, in $10^{-6}$ nats.
-All 24 pointwise 95\% intervals for these means exclude zero; the complete
+All 24 pointwise 95\% intervals for these means exclude $0$. The complete
 intervals and results at every budget are in the companion tables.
 These settings define different restricted targets.}
 \label{tab:llm-tree-sensitivity}
@@ -247,8 +266,8 @@ Midpoint & 0.75 & 9.362 & 0.666 & 7.550 & 6.576\\
 The positive mean MH advantage persists in every sensitivity setting at
 $M=9$ (Table~\ref{tab:llm-tree-sensitivity}). Many individual gaps remain
 unresolved: depending on context and weight, 25--33 of the 50 gaps are
-unresolved at horizon two, 11--23 at horizon three, and 6--19 with the
-top-four mask at horizon four. This sweep from two to four tokens is a
+unresolved at horizon 2, 11--23 at horizon 3, and 6--19 with the
+top-4 mask at horizon 4. This sweep from 2 to 4 tokens is a
 sensitivity check, not a test of the long-response asymptotic theorem.
 
 \paragraph{How much probability does the mask retain?}
@@ -259,15 +278,15 @@ depth for $w_1=0.5$, conditional on reaching that depth, followed by an
 arithmetic mean over questions. Per-prefix minimum, quartiles, maximum,
 and proposal-weighted means at every weight are in the released evaluation
 records. High proposal-weighted retention need not hold at rare prefixes:
-the smallest recorded brevity mass on an original-context top-eight prefix
+the smallest recorded brevity mass on an original-context top-8 prefix
 is $3.61\times10^{-6}$. Retained mass describes the restriction but does not
 establish equivalence to unrestricted generation.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
 \caption{\textbf{Retained full-vocabulary mass by depth.}
 Question means of proposal-weighted retained mass, in percent, at
-$w_1=0.5$ and horizon four. Depth zero is the continuation root. Values
+$w_1=0.5$ and horizon 4. Depth 0 is the continuation root. Values
 rounding to 100.000\% do not imply that every prefix retains all mass.}
 \label{tab:llm-tree-mask}
 \small
@@ -302,17 +321,19 @@ certificates, bootstrap summaries, and all sensitivity checks run on CPU.
 
 The companion suite includes the frozen configuration, question and context
 token IDs, checkpoint hashes, seeds, cached trees, numerical validation
-records, per-question results, and plotting code. The
-\texttt{llm-tree-analysis} job recomputes numerical results from cached model
-evaluations; the \texttt{llm-tree-presentation} job rebuilds the summaries
-and two plots. The accompanying instructions explain how to move saved
-numerical outputs aside to force fresh computation. A fresh relocated CPU
-replay reproduced all 1,320 pilot and final cases and their summaries, with
-no differences among 176,477 compared numerical fields. This is a
-same-operator reproducibility check, not an independent replication.
+records, per-question results, and plotting code. Results are archived under
+\nolinkurl{results/llm-tree}. The \texttt{llm-tree-analysis} job recomputes
+numerical results from cached model evaluations, and
+\texttt{llm-tree-presentation} rebuilds the summaries and two archived plots.
+The manuscript figure uses the same summaries. The accompanying instructions
+explain how to move saved numerical outputs aside to force fresh computation.
+A fresh CPU replay in a separate directory reproduced all 1,320 pilot and
+final cases and their summaries, with no differences among 176,477 compared
+numerical fields. This is a same-operator reproducibility check, not an
+independent replication.
 
 The study measures direct consensus-objective differences on short,
-restricted policies. The ordering illustrates Theorem~\ref{thm:dominance};
-the small absolute gaps do not establish a large practical advantage,
-improved task rewards, or the unobserved MH--SIR objective gap on full GSM8K
-responses.
+restricted policies and illustrates the ordering in
+Theorem~\ref{thm:dominance}. The small absolute gaps do not establish a large
+practical advantage, improved task rewards, or the unobserved MH--SIR
+objective gap on full GSM8K responses.

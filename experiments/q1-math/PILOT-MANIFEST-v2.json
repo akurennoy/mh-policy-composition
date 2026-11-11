@@ -1,0 +1,170 @@
+{
+  "pilot": "math-transfer-q1-v2",
+  "version": 2,
+  "stage": "initial development screen",
+  "status": "frozen before any generation",
+  "policies": {
+    "base": "models/llm-regularised/gemma-4-E2B-it",
+    "adapters": [
+      "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter",
+      "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter"
+    ],
+    "specialists": [
+      "accuracy",
+      "continuous-brevity"
+    ],
+    "hashes": "recorded by the generator in runs/certificates/math-transfer-q1-v2/w*/manifest-shard*.json on the execution host"
+  },
+  "dirty_sources_at_freeze": [],
+  "source_sha256": {
+    "harness/math_grader.py": "42f63942072d068102d9f17b968bc4c10f8861fd6fc107ca4c741e234133ade3",
+    "harness/selection_alignment.py": "e5b1fe0d3924a07e4c49437fe308887fe22abbdd6689cfbe298e7a31940de7d1",
+    "harness/paired_objective.py": "193d2ef6769a3547ede70acf6b448563cec60b0c1c364261de20542be7f7cfcb",
+    "harness/gemma_product.py": "cfa389a1e830c0fd5b4bdfd623f8ea21c83ff71aee1954829f4720c0b4680184",
+    "scripts/certificates/generate.py": "aa6cdbd34dffa973930699e1c89999c78f975db05717efbfdf8daf75e5f6f9f0",
+    "scripts/certificates/run.py": "14c262a39005465109a671c178d58f1708f7f7598db51a601c41d6dc01c6141b",
+    "scripts/certificates/common.py": "dcb6e2f99a7274c7dd92168531592a6906590959f70026802b20a10621137824",
+    "scripts/output_evaluation/replay.py": "07ec77299973d0e30315716a88ccb1e9d0c2c0d93a4f0c99a4c42dfd8c548f70",
+    "scripts/q1_math/prepare.py": "5f8b518fbf7d1c5f6d34f4e89f629969cb650b3de0af982b883ce2c42991b6d1",
+    "scripts/q1_math/records.py": "9eb91e47c165e977ed7045831f79d8426de1eab96a7f2af6891f3d2b0b9d77f2",
+    "scripts/q1_math/feasibility.py": "54ac26245315ce36ca07cbe38e3bb7846df04c266c9f3b296e88d6d474f1ac88",
+    "scripts/q1_math/manifest.py": "52e4d98b5488680b615590c60f0feca06e4071bebe1adf4bdb2c3730e2b71e67",
+    "paper-decoding/scripts/q1_math_analysis.py": "56ae2a6a3c03e8382396a7fbc9798c09047b15ad21288f37a47c158df77b416c",
+    "harness/forced_readout.py": "721d147356d98b7d1aa05cc9efd1d7f00cf6e6632e09d761cf0453427015d197",
+    "scripts/q1_math/generate.py": "a5fae08323123fe07270bff0035ac1b2264c446a5c16cb99a69b7df163a2c091",
+    "experiments/q1-math/math-transfer-q1-v2-feasibility.json": "c0100eda9f5f018ee33c2ae01170a0b92d9e084f3e256f5e4f98ca9ce9fde19e"
+  },
+  "data_sha256": {
+    "data/q1-math/source.json": "256fa8a70a2fbcb89b017258b0763a82ea246f832fdc371fe6921de144106067",
+    "data/q1-math/cohorts.json": "5c81dd4b4c7db617d2dbcf60c36700c0ae2c66fb4c0272fcf2d0c585ce0f6005",
+    "data/q1-math/screen.jsonl": "995b372ae6c404bd0b7bd6eff607548fbb0782ddd9139712ba237e6a4a450a15",
+    "data/q1-math/replication.jsonl": "de16a5772fde1ad8b9e7b812612e53e7d631811a8db425a4812d36f30fc7be44",
+    "data/q1-math/feasibility.jsonl": "30213d1163a0c29c3d9a3f638d8c3cdbd722d0e71cc128d7afd9409b5b035a7a",
+    "data/q1-math/feasibility-v2.jsonl": "9d7c6bcafd052d0ee60f62de96f816887022c9cb26e4553b8a8a6283595562a5",
+    "data/q1-math/cohorts-v2.json": "95a596974cbb1a1d60ded01e7e37557f0b42f97fa442957c8caf6a11f7b899a9"
+  },
+  "design_sha256": {
+    "paper-decoding/REVIEW-EXPERIMENT-DESIGN.md": "e4da810b341b8d855524459a53edee8b17d72dec2ef15e966b04cc696d34d2f1",
+    "experiments/q1-math/V2-FORCED-READOUT.md": "9fe9139a2dc3fd536daed4810fa510b1d2b231cd18481f10242ae0495a0460dc"
+  },
+  "main_config_draft": {
+    "task": "math-transfer-q1-v2",
+    "status": "draft",
+    "seed": 20261107,
+    "base": "models/llm-regularised/gemma-4-E2B-it",
+    "adapters": [
+      "runs/llm-regularised/training/binary1024-correct-beta0.1-r16/adapter",
+      "runs/llm-regularised/training/brevity1024-short-beta0.1-r16/adapter"
+    ],
+    "specialists": [
+      "accuracy",
+      "continuous-brevity"
+    ],
+    "prompts": "data/q1-math/screen.jsonl",
+    "prompt_count": 100,
+    "weights": [
+      0.5,
+      0.75
+    ],
+    "cap": null,
+    "replications": 1,
+    "groups_per_replication": 1,
+    "n_max": 63,
+    "batch": 64,
+    "prompt_template": "Solve the following problem. Show your solution and put your final answer within \\boxed{{}}.\n\n{question}",
+    "readout": {
+      "suffix": "\nFinal answer: $\\boxed{",
+      "cap": 48
+    },
+    "grader": "harness/math_grader.py",
+    "generator": "scripts/q1_math/generate.py",
+    "analyser": "paper-decoding/scripts/q1_math_analysis.py",
+    "manifest": "experiments/q1-math/PILOT-MANIFEST-v2.json"
+  },
+  "prompt_template": "Solve the following problem. Show your solution and put your final answer within \\boxed{{}}.\n\n{question}",
+  "grader": {
+    "version": "math-grader-v1",
+    "path": "harness/math_grader.py",
+    "convention": "graded text = body + forced suffix + greedy readout; then last \\boxed{}/\\fbox{} answer, else a final \"#### <answer>\" line; normalised string or exact rational equality; no answer = incorrect and invalid"
+  },
+  "generation": {
+    "weights": [
+      0.5,
+      0.75
+    ],
+    "proposals_per_problem": 64,
+    "seed": 20261107,
+    "proposal": "full-vocabulary local product (harness/gemma_product.py), thinking disabled; body followed by the forced boxed read-off (harness/forced_readout.py)",
+    "cap_rule": "feasibility at cap 2048 on data/q1-math/feasibility-v2.jsonl (8 problems x 8 proposals x 2 weights); cap 1024 if <= 5% exceed 1024 tokens, else 2048 if <= 5% are cap-terminated at 2048, else 4096 (scripts/q1_math/feasibility.py); the cap counts body tokens only"
+  },
+  "pools": {
+    "budgets": [
+      1,
+      2,
+      3,
+      5,
+      9,
+      17,
+      33
+    ],
+    "construction": "floor(64/M) disjoint pools of consecutive proposal indices; remainder unused; identical pools for MH and SIR; MH starts at the pool's first proposal and makes M-1 independence proposals; selection integrated over order and acceptance"
+  },
+  "weighting": "pool contributions averaged within a problem, then problems averaged equally",
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 20261107,
+    "unit": "problem; all pools, weights and budgets resampled together"
+  },
+  "sampled_replay": {
+    "problems": 20,
+    "description": "first 20 screen problems in cohort order",
+    "budgets": [
+      5,
+      17
+    ],
+    "draws_per_pool": 200,
+    "seed": 20261107
+  },
+  "decision_rule": {
+    "target": 0.02,
+    "nominate_net": 0.01,
+    "screen_problems": 100,
+    "screen_cells": 12,
+    "interval": "95% percentile interval, 10,000 paired whole-problem bootstrap draws",
+    "cells": "each accuracy weight w in {0.5, 0.75} and budget M in {2, 3, 5, 9, 17, 33}; M=1 is a control",
+    "net_lo_adj": "lower 0.025/12 percentile of the net bootstrap (Bonferroni across the 12 screen cells), because nomination selects one cell from the grid",
+    "no_opportunity": "B_hi < target",
+    "nominate": "net >= nominate_net and net_lo_adj > 0 and net_hi >= target",
+    "stop_alignment": "B_hi >= target and net_hi < target (the net gain is convincingly below the practical target)",
+    "inconclusive": "any other cell",
+    "overall": [
+      "replicate: any nominate cell; choose the largest net_lo_adj, ties to smaller M then smaller w",
+      "resolve_uncertainty: else any inconclusive cell; for each, with se = (net_hi - net_lo)/3.92, the total problems at which the expected adjusted lower bound clears 0 (needs net > 0: n = screen_problems * (z_adj se / net)^2, z_adj = Phi^-1(1 - 0.025/screen_cells)) or the expected upper bound falls below target (n = screen_problems * (1.96 se / (target - net))^2), whichever is smaller; report every inconclusive cell and recommend the cell with the largest net",
+      "stop: otherwise; reason opportunity if every cell has B below target at its point estimate, else positive_subtarget if some cell has net_lo_adj > 0, else alignment"
+    ]
+  },
+  "feasibility_gate": {
+    "max_invalid": 0.25,
+    "rule": "if the invalid-answer rate exceeds 25% at either weight, the main screen is not released; report and stop rather than change the prompt or grader"
+  },
+  "reserved": {
+    "replication": "data/q1-math/replication.jsonl (100 problems, untouched by this screen)",
+    "confirmation": "MATH-500, subject to a power calculation from paired problem-level variance"
+  },
+  "math500_prior_use": "MATH-500 was used by exp66/exp67 (Qwen powered-target tier, EXP64-67-RESULTS.md). It did not inform this configuration, but it must not be described as untouched.",
+  "predecessor": {
+    "manifest": "experiments/q1-math/PILOT-MANIFEST.json",
+    "outcome": "feasibility gate failed on 2026-11-07: invalid answers 90.6% (w=0.5) and 98.4% (w=0.75) because the policies rarely emit \\boxed{} or #### on MATH prompts; the screen was never released and no screen problem was generated",
+    "feasibility_cohort_use": "data/q1-math/feasibility.jsonl was also used for the marker ablation and forced-suffix diagnostics that motivated v2; it is retired and replaced by data/q1-math/feasibility-v2.jsonl"
+  },
+  "readout": {
+    "suffix": "\nFinal answer: $\\boxed{",
+    "cap": 48,
+    "decoding": "greedy under the same product",
+    "mechanism": "after the body ends (sampled EOS, which is scored but not fed, or the cap), the suffix is teacher-forced and the product decodes greedily for at most 48 tokens or until EOS (harness/forced_readout.py, scripts/q1_math/generate.py)",
+    "target": "the readout is a deterministic function of (prompt, body) and contributes nothing to log rho, log q or log pi, so the sequence-level target over bodies, the proposal and the MH acceptance ratio are those of v1; the readout only serves the grader",
+    "graded_text": "body + suffix + readout (scripts/q1_math/records.py graded_text); the grader takes the last \\boxed{}, which is the readout unless it is unterminated, in which case the body is parsed as in v1 and an absent answer is invalid",
+    "diagnostic": "on 4 v1 feasibility problems x 8 recorded bodies x 2 weights the forced suffix restated a correct answer in 64/64 cases; forcing \"\\n#### \" worked in 16/64"
+  },
+  "screen_cohort": "data/q1-math/screen.jsonl, unchanged from v1 and never generated under v1"
+}

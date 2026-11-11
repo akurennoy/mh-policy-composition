@@ -1,0 +1,150 @@
+{
+  "scope": "Descriptive summary of audited candidate-pool statistics. Conditional selection TV is not marginal TV or a population task-gain confidence bound.",
+  "input_text_sha256": "36d83dc4dc816a38cdb4cdead70f45307c82772d813c37d75469f86b48124b18",
+  "raw_analysis_driver": "paper-decoding/scripts/review_task_alignment.py",
+  "rows": [
+    {
+      "weight": 0.25,
+      "M": 2,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.9565932497457006,
+      "mixed_pools": 631,
+      "mixed_fraction": 0.059799090219863536,
+      "mean_conditional_selection_tv": 0.051434919186413984
+    },
+    {
+      "weight": 0.25,
+      "M": 3,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.9205488209699724,
+      "mixed_pools": 932,
+      "mixed_fraction": 0.08832448824867324,
+      "mean_conditional_selection_tv": 0.06405585774735992
+    },
+    {
+      "weight": 0.25,
+      "M": 5,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.8686564289586003,
+      "mixed_pools": 1325,
+      "mixed_fraction": 0.1255686125852919,
+      "mean_conditional_selection_tv": 0.06637542251185947
+    },
+    {
+      "weight": 0.25,
+      "M": 9,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.8048485881903074,
+      "mixed_pools": 1759,
+      "mixed_fraction": 0.16669825625473844,
+      "mean_conditional_selection_tv": 0.05754664122236059
+    },
+    {
+      "weight": 0.25,
+      "M": 17,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.7353262576058023,
+      "mixed_pools": 2190,
+      "mixed_fraction": 0.20754359363153904,
+      "mean_conditional_selection_tv": 0.04308908699359539
+    },
+    {
+      "weight": 0.5,
+      "M": 2,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.9611461528051222,
+      "mixed_pools": 648,
+      "mixed_fraction": 0.06141015921152388,
+      "mean_conditional_selection_tv": 0.042552611450837566
+    },
+    {
+      "weight": 0.5,
+      "M": 3,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.9335269126373859,
+      "mixed_pools": 936,
+      "mixed_fraction": 0.0887035633055345,
+      "mean_conditional_selection_tv": 0.05732450388650567
+    },
+    {
+      "weight": 0.5,
+      "M": 5,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.8906934198258523,
+      "mixed_pools": 1284,
+      "mixed_fraction": 0.12168309325246399,
+      "mean_conditional_selection_tv": 0.06608467831785589
+    },
+    {
+      "weight": 0.5,
+      "M": 9,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.8331586014604712,
+      "mixed_pools": 1670,
+      "mixed_fraction": 0.15826383623957543,
+      "mean_conditional_selection_tv": 0.0649407271008684
+    },
+    {
+      "weight": 0.5,
+      "M": 17,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.7666367373780071,
+      "mixed_pools": 2080,
+      "mixed_fraction": 0.19711902956785443,
+      "mean_conditional_selection_tv": 0.056769187364016656
+    },
+    {
+      "weight": 0.75,
+      "M": 2,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.9666611587171767,
+      "mixed_pools": 592,
+      "mixed_fraction": 0.056103108415466264,
+      "mean_conditional_selection_tv": 0.04575007282449959
+    },
+    {
+      "weight": 0.75,
+      "M": 3,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.9371560709624198,
+      "mixed_pools": 890,
+      "mixed_fraction": 0.08434420015163002,
+      "mean_conditional_selection_tv": 0.059526281253545796
+    },
+    {
+      "weight": 0.75,
+      "M": 5,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.8941822919006575,
+      "mixed_pools": 1220,
+      "mixed_fraction": 0.11561789234268385,
+      "mean_conditional_selection_tv": 0.0648853353279995
+    },
+    {
+      "weight": 0.75,
+      "M": 9,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.8365426142461855,
+      "mixed_pools": 1579,
+      "mixed_fraction": 0.1496398786959818,
+      "mean_conditional_selection_tv": 0.06097719423675632
+    },
+    {
+      "weight": 0.75,
+      "M": 17,
+      "pools": 10552,
+      "pure_pool_share_of_selection_tv": 0.7639856825845361,
+      "mixed_pools": 1965,
+      "mixed_fraction": 0.18622062168309325,
+      "mean_conditional_selection_tv": 0.04990742015496315
+    }
+  ],
+  "pure_pool_share_range": [
+    0.7353262576058023,
+    0.9666611587171767
+  ],
+  "pure_pool_fraction_range": [
+    0.7924564063684609,
+    0.9438968915845337
+  ]
+}

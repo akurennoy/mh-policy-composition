@@ -13,8 +13,27 @@ The release audit checked the following on Python 3.12.13 with the pinned CPU en
 * Fresh reward–KL frontier regeneration matched the cached arrays to 3.68e-13 maximum absolute error.
 * Appendix analytic controls passed, and manuscript numerical plotting completed.
 
+For the final rebuttal revision, the cached MATH endpoint analysis reproduced
+E1–E4 from the saved 100-problem, 64-proposal cache within $1.5\times10^{-15}$
+on the primary score, without model inference. The saved length-budget figure
+diagnostics report no clipped observations, collisions or out-of-bounds content;
+the companion also includes the builder and a checker that regenerates both
+panel layouts from the included exact results.
+
 The release preserves original scientific seeds, splits, public model revisions and numerical caches. Portability edits replace local paths, remove obsolete operational orchestration and private repository provenance, and allow numerical replay without trained tensors. Original tree source hashes are retained alongside release source hashes so these edits do not masquerade as the original source snapshot.
 
 Fresh GPU training, full raw-response regeneration and the hundreds of millions of matched-compute Monte Carlo trials were not repeated during this packaging audit. The supplied code and frozen parameters support those expensive routes.
 
 Text, array-string metadata and PDFs were scanned for identifying strings and credential patterns. PDF document metadata was cleared. No model tensors, optimizer states, source Git history, symlinks, or files over 20 MB are distributed. An anonymous initial commit is used for the release repository; a hosting account's identity is outside the contents of an archive. Use the ZIP for anonymous submission.
+
+## Final rebuttal revision
+
+The final manuscript bundle has 10 main-text pages and 60 pages total. Its
+standalone TeX source and seven referenced figure PDFs are included. The exact
+length-budget grid, reward-tilt and spread summaries, and their regeneration
+code are in the allowlist. The saved length-budget geometry report records no
+text collisions or clipped observations.
+
+The MATH cache replay uses no model inference. Recomputing E1–E4 from the
+included cache matched all four sections of the saved preregistered results
+within an absolute tolerance of $10^{-12}$.

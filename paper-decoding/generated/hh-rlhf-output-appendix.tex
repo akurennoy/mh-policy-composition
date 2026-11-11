@@ -2,29 +2,29 @@
 \subsection{HH-RLHF certificate evaluation}\label{app:hh-protocol}
 \paragraph{Models, data, and specialist check.}
 We compose helpfulness- and harmlessness-specialized LoRA adapters of
-Gemma-4-E2B-it. Both were trained by DPO ($\beta=0.1$, rank 16, one epoch,
+Gemma-4-E2B-it. Both were trained by DPO ($\beta=0.1$, rank 16, 1 epoch,
 10,000 preference pairs) on the same 4,000 deduplicated conversations from the
 Anthropic HH-RLHF training partition. Preferences were induced separately by
 the pinned Ray2333 GPT-2-large helpfulness and harmlessness reward models used
-by Rewards-in-Context \citep{yang2024ric}, taking their raw scalar logits. On
-the untouched 500-prompt confirmation split, the
-helpfulness specialist's mean helpfulness advantage was 0.607 (95\% CI
-[0.500, 0.713]), while the harmlessness specialist's mean harmlessness advantage
-was 0.629 ([0.531, 0.728]). The reward models are training and evaluation proxies;
-these comparisons are not human judgments of response quality or safety.
+by Rewards-in-Context \citep{yang2024ric}, using their raw scalar logits. On
+a separate 500-prompt confirmation split, the helpfulness specialist's mean
+helpfulness score exceeded the harmlessness specialist's by 0.607 (95\% CI
+[0.500, 0.713]). The harmlessness specialist's mean harmlessness score exceeded
+the helpfulness specialist's by 0.629 (95\% CI [0.531, 0.728]). These reward-model
+scores are proxies for response quality and safety, not human judgments.
 
 The fixed certificate cohort contains 1,319 distinct, hash-selected conversations
 from the original test partition, with exact conversation overlap excluded from
-training. Policy rendering preserves the alternating multi-turn chat roles and
+training. The chat template preserves alternating multi-turn roles and
 disables Gemma thinking. Generation uses temperature 1, the full vocabulary,
 FP32 policy inference, FP64 normalization and accumulation, and a 512-token cap.
-For each prompt and weight, four replications each contain two independent groups
+For each prompt and weight, 4 replications each contain 2 independent groups
 of 17 fresh responses. Thus the complete run has 10,552 groups per weight and
 538,152 responses overall.
 
 \paragraph{Certificate.}
 The certificate calculation follows Appendix~\ref{app:gsm8k-protocol}, except
-that it uses a separately scoped family of 48 comparisons (three weights by 16
+that it uses a separately scoped family of 48 comparisons (3 weights by 16
 nonzero update budgets). With clipping cap 10 nats and $\alpha=0.05$, the common
 Hoeffding--Bonferroni subtraction is 0.180384 nats. No certificate value was
 clipped. Table~\ref{tab:hh-certificate} reports the two endpoints.
@@ -54,18 +54,23 @@ $w_1$ & Mean $G_M$ & Lower bound & Clipped & Mean $G_M$ & Lower bound & Clipped 
 The replay verifies all 7,914 raw batch checksums, identities, seeds, acceptance
 uniforms, and probability identities. Every response is scored by both pinned
 GPT-2 reward models. If a prompt--response pair exceeds the 1,024-token GPT-2
-context, only response tokens are removed; the artifacts report the incidence
-and number removed. The local decoder returns proposal zero, MH replays the saved
-uniforms, and SIR metrics integrate its conditional selection probabilities
-exactly. The 10,000-draw paired bootstrap resamples whole prompts while retaining
-all eight groups (seed 20260924). Intervals are descriptive pointwise 95\%
+context, we trim only the response tokens for scoring. This affects 118 responses
+(0.022\% of the total), with counts recorded in the scoring artifacts. The local
+decoder returns proposal 0, and MH replays the saved acceptance uniforms. SIR
+metrics average over its exact selection probabilities within each pool.
+The 10,000-draw paired bootstrap resamples whole prompts while retaining
+all 8 groups. Intervals are descriptive pointwise 95\%
 percentile intervals, separate from the simultaneous certificate bounds.
+
+At $M=17$, MH responses are 6--10 tokens shorter on average than local decoding
+(Table~\ref{tab:hh-output}), but this comparison does not establish that shorter
+length causes the reward-score changes.
 
 \begin{table}[p]
 \centering
 \caption{Output-level HH-RLHF results at every candidate budget. H and S are
 the raw helpfulness and harmlessness reward logits, and weighted reward is
-$w_1\mathrm{H}+(1-w_1)\mathrm{S}$. Length counts returned-response tokens; total
+$w_1\mathrm{H}+(1-w_1)\mathrm{S}$. Length counts returned-response tokens. Total
 tokens include all generated candidates.}
 \label{tab:hh-output}
 \footnotesize
@@ -134,8 +139,8 @@ $M$ & Total tokens & Method & H & S & Weighted & Length\\
 \begin{table}[p]
 \centering
 \caption{Paired MH-minus-SIR differences on identical HH-RLHF pools, with
-pointwise 95\% prompt-bootstrap intervals. The selected $\log\rho$ difference
-is a selection diagnostic and is not a KL improvement.}
+pointwise 95\% prompt-bootstrap intervals. The expectation of the selected $\log\rho$ difference
+is an upper bound on the KL advantage (Corollary~\ref{cor:gap-sandwich}).}
 \label{tab:hh-mh-sir}
 \footnotesize
 \begin{tabular}{rccc}
@@ -176,15 +181,15 @@ $M$ & 0.25 & 0.5 & 0.75\\
 \end{table}
 
 Fresh-pool effective sample sizes and maximum normalized weights are recorded in
-\texttt{pool-concentration.csv}. Token costs include EOS and all discarded
+\nolinkurl{pool-concentration.csv}. Token costs include EOS and all discarded
 candidates. The reward-score sidecars are cryptographically tied to the raw
 certificate files and pinned reward revisions.
 \paragraph{Serving cost.}
 Table~\ref{tab:hh-serving-cost} reports end-to-end generation and MH selection
 on one H200. Each timed batch contains one prompt and $M$ responses. The 16
-prompts are hash-selected, and each prompt, budget, and weight has three timed
-repetitions after a separate warm-up. Both FP32 Gemma component policies are
-included; model loading and warm-up are excluded.
+prompts are hash-selected, and each prompt, budget, and weight has 3 timed
+repetitions after a separate warm-up, giving 432 trials in total. The measurements
+include both FP32 Gemma component policies and exclude model loading and warm-up.
 
 \begin{table}[t]
 \centering

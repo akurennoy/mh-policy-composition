@@ -1,0 +1,72 @@
+{
+  "scope": "TV over complete branch configurations equals full-response TV because labels are uniform and do not affect decisions. SMC estimates have sampling bias. Exact-target draws show its scale.",
+  "modules": 7,
+  "a": 0.5,
+  "b": 0.3,
+  "response_length": 14,
+  "candidates_or_particles": 9,
+  "conditional_policy_evaluations": 126,
+  "batches": 8,
+  "samples_per_batch": 100000,
+  "chunk": 10000,
+  "seed": 20261106,
+  "resampling": "Multinomial when ESS < particle count/2 at nonterminal steps.",
+  "exact": {
+    "mh_tv": 0.15804190690841693,
+    "sir_tv": 0.19711759188615938
+  },
+  "rows": [
+    {
+      "order": "early",
+      "smc_tv_mean": 0.11103826521394122,
+      "smc_tv_sd": 0.0021525107665749865,
+      "smc_batch_tv": [
+        0.11089151706788544,
+        0.11386151706788541,
+        0.11254854861175444,
+        0.10961854861175443,
+        0.11025151706788541,
+        0.10701151706788543,
+        0.11284143914859374,
+        0.1112815170678854
+      ],
+      "direct_target_tv_mean": 0.010550918022413164,
+      "direct_target_batch_tv": [
+        0.010765492259681542,
+        0.010634563804272875,
+        0.010179972148186426,
+        0.009701367985318284,
+        0.01177977852209636,
+        0.011153467538842337,
+        0.010914670798674003,
+        0.009278031122233488
+      ]
+    },
+    {
+      "order": "delayed",
+      "smc_tv_mean": 0.2094186460108692,
+      "smc_tv_sd": 0.0014640710644065159,
+      "smc_batch_tv": [
+        0.2111315170678856,
+        0.20713151706788557,
+        0.20890151706788562,
+        0.2092115170678856,
+        0.21183151706788558,
+        0.2086685486117546,
+        0.20903854861175458,
+        0.20943448552401656
+      ],
+      "direct_target_tv_mean": 0.010205698902214698,
+      "direct_target_batch_tv": [
+        0.009391235776934478,
+        0.010946854559925103,
+        0.00913618227790132,
+        0.01224440526044651,
+        0.009609159184112925,
+        0.010465667108913631,
+        0.009815630075050435,
+        0.010036456974433172
+      ]
+    }
+  ]
+}

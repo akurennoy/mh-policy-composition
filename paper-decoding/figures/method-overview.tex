@@ -6,85 +6,108 @@
 
 \definecolor{ink}{HTML}{202327}
 \definecolor{muted}{HTML}{67717C}
-\definecolor{axis}{HTML}{B1B8C0}
+\definecolor{spine}{HTML}{4D4D4D}
+\definecolor{grid}{HTML}{E3E6E9}
 \definecolor{local}{HTML}{A9B1BA}
 \definecolor{target}{HTML}{2E699C}
-\newcommand{\head}{\bfseries\fontsize{8.7}{10}\selectfont}
-\newcommand{\lab}{\fontsize{8}{9.5}\selectfont}
-\newcommand{\mth}{\fontsize{8.8}{10.5}\selectfont}
+% The canvas is 0.90\textwidth wide, so the manuscript includes it unscaled and
+% these sizes match the other figures: 8 pt labels, 8.2 bp axis labels.
+\newcommand{\axl}{\fontsize{8.23}{10}\selectfont}
+\newcommand{\lab}{\fontsize{8}{9.6}\selectfont}
+\newcommand{\markradius}{1.05bp}
 
 \begin{document}
 \begin{tikzpicture}[
     x=1bp,y=-1bp,
     every node/.style={inner sep=0pt,outer sep=0pt,text=ink},
     edge/.style={draw=ink,line width=.55bp},
-    mhcurve/.style={draw=ink,line width=.85bp},
-    sircurve/.style={draw=muted,line width=.75bp,dash pattern=on 2.5bp off 1.6bp}
+    spine/.style={draw=spine,line width=.6bp},
+    localbar/.style={fill=local,draw=muted,line width=.45bp},
+    targetline/.style={draw=target,line width=.9bp},
+    mhcurve/.style={draw=ink,line width=.8bp,line join=round},
+    sircurve/.style={draw=muted,line width=.7bp,dash pattern=on 3bp off 1.5bp},
+    mhmark/.style={fill=ink,draw=ink,line width=.5bp},
+    sirmark/.style={fill=white,draw=muted,line width=.5bp}
 ]
-\path[use as bounding box] (0,0) rectangle (396,158);
+\path[use as bounding box] (0,0) rectangle (356.4,142.2);
 \begin{scope}[on background layer]
-    \fill[white] (0,0) rectangle (396,158);
+    \fill[white] (0,0) rectangle (356.4,142.2);
 \end{scope}
 
-\node[anchor=base west,font=\head] at (0,9) {Local bias from policy disagreement};
-\node[anchor=base west,font=\head] at (236,9) {Exact error versus budget};
+% Both panels share the key row, the zero line and the baselines of the two label rows.
+\def\ykey{7.6}
+\def\Yz{116.5}
+\def\ytick{126.7}
+\def\yaxl{139.9}
 
-\filldraw[fill=local,draw=muted,line width=.45bp] (5,17) rectangle (11,23);
-\node[anchor=base west,font=\lab] at (15,23) {local $q_w$};
-\draw[target,line width=.8bp] (61,17) rectangle (67,23);
-\node[anchor=base west,font=\lab] at (71,23) {target $\widehat p_w$};
+\path[localbar] (.4,{\ykey-5.4}) rectangle (5.8,\ykey);
+\node[anchor=base west,font=\lab] at (9.5,\ykey) {local $q_w$};
+\draw[targetline] (53.4,{\ykey-2.7}) -- (64.4,{\ykey-2.7});
+\node[anchor=base west,font=\lab] at (68.1,\ykey) {target $\widehat p_w$};
 
-\draw[edge] (110,35) -- (57,57) -- (33,72);
-\draw[edge] (57,57) -- (81,72);
-\draw[edge] (110,35) -- (165,57) -- (141,72);
-\draw[edge] (165,57) -- (189,72);
-\foreach \x/\y in {110/35,57/57,165/57,33/72,81/72,141/72,189/72} {
-    \fill[ink] (\x,\y) circle (1.4bp);
+\draw[edge] (102,25) -- (50,41) -- (30,61);
+\draw[edge] (50,41) -- (70,61);
+\draw[edge] (102,25) -- (154,41) -- (134,61);
+\draw[edge] (154,41) -- (174,61);
+\foreach \x/\y in {102/25,50/41,154/41,30/61,70/61,134/61,174/61} {
+    \fill[ink] (\x,\y) circle[radius=.99bp];
 }
-\node[anchor=base west,font=\mth] at (117,33) {$z=1$};
-\node[anchor=base,font=\mth] at (56,40) {$j=0{:}\ 3/8$};
-\node[anchor=base,font=\mth] at (169,40) {$j=1{:}\ 5/8$};
-\node[anchor=base east,font=\mth] at (47,57) {$z=1$};
-\node[anchor=base west,font=\mth] at (175,57) {$z=3/5$};
-\node[anchor=base,font=\mth] at (57,85) {$\rho=1$};
-\node[anchor=base,font=\mth] at (165,85) {$\rho=3/5$};
+\node[anchor=base,font=\lab] at (48,29.4) {$j=0{:}\ 3/8$};
+\node[anchor=base,font=\lab] at (156,29.4) {$j=1{:}\ 5/8$};
+% A single number is shared by both policies; they are named only where they differ.
+\node[anchor=base east,font=\lab] at (33.8,51.4) {$1/2$};
+\node[anchor=base west,font=\lab] at (66.2,51.4) {$1/2$};
+\node[anchor=base east,font=\lab] at (135.8,47.5) {$\pi_1{:}\ 0.9$};
+\node[anchor=base east,font=\lab] at (135.8,56) {$\pi_2{:}\ 0.1$};
+\node[anchor=base west,font=\lab] at (172.2,47.5) {$\pi_1{:}\ 0.1$};
+\node[anchor=base west,font=\lab] at (172.2,56) {$\pi_2{:}\ 0.9$};
 
-\draw[axis,line width=.35bp,densely dotted] (21,98) -- (201,98);
-\node[anchor=base east,font=\lab,text=muted] at (17,101) {$0.25$};
-\node[anchor=base east,font=\lab,text=muted] at (17,126) {$0$};
+% One bar per leaf, directly below it; the uniform target is a single line.
+\def\barscale{132}
+\pgfmathsetmacro{\yquarter}{\Yz-\barscale/4}
 \foreach \x/\q/\response in {
-    33/.1875/{(0,-1)},81/.1875/{(0,+1)},
-    141/.3125/{(1,-1)},189/.3125/{(1,+1)}} {
-    \filldraw[fill=local,draw=muted,line width=.45bp]
-        ({\x-10},123) rectangle ({\x-2},{123-100*\q});
-    \draw[target,line width=.8bp]
-        ({\x+2},123) rectangle ({\x+10},98);
-    \node[anchor=base,font=\mth] at (\x,136) {$\response$};
+    30/.1875/{(0,-1)},70/.1875/{(0,+1)},
+    134/.3125/{(1,-1)},174/.3125/{(1,+1)}} {
+    \path[localbar] ({\x-6},\Yz) rectangle ({\x+6},{\Yz-\barscale*\q});
+    \node[anchor=base,font=\lab] at (\x,\ytick) {$\response$};
 }
-\draw[axis,line width=.45bp] (21,123) -- (201,123);
-\node[anchor=base,font=\mth] at (110,153)
-    {$\widehat p_w(y)\propto q_w(y)\,\rho_w(y)$};
+\draw[targetline] (19.5,\yquarter) -- (184.5,\yquarter);
+\node[anchor=base east,font=\lab] at (15.5,{\yquarter+2.7}) {$1/4$};
+\node[anchor=base east,font=\lab] at (15.5,{\Yz+2.7}) {$0$};
+\draw[spine] (19.5,\Yz) -- (184.5,\Yz);
+\node[anchor=base,font=\lab] at (50,\yaxl) {agree: $\rho=1$};
+\node[anchor=base,font=\lab] at (154,\yaxl) {disagree: $\rho=3/5$};
 
-\node[font=\lab,rotate=90] at (235,81) {KL to target (nats)};
-\foreach \power in {1,4,7,10} {
-    \pgfmathsetmacro{\tickpos}{30+101*(\power-1)/10.6989700043}
-    \draw[axis!45,line width=.35bp] (271,\tickpos) -- (391,\tickpos);
-    \draw[muted,line width=.45bp] (268.5,\tickpos) -- (271,\tickpos);
-    \node[anchor=base east,font=\lab] at (265.5,{\tickpos+2.5}) {$10^{-\power}$};
-}
-\draw[muted,line width=.5bp] (271,30) -- (271,131) -- (391,131);
+% Budget plot: M in [0.6, 9.4] across, d = -log10 KL in [0, 12] downward.
+\def\xleft{245}
+\def\ytop{15}
+\pgfmathsetmacro{\ux}{(355.4-\xleft)/8.8}
+\pgfmathsetmacro{\uy}{(\Yz-\ytop)/12}
+\draw[mhcurve] (\xleft,{\ykey-2.7}) -- ({\xleft+13},{\ykey-2.7});
+\path[mhmark] ({\xleft+6.5},{\ykey-2.7}) circle[radius=\markradius];
+\node[anchor=base west,font=\lab] at ({\xleft+16.6},\ykey) {MH};
+\draw[sircurve] ({\xleft+40},{\ykey-2.7}) -- ({\xleft+53},{\ykey-2.7});
+\path[sirmark] ({\xleft+46.5},{\ykey-2.7}) circle[radius=\markradius];
+\node[anchor=base west,font=\lab] at ({\xleft+56.6},\ykey) {ordinary SIR};
+\node[font=\axl,rotate=90] at (211.8,{(\ytop+\Yz)/2}) {KL to target (nats)};
 \foreach \budget in {1,3,5,7,9} {
-    \pgfmathsetmacro{\tickpos}{271+120*(\budget-.6)/8.8}
-    \draw[muted,line width=.45bp] (\tickpos,131) -- (\tickpos,133.5);
-    \node[anchor=base,font=\lab] at (\tickpos,143.5) {$\budget$};
+    \pgfmathsetmacro{\tickpos}{\xleft+\ux*(\budget-.6)}
+    \draw[spine] (\tickpos,\Yz) -- (\tickpos,{\Yz+2.5});
+    \node[anchor=base,font=\lab] at (\tickpos,\ytick) {\budget};
 }
-\input{method-overview-curves.tex}
-\draw[mhcurve] (278,100) -- (294,100);
-\fill[ink] (286,100) circle (1.7bp);
-\node[anchor=base west,font=\lab] at (300,103) {MH};
-\draw[sircurve] (278,113) -- (294,113);
-\filldraw[fill=white,draw=muted,line width=.55bp] (286,113) circle (1.7bp);
-\node[anchor=base west,font=\lab] at (300,116) {ordinary SIR};
-\node[anchor=base,font=\lab] at (331,155.5) {Candidate budget $M$};
+\foreach \power/\ticklabel in {0/10^{0},4/10^{-4},8/10^{-8},12/10^{-12}} {
+    \pgfmathsetmacro{\tickpos}{\ytop+\uy*\power}
+    \ifnum\power<12
+        \draw[grid,line width=.4bp] (\xleft,\tickpos) -- (355.4,\tickpos);
+    \fi
+    \draw[spine] ({\xleft-2.5},\tickpos) -- (\xleft,\tickpos);
+    \node[anchor=base east,font=\lab] at ({\xleft-4.8},{\tickpos+2.6}) {$\ticklabel$};
+}
+\begin{scope}[shift={({\xleft-.6*\ux},\ytop)},x=\ux bp,y=-\uy bp]
+    \input{method-overview-curves.tex}
+    \path[mhmark] (start) circle[radius=\markradius];
+\end{scope}
+\draw[spine,line cap=rect] (\xleft,\ytop) -- (\xleft,\Yz) -- (355.4,\Yz);
+\node[anchor=base,font=\axl] at ({(\xleft+355.4)/2},\yaxl) {Candidate budget $M$};
 \end{tikzpicture}
 \end{document}
