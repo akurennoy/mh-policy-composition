@@ -1,7 +1,7 @@
 # Rebuilding the manuscript figures
 
-The seven figure PDFs referenced by `main.tex` are checked in. Compiling the
-paper does not require rerunning experiments or regenerating figures.
+The seven figure PDFs used by the manuscript are checked in. The manuscript
+source and PDF are not part of this repository.
 
 The plotting scripts use the saved results and frozen inputs below. They run
 on CPU and require NumPy, Matplotlib, Pillow, a Times-family font, and Poppler.
@@ -20,8 +20,8 @@ Figure 1 also requires Tectonic. Run the commands from `paper-decoding/`.
 `build_figures.py` also redraws the archived recorded-pool diagnostic from
 `conv-t4.npz` and `conv-hh.npz`. It does not regenerate model responses.
 Plot builders write PDFs, PNG previews, and numerical or layout checks.
-The manuscript uses the PDFs. Include Figure 1 at `0.90\textwidth` and
-Figures 2 and 3 at the widths specified in `main.tex` to preserve label sizes.
+The manuscript uses the PDFs, with Figure 1 at `0.90\textwidth` and
+Figures 2 and 3 at `\textwidth` and `\linewidth`.
 
 The length-grid input is
 `rebuttal-revision-2026-11-07/results/exact-length-check.json`.

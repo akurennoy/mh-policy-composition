@@ -97,7 +97,7 @@ def comparisons():
   save_json(RESULT/'refinement-summary.json',result)
   lines+=['', '## Diagnostic extension', '', f"The base-seed-5 apparent same-space-RE advantage at 100,000 samples shrinks at 1,000,000 samples: MH minus RE = {delta.mean():+.7f}, pointwise 95% CI [{delta.mean()-half:+.7f}, {delta.mean()+half:+.7f}]. Thus that ordering is unresolved. This extension was selected after the primary analysis and is not an additional confirmatory claim; no sampler settings changed."]
  (RESULT/'COMPARISON.md').write_text('\n'.join(lines)+'\n')
- # Standalone proposed manuscript replacement, never mutate main.tex.
+ # Standalone proposed manuscript table.
  tex=[r'\begin{table}[t]',r'\centering',r'\caption{TV on 32 fixed bins of $\log\rho$ at nine full-sequence equivalents, except for the one-decode $q_w$ reference. Every method, including MH, uses eight independent batches of $10^6$ complete algorithm runs. Entries are means of batch TVs; Monte Carlo uncertainty, exact reference values, and sensitivity studies are reported separately. New runs use policy seed 0.}',r'\label{tab:matched}',r'\begin{tabular}{lccc}',r'\toprule',r'Method & Base & Peaky & Long\\',r'\midrule']
  for m in NAMES:
   if m=='target':continue

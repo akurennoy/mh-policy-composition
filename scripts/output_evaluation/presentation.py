@@ -93,6 +93,4 @@ The companion code provides separate CPU replay commands for the raw
 selections and for a compact cache.
 '''
     (generated/'gsm8k-output-appendix.tex').write_text(appendix)
-    paper=ROOT/'paper-decoding/main.tex';text=paper.read_text()
-    paper.write_text(text)
 if __name__=='__main__':main()

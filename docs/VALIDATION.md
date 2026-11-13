@@ -28,8 +28,8 @@ Text, array-string metadata and PDFs were scanned for identifying strings and cr
 
 ## Final rebuttal revision
 
-The final manuscript bundle has 10 main-text pages and 60 pages total. Its
-standalone TeX source and seven referenced figure PDFs are included. The exact
+The manuscript PDF and TeX source are not distributed with this repository.
+The seven figure PDFs it references are included. The exact
 length-budget grid, reward-tilt and spread summaries, and their regeneration
 code are in the allowlist. The saved length-budget geometry report records no
 text collisions or clipped observations.

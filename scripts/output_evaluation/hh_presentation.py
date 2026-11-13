@@ -161,20 +161,6 @@ def render_figure(summary, certificate):
     shutil.copyfile(destination.with_suffix(".pdf"), target)
 
 
-def update_appendix(text):
-    path = ROOT / "paper-decoding/main.tex"
-    manuscript = path.read_text()
-    begin = "% BEGIN GENERATED HH-RLHF APPENDIX\n"
-    end = "% END GENERATED HH-RLHF APPENDIX\n"
-    if manuscript.count(begin) != 1 or manuscript.count(end) != 1:
-        raise ValueError("Expected exactly one HH appendix marker pair")
-    start = manuscript.index(begin) + len(begin)
-    stop = manuscript.index(end)
-    if stop < start:
-        raise ValueError("HH appendix markers are out of order")
-    path.write_text(manuscript[:start] + text.rstrip("\n") + "\n" + manuscript[stop:])
-
-
 def render_appendix(summary, certificate, profile):
     rows = summary["rows"]
     contrasts = summary["contrasts"]
@@ -355,7 +341,9 @@ $w_1$ & $M$ & MH mean latency (s) & p95 (s) & Peak allocated (GB)\\
 The matched one-H200 serving profile is in progress. Its completed timing and
 memory table will be inserted here after all prespecified trials finish.
 '''
-    update_appendix(text)
+    generated = ROOT / "paper-decoding/generated"
+    generated.mkdir(parents=True, exist_ok=True)
+    (generated / "hh-rlhf-output-appendix.tex").write_text(text)
 
 
 def main():

@@ -4,7 +4,7 @@ Code and compact experimental artifacts for **Metropolis–Hastings Dominates Im
 
 This release covers the enumerable experiments, matched-compute comparisons, reward–KL frontier, continuation-tree experiments, GSM8K and HH-RLHF certificates, output evaluations, specialist checks, serving profiles, and archived estimator diagnostics.
 
-The revised release also includes the manuscript PDF and source, the comparative
+The revised release also includes the comparative
 KL confidence bounds, length and disagreement sweeps, equal-error candidate
 budgets, SMC coverage and timing experiments, a fixed-variance control, and pool-weight checks. The new analyses are
 documented in [Additional comparison experiments](experiments/rebuttal/README.md).
