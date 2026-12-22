@@ -1,6 +1,6 @@
 # MH policy composition: research companion
 
-Code and compact experimental artifacts for **Metropolis–Hastings Dominates Importance Resampling for Policy Composition**.
+Code and compact experimental artefacts for **Metropolis–Hastings Dominates Importance Resampling for Policy Composition**.
 
 This release covers the enumerable experiments, matched-compute comparisons, reward–KL frontier, continuation-tree experiments, GSM8K and HH-RLHF certificates, output evaluations, specialist checks, serving profiles, and archived estimator diagnostics.
 
